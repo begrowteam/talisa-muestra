@@ -56,7 +56,7 @@ const FUNNELS = [
       { t: "Invitación", h: "El jueves te cuento todo en vivo. Cuesta 10 dólares.", i: "Llamar a la acción directa.", n: "Todas las anteriores", a: "La que ya la sigue y no ha comprado", p: "Quienes escribieron CLASE y no pagaron" },
     ],
     regalos: [{ n: "Cuaderno de la masterclass", f: "Cuaderno_Masterclass_50K.pdf", k: "CLASE", d: "Hojas para anotar sus números durante la clase." }, { n: "Checklist: ¿Tu tienda funciona sin ti?", f: "Checklist_Tu_Tienda_Sin_Ti.pdf", k: "LISTA", d: "20 puntos para medirse en cinco minutos." }],
-    chat: [["ella", "CLASE"], ["bot", "¡Hola! Soy Talisa 👋 Te mando el cuaderno de la clase. ¿Tienes tienda física, en línea o las dos?"], ["ella", "Física"], ["bot", "Perfecto, la clase te va a servir mucho. Es el jueves, en vivo, y cuesta $10. Aquí apartas tu lugar 👉 (enlace)"], ["bot", "Mañana te recuerdo. Y te dejo el cuaderno en PDF para que llegues lista."]] },
+    chat: [["ella", "CLASE"], ["bot", "¡Hola! Soy Talisa. Te mando el cuaderno de la clase. ¿Tienes tienda física, en línea o las dos?"], ["ella", "Física"], ["bot", "Perfecto, la clase te va a servir mucho. Es el jueves, en vivo, y cuesta $10. Aquí apartas tu lugar [enlace]"], ["bot", "Mañana te recuerdo. Y te dejo el cuaderno en PDF para que llegues lista."]] },
 
   { id: "socia", nombre: "Funnel SOCIA", oferta: "SOCIA · $40 → $70 → $100", color: "#B4552D", foto: "bali",
     meta: "Vender el infoproducto estrella todos los días, sin depender de una fecha.",
@@ -72,7 +72,7 @@ const FUNNELS = [
       { t: "Objeción", h: "“Yo no sé de tecnología.” Yo tampoco sabía.", i: "Quitar el miedo técnico.", n: "Todas", a: "La que cree que es para programadores", p: "Quienes visitaron la página y no compraron" },
     ],
     regalos: [{ n: "Guía: Proveedores a crédito", f: "Guia_Proveedores_a_Credito.pdf", k: "CRÉDITO", d: "El guion para pedir pago a 15 o 25 días." }, { n: "Repositorio SOCIA (muestra)", f: "socia-repo.zip", k: "SOCIA", d: "Las 5 habilidades listas para instalar." }],
-    chat: [["ella", "SOCIA"], ["bot", "¡Hola! Te cuento rápido: SOCIA es el sistema que uso para llevar mi tienda desde donde esté. ¿Hoy cómo llevas tus ventas: cuaderno, Excel o un programa?"], ["ella", "Excel"], ["bot", "Igual que yo antes 😅 Con SOCIA le pides el reporte hablando y listo. Está en $40 hasta el viernes. Mira cómo funciona 👉 (enlace)"], ["bot", "Si entras hoy te llevas de regalo mi guía de proveedores a crédito."]] },
+    chat: [["ella", "SOCIA"], ["bot", "¡Hola! Te cuento rápido: SOCIA es el sistema que uso para llevar mi tienda desde donde esté. ¿Hoy cómo llevas tus ventas: cuaderno, Excel o un programa?"], ["ella", "Excel"], ["bot", "Igual que yo antes. Con SOCIA le pides el reporte hablando y listo. Está en $40 hasta el viernes. Mira cómo funciona [enlace]"], ["bot", "Si entras hoy te llevas de regalo mi guía de proveedores a crédito."]] },
 
   { id: "mastermind", nombre: "Funnel Mastermind", oferta: "Mujeres de Alto Valor · $497", color: "#5F7A52", foto: "tienda",
     meta: "Subir a las compradoras de SOCIA a un grupo de ocho semanas. Solo por invitación.",
@@ -87,7 +87,7 @@ const FUNNELS = [
       { t: "Preguntas", h: "Respondo las 5 dudas que más me hacen del grupo.", i: "Resolver dudas antes de la llamada.", n: "Interesadas", a: "La que ya aplicó", p: "Quienes llenaron el formulario" },
     ],
     regalos: [{ n: "Checklist: ¿Tu tienda funciona sin ti?", f: "Checklist_Tu_Tienda_Sin_Ti.pdf", k: "VALOR", d: "Su puntaje define si está lista para el grupo." }],
-    chat: [["ella", "VALOR"], ["bot", "¡Hola! Qué gusto. El grupo es pequeño, así que primero quiero conocerte. ¿Cuánto tiempo lleva tu tienda?"], ["ella", "3 años"], ["bot", "Perfecto, es justo para ti. Llena esta aplicación (2 minutos) y agendamos una llamada corta 👉 (enlace)"]] },
+    chat: [["ella", "VALOR"], ["bot", "¡Hola! Qué gusto. El grupo es pequeño, así que primero quiero conocerte. ¿Cuánto tiempo lleva tu tienda?"], ["ella", "3 años"], ["bot", "Perfecto, es justo para ti. Llena esta aplicación (2 minutos) y agendamos una llamada corta [enlace]"]] },
 
   { id: "alto", nombre: "Funnel Alto Valor", oferta: "Servicios desde $800", color: "#4E5A78", foto: "numeros",
     meta: "Llevar a las dueñas que ya facturan a los servicios uno a uno.",
@@ -101,7 +101,7 @@ const FUNNELS = [
       { t: "Filtro", h: "Esto no es para todas. Si apenas empiezas, mira mi clase de 10 dólares.", i: "Subir el valor y filtrar.", n: "Negocios en marcha", a: "La que ya vende todos los meses", p: "Quienes interactúan seguido" },
     ],
     regalos: [{ n: "Guía: Proveedores a crédito", f: "Guia_Proveedores_a_Credito.pdf", k: "DIAGNÓSTICO", d: "Se entrega al agendar la llamada." }],
-    chat: [["ella", "DIAGNÓSTICO"], ["bot", "¡Hola! Para ver si te puedo ayudar: ¿cuánto vende tu tienda al mes, más o menos?"], ["ella", "Unos 15 mil dólares"], ["bot", "Entonces sí vale la pena que hablemos. Elige tu horario aquí 👉 (enlace). Te mando mi guía de proveedores mientras tanto."]] },
+    chat: [["ella", "DIAGNÓSTICO"], ["bot", "¡Hola! Para ver si te puedo ayudar: ¿cuánto vende tu tienda al mes, más o menos?"], ["ella", "Unos 15 mil dólares"], ["bot", "Entonces sí vale la pena que hablemos. Elige tu horario aquí [enlace]. Te mando mi guía de proveedores mientras tanto."]] },
 ];
 
 /* Tráfico pago: maqueta. Los números son presupuestos y metas propuestas, NO resultados. */
@@ -132,3 +132,24 @@ const SEMANAS = [
 const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 
 const CONFIRMAR = ["Nombres SOCIA y Mujeres de Alto Valor", "Precios de cada oferta y de los servicios", "Qué tiene hoy Talisa armado en Claude (para la demostración)", "Fechas y cifras de su historia", "Su WhatsApp, Instagram y pasarela de pago", "Porcentaje de comisión de la agencia"];
+
+/* Conjuntos de anuncios por campaña (mismo orden que CAMPANAS) */
+const CONJUNTOS = [
+  [{ n: "Intereses · boutique y moda", pub: "Mujeres 25-45 · boutique, tienda de ropa, emprendimiento", ubi: "Reels y Feed de Instagram", p: 8 }, { n: "Amplio · solo edad y país", pub: "Mujeres 25-45 sin intereses (deja que el sistema busque)", ubi: "Reels de Instagram y Facebook", p: 7 }],
+  [{ n: "Abrieron el chat, no pagaron", pub: "Personas que escribieron CLASE en los últimos 7 días", ubi: "Historias y Reels", p: 5 }],
+  [{ n: "Intereses · dueñas de negocio", pub: "Mujeres 25-45 · administradoras de página, Shopify, pequeña empresa", ubi: "Reels y Feed", p: 8 }, { n: "Intereses · inteligencia artificial", pub: "Mujeres 25-45 · ChatGPT, productividad, herramientas digitales", ubi: "Reels y Feed", p: 6 }, { n: "Amplio · México", pub: "Mujeres 25-45 en México, sin intereses", ubi: "Reels", p: 6 }],
+  [{ n: "Parecidas a compradoras 1%", pub: "Público parecido a quienes ya pagaron SOCIA", ubi: "Reels e Historias", p: 10 }],
+  [{ n: "Visitaron la página 14 días", pub: "Entraron a la página de SOCIA y no compraron", ubi: "Feed, Reels e Historias", p: 6 }],
+  [{ n: "Compradoras y asistentes", pub: "Lista de compradoras de SOCIA y asistentes a la masterclass", ubi: "Historias y Feed", p: 5 }],
+  [{ n: "Dueñas que facturan", pub: "Mujeres 30-50 · administradoras de página de negocio, viajeras frecuentes", ubi: "Feed y Reels", p: 5 }, { n: "Interactuaron 90 días", pub: "Guardaron o compartieron publicaciones en los últimos 90 días", ubi: "Feed e Historias", p: 3 }],
+];
+const BOTON = { "Clientes potenciales": "Registrarte", "Mensajes": "Enviar mensaje", "Ventas": "Comprar" };
+
+/* Demostración de SOCIA (datos de ejemplo) */
+const DEMO = [
+  { q: "¿Cuánto vendí esta semana?", r: "Esta semana vendiste $11,840. Vas 14% arriba de la semana pasada.", f: [["Mejor día", "Sábado · $2,910"], ["Más vendido", "Vestido de lentejuelas dorado"], ["Ticket promedio", "$74"]] },
+  { q: "¿Cuánto tengo que vender este mes?", r: "Tus gastos fijos suman $4,800. Tu mínimo del mes es $9,600.", f: [["Llevas vendido", "$7,250"], ["Te falta", "$2,350"], ["Por día", "$196 en 12 días"]] },
+  { q: "¿Qué pagos vencen esta semana?", r: "Tienes 2 pagos a proveedores esta semana por $6,400.", f: [["Jueves", "Proveedor de telas · $4,100"], ["Sábado", "Bisutería · $2,300"], ["Sin vencer", "3 pedidos más"]] },
+  { q: "¿Cómo va mi equipo?", r: "Dos de tres vendedoras van al ritmo de su meta.", f: [["Ana", "82% de su meta"], ["Luisa", "77% de su meta"], ["Mari", "41% · acompañarla esta semana"]] },
+  { q: "Dame ideas de videos", r: "Con lo más vendido de la semana, te propongo tres reels.", f: [["Reel 1", "3 formas de usar el vestido dorado"], ["Reel 2", "Lo que se llevó la clienta de hoy"], ["Reel 3", "Llegó mercancía: abrimos la caja"]] },
+];
