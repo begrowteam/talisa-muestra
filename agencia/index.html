@@ -50,7 +50,8 @@ ul.ok{list-style:none;display:grid;gap:10px}ul.ok li{display:flex;gap:10px;align
 .seg{display:inline-flex;background:rgba(0,0,0,.06);border-radius:10px;padding:2px;gap:2px}
 .seg button{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:500;transition:background .2s,box-shadow .2s}.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 @media(max-width:1000px){.g3{grid-template-columns:1fr 1fr}}
-@media(max-width:780px){.shell{display:block}aside{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}#nav{display:flex;overflow-x:auto;gap:2px}.nl{white-space:nowrap}.sep,.ext{display:none}.g2,.g3{grid-template-columns:1fr}main{padding-top:28px}}
+.hb{display:none}
+
 
 /* SOCIA por dentro: agentes */
 .agc{--pl:#F0966B;position:relative;background:#000;color:#f5f5f7;border-radius:30px;padding:36px 36px 26px;margin:0 0 44px;overflow:hidden}
@@ -231,6 +232,7 @@ ul.ok{list-style:none;display:grid;gap:10px}ul.ok li{display:flex;gap:10px;align
 
 /* calendario */
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;min-width:780px}
+.sem,.dia .nu em{display:none}
 .dh{font-size:12px;color:var(--soft);font-weight:600;padding:0 6px 2px}
 .dia{background:#fff;border-radius:16px;padding:12px;min-height:124px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh);text-align:left;transition:transform .3s,opacity .3s,box-shadow .3s}
 .dia:hover{transform:translateY(-3px)}.dia.off{opacity:.22}.dia.sel{box-shadow:0 0 0 2px var(--pj),var(--sh)}
@@ -247,18 +249,41 @@ ul.ok{list-style:none;display:grid;gap:10px}ul.ok li{display:flex;gap:10px;align
 .pdfc .tx{padding:24px;display:flex;flex-direction:column;gap:8px;justify-content:center}
 .tree{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;line-height:1.9;padding:18px 22px;color:#1d1d1f;white-space:pre}
 .tree span{color:var(--soft)}
+/* celular */
+@media(max-width:780px){.shell{display:block}
+aside{width:auto;height:auto;position:sticky;top:0;border-right:0;border-bottom:1px solid var(--line);padding:9px 14px;z-index:30;overflow:visible;background:rgba(255,255,255,.86)}
+.marca{padding:0}.marca>div{min-width:0}.marca small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{display:grid;place-items:center;margin-left:auto;width:42px;height:42px;border-radius:13px;background:rgba(0,0,0,.06);font-size:21px;flex:none}
+.hb .x,aside.ab .hb .m{display:none}aside.ab .hb .x{display:block}
+.menu{display:none;padding:12px 0 8px;max-height:calc(100dvh - 62px);overflow:auto;overscroll-behavior:contain}
+aside.ab .menu{display:block;animation:baja .22s ease}
+@keyframes baja{from{opacity:0;transform:translateY(-6px)}}
+.menu .nl{padding:10px 9px;font-size:16px;gap:13px;border-radius:13px}.menu .tile{width:34px;height:34px;border-radius:9px;font-size:17px}
+.vel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:25}aside.ab~.vel{display:block}
+.g2,.g3{grid-template-columns:1fr}main{padding-top:24px}
+.calw{grid-template-columns:minmax(0,1fr)}.cal{min-width:0;grid-template-columns:1fr;gap:8px}.dh{display:none}
+.sem{display:block;font-size:13px;font-weight:700;padding:16px 4px 2px}.sem:first-of-type{padding-top:0}
+.dia{min-height:0;display:grid;grid-template-columns:62px 1fr;gap:2px 10px;padding:12px 14px;align-items:start}.dia:hover{transform:none}
+.dia .nu{grid-row:1/3;flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;color:var(--ink)}.dia .nu em{display:inline;font-style:normal;color:var(--soft)}
+.dia p{font-size:14.5px}.dia small{margin:0}
+.flujo{flex-direction:column;overflow:visible;gap:14px;padding:4px 2px}.flujo .pq{display:none}
+.paso{display:grid;grid-template-columns:34px 1fr;gap:0 12px;text-align:left;padding:0;min-width:0;align-items:center}
+.paso .pt{margin:0;grid-row:1/3}.paso b{font-size:14.5px}.paso small{grid-column:2;font-size:13px}
+.paso:before{top:-14px;left:16px;width:2px;height:14px}
+.adm .tabs{overflow-x:auto;scrollbar-width:none}.adm .tabs button{white-space:nowrap;flex:none;padding:11px 13px}}
 </style>
 </head>
 <body>
 <div class="shell">
 <aside>
-  <div class="marca"><img class="av" src="../img/talisa_hero.jpg" alt=""><div><b>Talisa Sanguinetti</b><small>Sala de estrategia</small></div></div>
-  <nav id="nav"></nav>
+  <div class="marca"><img class="av" src="../img/talisa_hero.jpg" alt=""><div><b>Talisa Sanguinetti</b><small id="donde">Sala de estrategia</small></div><button class="hb" id="hb" aria-label="Abrir menú" aria-expanded="false"><i data-lucide="menu" class="m"></i><i data-lucide="x" class="x"></i></button></div>
+  <div class="menu"><nav id="nav"></nav>
   <div class="sep ext">Ya construido</div>
   <a class="nl ext" href="../" target="_blank"><span class="tile"><i data-lucide="globe"></i></span>Página oficial · cálida</a>
   <a class="nl ext" href="../editorial/" target="_blank"><span class="tile"><i data-lucide="newspaper"></i></span>Página oficial · editorial</a>
-  <a class="nl ext" href="../sistema/" target="_blank"><span class="tile"><i data-lucide="lock-keyhole"></i></span>Sistema interno</a>
+  <a class="nl ext" href="../sistema/" target="_blank"><span class="tile"><i data-lucide="lock-keyhole"></i></span>Sistema interno</a></div>
 </aside>
+<div class="vel" id="vel"></div>
 <main><div class="in" id="app"></div></main>
 </div>
 <script src="datos.js"></script>
@@ -427,7 +452,7 @@ function hojaHTML() { if (st.dia == null) return `<div class="card hoja"><span c
   const [s, d] = st.dia, [t, idea, fid] = SEMANAS[s].dias[d], f = F(fid);
   return `<div class="card hoja up"><span class="cap">Día ${s * 7 + d + 1} · ${DIAS[d]}</span><h3 style="font-size:22px;line-height:1.15;margin:8px 0 14px">${esc(idea)}</h3><div class="row"><span class="mut">Formato</span><b>${esc(t)}</b></div><div class="row"><span class="mut">Funnel</span><b>${esc(corto(f))}</b></div><div class="row"><span class="mut">Palabra</span><span class="kw">${esc(f.regalos[0].k)}</span></div>
     <p class="mut sm" style="margin:14px 0"><b style="color:var(--ink)">Qué grabar.</b> ${esc(GRABAR[t] || "")}</p><a class="btn" href="#/funnel/${fid}">Ver el funnel ${ic("arrow-right")}</a></div>`; }
-const calHTML = () => `<div style="overflow-x:auto;padding:4px 4px 12px"><div class="cal">${DIAS.map((d) => `<div class="dh">${d}</div>`).join("")}${SEMANAS.map((s, si) => s.dias.map(([t, idea, f], di) => `<button class="dia ${st.cal !== "todos" && st.cal !== f ? "off" : ""} ${st.dia && st.dia[0] === si && st.dia[1] === di ? "sel" : ""}" style="--c:${f === "socia" ? "var(--pj)" : f === "master" ? "#1d1d1f" : f === "mastermind" ? "#86868b" : "#c7c7cc"}" data-dia="${si},${di}"><span class="nu">${si * 7 + di + 1}<i></i></span><p>${esc(idea)}</p><small>${esc(t)}</small></button>`).join("")).join("")}</div></div>`;
+const calHTML = () => `<div style="overflow-x:auto;padding:4px 4px 12px"><div class="cal">${DIAS.map((d) => `<div class="dh">${d}</div>`).join("")}${SEMANAS.map((s, si) => `<div class="sem">${esc(s.tema)}</div>` + s.dias.map(([t, idea, f], di) => `<button class="dia ${st.cal !== "todos" && st.cal !== f ? "off" : ""} ${st.dia && st.dia[0] === si && st.dia[1] === di ? "sel" : ""}" style="--c:${f === "socia" ? "var(--pj)" : f === "master" ? "#1d1d1f" : f === "mastermind" ? "#86868b" : "#c7c7cc"}" data-dia="${si},${di}"><span class="nu"><span><em>${DIAS[di]} </em>${si * 7 + di + 1}</span><i></i></span><p>${esc(idea)}</p><small>${esc(t)}</small></button>`).join("")).join("")}</div></div>`;
 V.calendario = () => `<h1 class="up">Calendario. <i>28 días listos para grabar.</i></h1><p class="sub">Cada día dice qué subir y a qué funnel empuja. El viernes siempre lleva palabra clave.</p>
   <div class="seg up" id="segc" style="margin-bottom:20px;flex-wrap:wrap"><button class="${st.cal === "todos" ? "on" : ""}" data-cal="todos">Todos</button>${FUNNELS.map((f) => `<button class="${st.cal === f.id ? "on" : ""}" data-cal="${f.id}">${esc(corto(f))}</button>`).join("")}</div>
   <div class="calw up"><div id="cal">${calHTML()}</div><div id="hoja">${hojaHTML()}</div></div>
@@ -459,8 +484,11 @@ V.entregables = () => { const E = [["Guía: Proveedores a crédito", "5 páginas
 function post() { lucide.createIcons(); ajusta(); const ag = $("#agst"); if (ag && !ag.dataset.ok) { ag.dataset.ok = 1; agInit(); } if ($("#ch")) demoResp(); }
 function ruta() { const h = location.hash || "#/", p = h.slice(2).split("/");
   $("#nav").innerHTML = NAV.map(([href, l, i]) => `<a class="nl ${(href === "#/" ? h === "#/" : h.startsWith(href) || (href === "#/ofertas" && p[0] === "oferta") || (href === "#/funnels" && p[0] === "funnel")) ? "on" : ""}" href="${href}"><span class="tile">${ic(i)}</span>${l}</a>`).join("");
+  const act = NAV.find(([href]) => href === "#/" ? h === "#/" : h.startsWith(href) || (href === "#/ofertas" && p[0] === "oferta") || (href === "#/funnels" && p[0] === "funnel")); $("#donde").textContent = "Sala de estrategia" + (act ? " · " + act[1] : ""); menu(false);
   app.innerHTML = p[0] === "ofertas" ? V.ofertas() : p[0] === "oferta" ? V.oferta(p[1]) : p[0] === "funnels" ? V.funnels() : p[0] === "funnel" ? V.funnel(p[1]) : p[0] === "trafico" ? V.trafico() : p[0] === "calendario" ? V.calendario() : p[0] === "servicios" ? V.servicios() : p[0] === "entregables" ? V.entregables() : V.inicio();
   post(); scrollTo(0, 0); }
+function menu(v) { const a = $("aside"); a.classList.toggle("ab", v); $("#hb").setAttribute("aria-expanded", v); }
+$("#hb").onclick = () => menu(!$("aside").classList.contains("ab")); $("#vel").onclick = () => menu(false); $(".menu").addEventListener("click", (e) => { if (e.target.closest("a")) menu(false); });
 addEventListener("hashchange", ruta); addEventListener("resize", ajusta); addEventListener("resize", agFit);
 document.addEventListener("click", (e) => { const t = e.target, q = (a) => t.closest(`[${a}]`); let b;
   if ((b = q("data-camp"))) { const i = CAMPANAS.findIndex((c) => c.f === b.dataset.camp); st.camp = i < 0 ? null : i; st.adm = "conj"; return; }
