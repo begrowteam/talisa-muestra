@@ -52,6 +52,72 @@ ul.ok{list-style:none;display:grid;gap:10px}ul.ok li{display:flex;gap:10px;align
 @media(max-width:1000px){.g3{grid-template-columns:1fr 1fr}}
 @media(max-width:780px){.shell{display:block}aside{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}#nav{display:flex;overflow-x:auto;gap:2px}.nl{white-space:nowrap}.sep,.ext{display:none}.g2,.g3{grid-template-columns:1fr}main{padding-top:28px}}
 
+/* SOCIA por dentro: agentes */
+.agc{--pl:#F0966B;position:relative;background:#000;color:#f5f5f7;border-radius:30px;padding:36px 36px 26px;margin:0 0 44px;overflow:hidden}
+.agc:before{content:"";position:absolute;inset:0;background:radial-gradient(55% 65% at 38% 64%,rgba(180,85,45,.36),transparent 70%),radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.5px) 0 0/24px 24px;-webkit-mask-image:radial-gradient(95% 95% at 50% 58%,#000 25%,transparent 100%);mask-image:radial-gradient(95% 95% at 50% 58%,#000 25%,transparent 100%);pointer-events:none}
+.agc>*{position:relative}
+.agh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.agh p{color:#a1a1a6;font-size:17px;max-width:560px;margin-top:10px;line-height:1.4}
+.agseg{background:rgba(255,255,255,.12)}.agseg button{color:#f5f5f7}.agseg button.on{background:#f5f5f7;color:#1d1d1f}
+.agw{position:relative;width:100%}
+.agst{position:absolute;left:0;top:0;transform-origin:0 0}
+#agsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.agp{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.5}
+.ags{fill:none;stroke:var(--pl);stroke-width:3;stroke-linecap:round;stroke-dasharray:70 4000;stroke-dashoffset:70;filter:drop-shadow(0 0 6px var(--pl))}
+.agp.h{stroke-dasharray:2 7;stroke:rgba(255,255,255,.12)}.ags.h{stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 0 6px #fff)}
+.ag{position:absolute;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:border-color .45s,box-shadow .45s,opacity .45s,background .6s,color .6s}
+.agq{padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between}
+.agq.on{border-color:rgba(255,255,255,.24)}
+.agq .who{display:flex;align-items:center;gap:10px}.agq img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 16%}
+.agq .who b{display:block;font-size:14px;font-weight:600}.agq .who small{font-size:12px;color:#86868b}
+.agq .mic{margin-left:auto;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:15px;transition:background .3s}
+.agq.on .mic{background:var(--pj);animation:late 1.3s ease-in-out infinite}
+.agq p{font-size:22px;font-weight:600;letter-spacing:-.022em;line-height:1.15;min-height:27px}
+.car{display:inline-block;width:2px;height:22px;background:var(--pl);margin-left:3px;vertical-align:-3px;animation:parp 1s steps(1) infinite}
+.agk{position:absolute;border-radius:50%}
+.agk:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 50%,var(--pj) 78%,#fff 100%);animation:gira 4s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
+.agk.go:before{animation-duration:1.1s}
+.agk .halo{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--pl);opacity:0}
+.agk.go .halo{animation:halo 2.2s ease-out infinite}.agk.go .halo.h2{animation-delay:1.1s}
+.agk .orb{position:absolute;inset:-14%;border-radius:50%;border:1px solid rgba(255,255,255,.09);animation:gira 11s linear infinite}
+.agk .orb b{position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--pl);box-shadow:0 0 12px var(--pl)}
+.agk .orb.o2{inset:-28%;animation-duration:17s;animation-direction:reverse}.agk .orb.o2 b{width:5px;height:5px;top:-3px;margin-left:-2.5px;background:#fff;box-shadow:0 0 10px #fff}
+.agk .kin{position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#4a2616,#0b0b0c 72%);box-shadow:inset 0 0 34px rgba(180,85,45,.5),0 0 70px rgba(180,85,45,.4);display:grid;place-content:center;text-align:center;transition:box-shadow .5s}
+.agk.go .kin{box-shadow:inset 0 0 44px rgba(240,150,107,.6),0 0 110px rgba(180,85,45,.75)}
+.agk .kin b{font-size:25px;font-weight:700;letter-spacing:.05em;line-height:1}.agk .kin small{font-size:11.5px;color:#a1a1a6;margin-top:5px;display:block}
+.agks{position:absolute;text-align:center;font-size:14px;color:#a1a1a6;font-weight:500;white-space:nowrap}
+.agn{display:flex;align-items:center;gap:13px;padding:0 16px;opacity:.45;overflow:hidden}
+.agn .tile{width:40px;height:40px;border-radius:11px;font-size:20px;background:rgba(255,255,255,.12);transition:background .4s}
+.agn .tx{flex:1;min-width:0}.agn .tx b{display:block;font-size:15px;font-weight:600}
+.agn .s{display:block;font-size:12.5px;color:#a1a1a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:18px}
+.agn.on,.agn.ok,.agn.esp{opacity:1}
+.agn.on{border-color:var(--pl);background:rgba(255,255,255,.09);box-shadow:0 0 0 4px rgba(240,150,107,.12),0 0 44px -8px rgba(180,85,45,.85)}
+.agn.on .tile,.agn.ok .tile{background:var(--pj)}
+.agn.esp .s{animation:resp 1.4s ease-in-out infinite}.agn.rec .s{color:var(--pl)}
+.agn.ok .s{color:#f5f5f7;font-weight:600;font-size:13.5px}
+.agn .okk{position:absolute;right:12px;top:12px;width:20px;height:20px;border-radius:50%;background:#f5f5f7;color:#000;display:grid;place-items:center;font-size:13px;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}.agn .okk svg{stroke-width:3}
+.agn.ok .okk{transform:scale(1)}
+.agn .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.07);transition:opacity .4s}.agn .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pj),var(--pl))}
+.agn.ok .bar{opacity:0}
+.ago{display:flex;flex-direction:column;overflow:hidden}
+.ago .oh{height:72px;flex:none;padding:0 18px;display:flex;align-items:center}
+.ago .oh b{display:block;font-size:16px;font-weight:700;letter-spacing:-.02em}.ago .oh small{font-size:12px;color:#86868b}
+.agr{flex:1;padding:0 18px;display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,.09);opacity:0;transform:translateX(-12px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.agr span{font-size:11.5px;color:#86868b}.agr b{font-size:14.5px;font-weight:600;letter-spacing:-.015em}
+.agr.on{opacity:1;transform:none}
+.ago.on{border-color:rgba(255,255,255,.22)}
+.ago.fin{background:#f5f5f7;color:#1d1d1f;border-color:#fff;box-shadow:0 0 90px -12px rgba(240,150,107,.9)}
+.ago.fin .agr{border-top-color:rgba(0,0,0,.08)}.ago.fin .agr span,.ago.fin .oh small{color:#6e6e73}
+.agst.m .agq p{font-size:20px}.agst.m .agn{padding:0 14px;gap:11px;border-radius:16px}.agst.m .agn .tile{width:36px;height:36px;font-size:18px}
+.agst.m .agk .kin b{font-size:17px}.agst.m .agk .kin small{font-size:10px;margin-top:3px}.agst.m .agk .orb.o2{inset:-20%}
+.agst.m .ago .oh{height:46px}.agst.m .agr{flex-direction:row;justify-content:space-between;align-items:center}.agst.m .agr b{font-size:13px}
+.agf{display:flex;gap:14px 34px;align-items:baseline;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+.agf div{display:flex;align-items:baseline;gap:8px}.agf b{font-size:28px;font-weight:700;letter-spacing:-.03em}.agf span{color:#a1a1a6;font-size:14px}.agf small{margin-left:auto;color:#86868b;font-size:12px}
+@keyframes gira{to{transform:rotate(360deg)}}@keyframes halo{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.8);opacity:0}}
+@keyframes parp{50%{opacity:0}}@keyframes resp{50%{opacity:.35}}@keyframes late{50%{box-shadow:0 0 0 7px rgba(180,85,45,.25)}}
+@media(max-width:640px){.agc{padding:26px 16px 20px;border-radius:24px}.agf small{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.agk:before,.agk .orb,.agk .halo{animation:none!important}}
+
 /* portada */
 .hero{position:relative;border-radius:30px;overflow:hidden;background:#000;color:#f5f5f7;min-height:430px;display:flex;align-items:flex-end;margin-bottom:44px}
 .hero img{position:absolute;right:0;top:0;height:100%;width:58%;object-fit:cover;object-position:50% 18%;-webkit-mask-image:linear-gradient(to right,transparent,#000 45%);mask-image:linear-gradient(to right,transparent,#000 45%)}
@@ -189,7 +255,8 @@ ul.ok{list-style:none;display:grid;gap:10px}ul.ok li{display:flex;gap:10px;align
   <div class="marca"><img class="av" src="../img/talisa_hero.jpg" alt=""><div><b>Talisa Sanguinetti</b><small>Sala de estrategia</small></div></div>
   <nav id="nav"></nav>
   <div class="sep ext">Ya construido</div>
-  <a class="nl ext" href="../" target="_blank"><span class="tile"><i data-lucide="globe"></i></span>Página oficial</a>
+  <a class="nl ext" href="../" target="_blank"><span class="tile"><i data-lucide="globe"></i></span>Página oficial · cálida</a>
+  <a class="nl ext" href="../editorial/" target="_blank"><span class="tile"><i data-lucide="newspaper"></i></span>Página oficial · editorial</a>
   <a class="nl ext" href="../sistema/" target="_blank"><span class="tile"><i data-lucide="lock-keyhole"></i></span>Sistema interno</a>
 </aside>
 <main><div class="in" id="app"></div></main>
@@ -231,10 +298,64 @@ const demoHTML = () => { const d = DEMO[st.demo]; return `<div class="mac"><div 
 function demoResp() { const d = DEMO[st.demo], ch = $("#ch"); if (!ch) return; clearTimeout(demoResp.t); demoResp.t = setTimeout(() => { const p = $("#pens"); if (!p) return;
   p.outerHTML = `<div class="msg so up">${esc(d.r)}</div><div class="rep up" style="--d:.15s">${d.f.map(([a, b]) => `<div><span class="mut">${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}</div>`; }, 1100); }
 
+/* SOCIA por dentro: cinco agentes trabajando a la vez */
+const AG = { run: 0, lay: "" };
+const AGL = { d: { W: 1080, H: 600, q: [16, 234, 252, 132], k: [318, 222, 156], n: (i) => [548, 20 + i * 118, 300, 88], o: [900, 96, 180, 408] },
+  m: { W: 380, H: 934, q: [16, 16, 348, 96], k: [134, 134, 112], n: (i) => [44, 276 + i * 82, 292, 70], o: [16, 718, 348, 200] } };
+const agHTML = () => `<section class="agc up" id="agc">
+  <div class="agh"><div><span class="cap" style="color:#a1a1a6">SOCIA por dentro</span><h2 style="margin-top:8px">Cinco agentes. <i>Un solo equipo.</i></h2><p>Ella pide una cosa. SOCIA reparte el trabajo, los agentes se pasan la información y vuelve una sola respuesta.</p></div>
+    <div class="seg agseg" id="agseg">${ESCENAS.map((e, k) => `<button data-esc="${k}">${esc(e.tab)}</button>`).join("")}</div></div>
+  <div class="agw" id="agw"><div class="agst" id="agst"><svg id="agsvg"></svg>
+    <div class="ag agq" id="agq"><div class="who"><img src="${IMG}hero.jpg" alt=""><span><b>Talisa</b><small>le habla a su computadora</small></span><span class="mic">${ic("mic")}</span></div><p><span id="agqt"></span><i class="car"></i></p></div>
+    <div class="agk" id="agk"><span class="halo"></span><span class="halo h2"></span><span class="orb"><b></b></span><span class="orb o2"><b></b></span><div class="kin"><b>SOCIA</b><small>con Claude</small></div></div>
+    <div class="agks" id="agks"></div>
+    ${AGENTES.map(([n, i]) => `<div class="ag agn"><span class="tile">${ic(i)}</span><div class="tx"><b>${n}</b><span class="s"></span></div><span class="okk">${ic("check")}</span><i class="bar"><i></i></i></div>`).join("")}
+    <div class="ag ago" id="ago"><div class="oh"><span><b id="agot"></b><small id="agoc"></small></span></div>${AGENTES.map(() => `<div class="agr"><span></span><b></b></div>`).join("")}</div>
+  </div></div>
+  <div class="agf"><div><b>1</b><span>instrucción, hablando</span></div><div><b>5</b><span>agentes a la vez</span></div><div><b>1</b><span>respuesta para decidir</span></div><small>Datos de ejemplo</small></div></section>`;
+function agLayout(lay) { const L = AGL[lay], s = $("#agst"), d = lay === "d"; s.className = "agst " + lay; s.style.width = L.W + "px"; s.style.height = L.H + "px";
+  const put = (el, [x, y, w, h]) => Object.assign(el.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+  const [kx, ky, kz] = L.k, cx = kx + kz / 2, cy = ky + kz / 2, [ox, oy, ow, oh] = L.o, [qx, qy, qw, qh] = L.q;
+  put($("#agq"), L.q); put($("#agk"), [kx, ky, kz, kz]); put($("#ago"), L.o); put($("#agks"), [cx - 150, ky + kz + (d ? 34 : 10), 300, 18]);
+  const N = AGENTES.map((_, i) => L.n(i)); $$(".agn").forEach((n, i) => put(n, N[i]));
+  const ps = [["in", d ? `M${qx + qw},${cy} L${kx - 8},${cy}` : `M${cx},${qy + qh} L${cx},${ky - 6}`]];
+  N.forEach(([x, y, w, h], i) => { const my = y + h / 2;
+    if (d) { const a = cx + kz / 2 + 8, m1 = (a + x) / 2, ry = oy + 72 + (oh - 72) / 5 * (i + .5), m2 = (x + w + ox) / 2;
+      ps.push(["o" + i, `M${a},${cy} C${m1},${cy} ${m1},${my} ${x},${my}`], ["b" + i, `M${x + w},${my} C${m2},${my} ${m2},${ry} ${ox},${ry}`]); }
+    else ps.push(["o" + i, `M${cx},${ky + kz + 4} C${cx},${ky + kz + 26} 22,${ky + kz + 8} 22,${ky + kz + 34} L22,${my - 10} Q22,${my} 32,${my} L${x},${my}`],
+      ["b" + i, `M${x + w},${my} L${x + w + 12},${my} Q${x + w + 22},${my} ${x + w + 22},${my + 10} L${x + w + 22},${oy - 28} C${x + w + 22},${oy - 4} ${cx},${oy - 26} ${cx},${oy}`]); });
+  let h = ""; if (d) { const set = new Set(); ESCENAS.forEach((e) => e.a.forEach((a, i) => a.de && set.add(a.de[0] + "-" + i)));
+    set.forEach((k) => { const [a, b] = k.split("-").map(Number), [x, y, w, hh] = N[a], y1 = y + hh / 2 + (b > a ? 22 : -22), y2 = N[b][1] + hh / 2 + (b > a ? -22 : 22), bx = x + w + 34 + Math.abs(b - a) * 5;
+      h += `<path class="agp h" d="M${x + w},${y1} C${bx},${y1} ${bx},${y2} ${x + w},${y2}"/><path class="ags h" id="agp-h${k}" d="M${x + w},${y1} C${bx},${y1} ${bx},${y2} ${x + w},${y2}"/>`; }); }
+  $("#agsvg").innerHTML = ps.map(([id, dd]) => `<path class="agp" d="${dd}"/><path class="ags" id="agp-${id}" d="${dd}"/>`).join("") + h; }
+function agFit() { const w = $("#agw"); if (!w) return; const lay = w.clientWidth < 640 ? "m" : "d"; if (lay !== AG.lay) { AG.lay = lay; agLayout(lay); }
+  const L = AGL[lay], k = w.clientWidth / L.W; $("#agst").style.transform = `scale(${k})`; w.style.height = L.H * k + "px"; }
+const agZ = (ms, tk) => new Promise((ok, no) => setTimeout(() => (tk === AG.run && $("#agst") ? ok() : no()), ms));
+async function agType(el, t, tk, v = 18) { el.textContent = ""; for (const c of t) { el.textContent += c; await agZ(v, tk); } }
+function agStreak(id, dur = 620) { const p = $("#agp-" + id); if (!p) return agZ(120, AG.run).catch(() => {}); return p.animate([{ strokeDashoffset: 70 }, { strokeDashoffset: -p.getTotalLength() }], { duration: dur, easing: "cubic-bezier(.45,0,.25,1)" }).finished.catch(() => {}); }
+function agReset() { $("#agqt").textContent = ""; $("#agq").classList.remove("on"); $("#agk").classList.remove("go"); $("#agks").textContent = "En espera"; $("#agot").textContent = "Respuesta"; $("#agoc").textContent = "0 de 5"; $("#ago").classList.remove("on", "fin");
+  $$(".agn").forEach((n) => { n.classList.remove("on", "ok", "esp", "rec"); $(".s", n).textContent = "En espera"; const b = $(".bar i", n); b.style.transition = "none"; b.style.width = "0"; }); $$(".agr").forEach((r) => r.classList.remove("on")); }
+async function agPlay(k) { const tk = ++AG.run, E = ESCENAS[k], vivo = () => { if (tk !== AG.run) throw 0; };
+  $$("#agseg button").forEach((b, i) => b.classList.toggle("on", i === k));
+  try { agReset(); const ks = $("#agks"), core = $("#agk"), nodos = $$(".agn"), filas = $$(".agr");
+    await agZ(600, tk); $("#agq").classList.add("on"); await agType($("#agqt"), E.q, tk, 52); await agZ(450, tk);
+    ks.textContent = "Entiende lo que pidió"; core.classList.add("go"); await agStreak("in", 560); vivo(); await agZ(700, tk);
+    ks.textContent = "Reparte el trabajo"; E.a.forEach((_, i) => setTimeout(() => tk === AG.run && agStreak("o" + i, 640), i * 120)); await agZ(640 + 4 * 120, tk);
+    ks.textContent = "Cinco agentes trabajando a la vez"; let n = 0; const sol = [], hecho = E.a.map(() => new Promise((r) => sol.push(r)));
+    await Promise.all(E.a.map(async (a, i) => { const nd = nodos[i], s = $(".s", nd), bar = $(".bar i", nd);
+      if (a.de) { nd.classList.add("esp"); s.textContent = "Espera a " + AGENTES[a.de[0]][0]; await hecho[a.de[0]]; vivo(); await agStreak(`h${a.de[0]}-${i}`, 560); vivo(); nd.classList.remove("esp"); nd.classList.add("on", "rec"); await agType(s, a.de[1], tk, 15); await agZ(850, tk); nd.classList.remove("rec"); }
+      nd.classList.add("on"); const paso = a.t / a.p.length;
+      for (let j = 0; j < a.p.length; j++) { bar.getBoundingClientRect(); bar.style.transition = `width ${paso}ms linear`; bar.style.width = (j + 1) / a.p.length * 100 + "%"; await agType(s, a.p[j], tk, 15); await agZ(Math.max(250, paso - a.p[j].length * 15), tk); }
+      nd.classList.remove("on"); nd.classList.add("ok"); s.textContent = a.r; sol[i](); await agStreak("b" + i, 580); vivo();
+      const r = filas[i]; $("span", r).textContent = a.o[0]; $("b", r).textContent = a.o[1]; r.classList.add("on"); $("#ago").classList.add("on"); $("#agoc").textContent = ++n + " de 5"; if (n === 1) ks.textContent = "Une las respuestas"; }));
+    await agZ(350, tk); core.classList.remove("go"); ks.textContent = "Listo"; $("#agot").textContent = E.fin; $("#agoc").textContent = "5 de 5 · una sola respuesta"; $("#ago").classList.add("fin");
+    await agZ(4600, tk); agPlay((k + 1) % ESCENAS.length); } catch (e) {} }
+function agInit() { AG.lay = ""; AG.run++; agFit(); agReset(); $$("#agseg button")[0].classList.add("on"); const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { io.disconnect(); if ($("#agst")) agPlay(0); } }, { threshold: .3 }); io.observe($("#agw")); }
+
 V.oferta = (id) => { const o = O(id); if (!o) return V.ofertas(); const f = F(id === "kit" ? "socia" : id);
   return `<a class="lk sm" href="#/ofertas">${ic("chevron-left")}Infoproductos</a>
   <div class="up" style="margin:14px 0 8px"><span class="chip ${o.ganador ? "p" : "k"}">${o.ganador ? "Oferta ganadora" : esc(o.tipo)}</span><h1 style="margin-top:14px">${esc(o.nombre)}.</h1><p style="font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.028em;line-height:1.12;color:var(--soft);max-width:760px;margin-top:6px">${esc(o.frase)}</p><p class="sub">${esc(o.que)}</p></div>
-  ${id === "socia" ? `<div class="up" style="margin-bottom:16px" id="demo">${demoHTML()}</div><p class="soft sm" style="margin:-4px 0 30px;text-align:center">Toca una pregunta. Así le responde SOCIA a la dueña de la tienda.</p>` : `<div class="up" style="border-radius:var(--r);overflow:hidden;aspect-ratio:21/9;margin-bottom:16px"><img src="${IMG}${o.foto}.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 24%"></div>`}
+  ${id === "socia" ? `${agHTML()}<h2 class="up">Y se lo pide hablando. <i>Pruébalo.</i></h2><p class="sub" style="margin-bottom:22px">Cada pregunta la responde el agente que le toca.</p><div class="up" style="margin-bottom:16px" id="demo">${demoHTML()}</div><p class="soft sm" style="margin:-4px 0 30px;text-align:center">Toca una pregunta. Así le responde SOCIA a la dueña de la tienda.</p>` : `<div class="up" style="border-radius:var(--r);overflow:hidden;aspect-ratio:21/9;margin-bottom:16px"><img src="${IMG}${o.foto}.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 24%"></div>`}
   <div class="grid g2"><div class="card dk up"><span class="cap">Lo que recibe</span><div style="margin:16px 0 24px;display:grid;gap:11px">${o.incluye.map((x) => `<div style="display:flex;gap:10px">${ic("check")}<span>${esc(x)}</span></div>`).join("")}</div>
       <span class="cap">De regalo</span><div style="margin:16px 0 4px;display:grid;gap:11px">${o.regalos.map((x) => `<div style="display:flex;gap:10px">${ic("gift")}<span>${esc(x)}</span></div>`).join("")}</div>
       <div class="row" style="margin-top:20px;border-top:1px solid rgba(255,255,255,.12);padding-top:20px"><span class="pr">${o.precio}</span><span class="mut sm" style="text-align:right">${esc(o.precioNota)}</span></div></div>
@@ -335,15 +456,16 @@ V.entregables = () => { const E = [["Guía: Proveedores a crédito", "5 páginas
 └─ plantillas/          <span>ventas, nómina, gastos…</span></div></div>
     <div class="card up" style="--d:.08s">${[["reporte-de-ventas", "El resumen del día, la semana o el mes"], ["nomina-y-equilibrio", "Cuánto hay que vender para pagar todo"], ["proveedores-a-credito", "Guiones y control de pagos"], ["metas-del-equipo", "Metas por vendedora y seguimiento"], ["contenido-de-la-tienda", "Ideas de videos con lo que se vendió"]].map(([a, b]) => `<div class="row"><span><b>${a}</b><br><span class="mut sm">${b}</span></span></div>`).join("")}<a class="btn" style="margin-top:16px" href="entregables/socia-repo.zip">Descargar ${ic("download")}</a></div></div>`; };
 
-function post() { lucide.createIcons(); ajusta(); if ($("#ch")) demoResp(); }
+function post() { lucide.createIcons(); ajusta(); const ag = $("#agst"); if (ag && !ag.dataset.ok) { ag.dataset.ok = 1; agInit(); } if ($("#ch")) demoResp(); }
 function ruta() { const h = location.hash || "#/", p = h.slice(2).split("/");
   $("#nav").innerHTML = NAV.map(([href, l, i]) => `<a class="nl ${(href === "#/" ? h === "#/" : h.startsWith(href) || (href === "#/ofertas" && p[0] === "oferta") || (href === "#/funnels" && p[0] === "funnel")) ? "on" : ""}" href="${href}"><span class="tile">${ic(i)}</span>${l}</a>`).join("");
   app.innerHTML = p[0] === "ofertas" ? V.ofertas() : p[0] === "oferta" ? V.oferta(p[1]) : p[0] === "funnels" ? V.funnels() : p[0] === "funnel" ? V.funnel(p[1]) : p[0] === "trafico" ? V.trafico() : p[0] === "calendario" ? V.calendario() : p[0] === "servicios" ? V.servicios() : p[0] === "entregables" ? V.entregables() : V.inicio();
   post(); scrollTo(0, 0); }
-addEventListener("hashchange", ruta); addEventListener("resize", ajusta);
+addEventListener("hashchange", ruta); addEventListener("resize", ajusta); addEventListener("resize", agFit);
 document.addEventListener("click", (e) => { const t = e.target, q = (a) => t.closest(`[${a}]`); let b;
   if ((b = q("data-camp"))) { const i = CAMPANAS.findIndex((c) => c.f === b.dataset.camp); st.camp = i < 0 ? null : i; st.adm = "conj"; return; }
   if ((b = q("data-vista"))) { st.vista = b.dataset.vista; const f = F(location.hash.split("/")[2]); $("#vista").innerHTML = vistaHTML(f); $$("#segv button").forEach((x) => x.classList.toggle("on", x === b)); return post(); }
+  if ((b = q("data-esc"))) return agPlay(+b.dataset.esc);
   if ((b = q("data-demo"))) { st.demo = +b.dataset.demo; $("#demo").innerHTML = demoHTML(); return post(); }
   if ((b = q("data-adm"))) { st.adm = b.dataset.adm; $("#adm").innerHTML = admHTML(); return post(); }
   if ((b = q("data-campi"))) { const i = +b.dataset.campi; st.camp = i < 0 ? null : i; if (b.dataset.ir) st.adm = b.dataset.ir; else if (i >= 0 && st.adm === "camp" && st._last === i) st.adm = "conj"; st._last = i; $("#adm").innerHTML = admHTML(); return post(); }

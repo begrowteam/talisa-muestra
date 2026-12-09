@@ -153,3 +153,27 @@ const DEMO = [
   { q: "¿Cómo va mi equipo?", r: "Dos de tres vendedoras van al ritmo de su meta.", f: [["Ana", "82% de su meta"], ["Luisa", "77% de su meta"], ["Mari", "41% · acompañarla esta semana"]] },
   { q: "Dame ideas de videos", r: "Con lo más vendido de la semana, te propongo tres reels.", f: [["Reel 1", "3 formas de usar el vestido dorado"], ["Reel 2", "Lo que se llevó la clienta de hoy"], ["Reel 3", "Llegó mercancía: abrimos la caja"]] },
 ];
+
+/* SOCIA por dentro: los cinco agentes y las escenas de la animación (datos de ejemplo) */
+const AGENTES = [["Ventas", "trending-up"], ["Nómina", "calculator"], ["Proveedores", "truck"], ["Equipo", "users"], ["Contenido", "clapperboard"]];
+/* cada agente: p = lo que va haciendo, r = resultado, o = fila de la respuesta, t = milisegundos, de = [de quién recibe, qué recibe] */
+const ESCENAS = [
+  { tab: "El lunes", q: "Prepárame el lunes.", fin: "Tu lunes, listo.", a: [
+    { p: ["Leyendo ventas.csv", "Comparando con la semana pasada"], r: "$11,840 · 14% arriba", o: ["Ventas de la semana", "$11,840"], t: 2300 },
+    { p: ["Sumando gastos fijos", "Calculando el mínimo del mes"], r: "Mínimo del mes: $9,600", o: ["Te falta para el mínimo", "$2,350"], t: 3100 },
+    { p: ["Revisando proveedores.csv", "Ordenando pagos por fecha"], r: "2 pagos esta semana", o: ["Pagos a proveedores", "2 · $6,400"], t: 3900 },
+    { p: ["Midiendo a cada vendedora"], r: "Mari va al 41% de su meta", o: ["Acompañar a", "Mari · 41%"], t: 1700, de: [1, "Recibe de Nómina: la meta del mes"] },
+    { p: ["Escribiendo tres guiones"], r: "3 reels con el vestido dorado", o: ["Videos de la semana", "3 guiones"], t: 2100, de: [0, "Recibe de Ventas: lo más vendido"] } ] },
+  { tab: "Llegó mercancía", q: "Llegó mercancía nueva.", fin: "Mercancía recibida.", a: [
+    { p: ["Buscando qué se agotó"], r: "Repone 3 de tus 5 más vendidos", o: ["Reposición", "3 de 5 más vendidos"], t: 1800, de: [2, "Recibe de Proveedores: el pedido"] },
+    { p: ["Costo por prenda", "Margen con tu precio"], r: "Margen del pedido: 58%", o: ["Margen del pedido", "58%"], t: 2600, de: [2, "Recibe de Proveedores: el costo"] },
+    { p: ["Registrando el pedido", "Anotando el pago a 25 días"], r: "$4,100 a pagar en 25 días", o: ["Pago al proveedor", "$4,100 en 25 días"], t: 2200 },
+    { p: ["Repartiendo metas por prenda"], r: "Meta: 40 piezas en 10 días", o: ["Meta del equipo", "40 piezas en 10 días"], t: 1700, de: [0, "Recibe de Ventas: qué reponer"] },
+    { p: ["Guion: abrimos la caja"], r: "Reel de llegada listo", o: ["Video de llegada", "Abrimos la caja"], t: 3400 } ] },
+  { tab: "Cierre de mes", q: "Cierra el mes.", fin: "Mes cerrado.", a: [
+    { p: ["Sumando el mes", "Mejor semana y mejor prenda"], r: "$46,300 vendidos en el mes", o: ["Ventas del mes", "$46,300"], t: 2400 },
+    { p: ["Cubriendo nómina y fijos"], r: "Gastos fijos cubiertos", o: ["Gastos fijos", "$4,800 cubiertos"], t: 1800, de: [0, "Recibe de Ventas: el total del mes"] },
+    { p: ["Cruzando pagos hechos", "Buscando vencidos"], r: "Sin pagos vencidos", o: ["Proveedores", "Al día"], t: 3300 },
+    { p: ["Sumando ventas por vendedora"], r: "2 de 3 cumplieron su meta", o: ["Equipo", "2 de 3 en meta"], t: 2000, de: [0, "Recibe de Ventas: ventas por persona"] },
+    { p: ["Armando el plan de 28 días"], r: "Calendario del mes listo", o: ["Contenido", "28 días planeados"], t: 4100 } ] },
+];
