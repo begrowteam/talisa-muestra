@@ -1,0 +1,134 @@
+/* Sala de estrategia · Talisa Sanguinetti · datos editables (propuesta de la agencia, por confirmar con Talisa) */
+const IMG = "../img/talisa_";
+const PAISES = "México · Colombia · Perú · Guatemala · Costa Rica · El Salvador";
+
+const OFERTAS = [
+  { id: "socia", ganador: true, nombre: "SOCIA", tipo: "Infoproducto estrella", precio: "$40", precioNota: "pago único de lanzamiento · luego $70 y $100",
+    frase: "La socia con IA que lleva tu tienda mientras tú vives.", foto: "bali",
+    que: "El sistema con Claude que Talisa armó para su marca de ropa, empaquetado para instalarlo en cualquier tienda: reportes de ventas, nómina, proveedores, metas del equipo y contenido, todo hablándole a la computadora.",
+    lenguaje: "Si yo lo armé para mi marca desde Mérida y hoy la dirijo desde Bali, ¿por qué tú no?",
+    incluye: ["Clases grabadas: instala SOCIA en tu negocio paso a paso", "Repositorio SOCIA con 5 habilidades listas (ventas, nómina, proveedores, metas, contenido)", "Plantillas de números de la tienda", "Comunidad de mujeres que ya la usan"],
+    regalos: ["Guía PDF: Proveedores a crédito (guion de negociación)", "Checklist PDF: ¿Tu tienda funciona sin ti?", "Cuaderno PDF de la masterclass"],
+    porque: ["Regalo que se puede tocar: repositorio y habilidades, no solo videos", "Precio de impulso que sube por fechas: crea urgencia real", "Ella es su propio caso: lo usa en su marca", "Abre la puerta al mastermind y a los servicios de alto valor"],
+    sube: "Mastermind Mujeres de Alto Valor" },
+  { id: "master", nombre: "Masterclass $50K", tipo: "Entrada", precio: "$10", precioNota: "en vivo · dos horas",
+    frase: "Cómo vendí 50 mil dólares en un mes con 600 de anuncios.", foto: "clase",
+    que: "Clase en vivo donde Talisa cuenta, etapa por etapa, el mes que vendió 50 mil dólares atendiendo la tienda con su hermana.",
+    lenguaje: "No vengo a convencerte. Vengo a mostrarte el proceso.",
+    incluye: ["Dos horas en vivo con preguntas", "Las etapas del mes de 50 mil", "Cómo armó los anuncios con 600 dólares"],
+    regalos: ["Cuaderno PDF para seguir la clase", "Grabación por 7 días"],
+    porque: ["Llena la sala barato: mucha gente, poco riesgo", "Al final se presenta SOCIA con precio de lanzamiento"], sube: "SOCIA" },
+  { id: "kit", nombre: "Kit Proveedores a Crédito", tipo: "Infoproducto corto", precio: "$27", precioNota: "descarga inmediata",
+    frase: "Que tu dinero deje de estar parado en mercancía.", foto: "proveedores",
+    que: "Los guiones con los que Talisa pasó de pagar por adelantado a pagar 15 o 25 días después de recibir la mercancía.",
+    lenguaje: "O me das crédito o me voy con el que sí me lo da.",
+    incluye: ["Guía ampliada con 6 guiones de negociación", "Plantilla de control de pagos a proveedores", "Mensajes listos para WhatsApp"],
+    regalos: ["Checklist PDF: ¿Tu tienda funciona sin ti?"],
+    porque: ["Resuelve un dolor concreto y rápido", "Sirve de oferta extra al pagar SOCIA"], sube: "SOCIA" },
+  { id: "mastermind", nombre: "Mastermind Mujeres de Alto Valor", tipo: "Programa en grupo", precio: "$497", precioNota: "8 semanas · cupo de 20",
+    frase: "Ocho semanas para que tu tienda camine sin ti.", foto: "tienda",
+    que: "Grupo pequeño con Talisa: números, equipo, proveedores, anuncios y SOCIA instalada en cada negocio.",
+    lenguaje: "Mientras más lejos estés y tu negocio siga funcionando, más claro está que es un éxito.",
+    incluye: ["8 sesiones en vivo en grupo", "Revisión de los números de cada tienda", "SOCIA instalada y funcionando", "Grupo privado de WhatsApp"],
+    regalos: ["Todo SOCIA incluido", "Kit Proveedores a Crédito"],
+    porque: ["Solo se ofrece a quienes ya compraron: venta más fácil", "Genera los casos de éxito de la marca"], sube: "Servicios de alto valor" },
+];
+
+const SERVICIOS = [
+  { n: "Auditoría de tienda", p: "$800", d: "Una sesión larga y un informe: números, equipo, proveedores y anuncios. Sale con plan de 30 días.", para: "Tiendas con más de un año vendiendo." },
+  { n: "SOCIA hecha para ti", p: "$3,000", d: "El equipo instala y adapta SOCIA en tu empresa: tus productos, tu nómina, tus proveedores y tus reportes.", para: "Dueñas que no quieren instalar nada ellas.", top: true },
+  { n: "Mentoría 1 a 1 · 90 días", p: "$5,000", d: "Talisa contigo cada semana por tres meses. Cupos muy limitados.", para: "Marcas que ya facturan y quieren abrir más puntos o soltar la operación." },
+];
+
+/* Cada funnel: página (lo que se ve), videos (con nicho, avatar y público), regalos con palabra clave y el chat que vende */
+const FUNNELS = [
+  { id: "master", nombre: "Funnel Masterclass", oferta: "Masterclass $50K · $10", color: "#C98A2B", foto: "clase",
+    meta: "Llenar la sala con emprendedoras de Latinoamérica y presentar SOCIA al final.",
+    ruta: ["Video o anuncio", "Comenta CLASE", "Chat automático", "Página de registro", "Pago $10", "Grupo de WhatsApp", "Clase en vivo", "Oferta SOCIA"],
+    pagina: { tit: "Cómo vendí $50,000 en un mes con $600 de anuncios", sub: "Clase en vivo de dos horas. Te cuento cada etapa, con mis números.", cta: "Apartar mi lugar por $10",
+      puntos: ["Las 4 etapas del mes de 50 mil", "Qué anuncios puse y cuánto gasté", "Lo que haría distinto hoy"],
+      widgets: ["Contador regresivo a la fecha de la clase", "Lugares disponibles en vivo", "Botón de pago con Mercado Pago o Stripe", "Aviso: “Ana de Lima acaba de apartar su lugar”"] },
+    videos: [
+      { t: "Historia", h: "Mi gerente me robó 16 mil dólares. Así me di cuenta.", i: "Detener el dedo y ganar confianza con una derrota real.", n: "Tiendas de ropa y accesorios", a: "Dueña con empleados que no revisa su inventario", p: "Mujeres 25-45, intereses: boutique, emprendimiento" },
+      { t: "Números", h: "600 dólares de anuncios, 50 mil en ventas. Te enseño la cuenta.", i: "Prueba: mostrar el resultado con números.", n: "Negocios físicos que pautan poco", a: "Emprendedora que cree que pautar es caro", p: "Público frío en Perú, Colombia y Centroamérica" },
+      { t: "Tutorial", h: "El video que le grabo a cada clienta que entra a mi tienda.", i: "Dar un consejo que se pueda usar hoy.", n: "Tiendas con local", a: "Dueña que no sabe qué publicar", p: "Seguidoras y parecidas a seguidoras" },
+      { t: "Objeción", h: "“Eso funciona en México, aquí no.” Mira.", i: "Tumbar la excusa de país.", n: "Emprendedoras de Latinoamérica", a: "La que duda si le aplica", p: "Quienes vieron 50% de otros videos" },
+      { t: "Invitación", h: "El jueves te cuento todo en vivo. Cuesta 10 dólares.", i: "Llamar a la acción directa.", n: "Todas las anteriores", a: "La que ya la sigue y no ha comprado", p: "Quienes escribieron CLASE y no pagaron" },
+    ],
+    regalos: [{ n: "Cuaderno de la masterclass", f: "Cuaderno_Masterclass_50K.pdf", k: "CLASE", d: "Hojas para anotar sus números durante la clase." }, { n: "Checklist: ¿Tu tienda funciona sin ti?", f: "Checklist_Tu_Tienda_Sin_Ti.pdf", k: "LISTA", d: "20 puntos para medirse en cinco minutos." }],
+    chat: [["ella", "CLASE"], ["bot", "¡Hola! Soy Talisa 👋 Te mando el cuaderno de la clase. ¿Tienes tienda física, en línea o las dos?"], ["ella", "Física"], ["bot", "Perfecto, la clase te va a servir mucho. Es el jueves, en vivo, y cuesta $10. Aquí apartas tu lugar 👉 (enlace)"], ["bot", "Mañana te recuerdo. Y te dejo el cuaderno en PDF para que llegues lista."]] },
+
+  { id: "socia", nombre: "Funnel SOCIA", oferta: "SOCIA · $40 → $70 → $100", color: "#B4552D", foto: "bali",
+    meta: "Vender el infoproducto estrella todos los días, sin depender de una fecha.",
+    ruta: ["Video o anuncio", "Comenta SOCIA", "Chat automático", "Página de venta", "Pago único", "Oferta extra: Kit $27", "Descarga e instalación", "Invitación al mastermind"],
+    pagina: { tit: "SOCIA: la socia con IA que lleva tu tienda mientras tú vives", sub: "El sistema que armé para mi marca de ropa. Hoy la dirijo desde Bali. Instálalo en tu negocio siguiendo mis pasos.", cta: "Quiero mi SOCIA por $40",
+      puntos: ["Pídele el reporte de ventas y te lo da en segundos", "Tu nómina y tu punto de equilibrio siempre al día", "Guiones para negociar con proveedores", "Ideas de contenido con lo que vendiste esta semana"],
+      widgets: ["Precio que sube por fechas, con contador", "Video de demostración: Talisa hablándole a SOCIA", "Lista de regalos con su valor", "Chat de dudas que responde solo", "Botón de pago y descarga inmediata"] },
+    videos: [
+      { t: "Demostración", h: "Le pregunto a mi computadora cuánto vendí hoy. Mira lo que responde.", i: "Mostrar el producto funcionando.", n: "Dueñas de tienda que usan Excel", a: "La que hace reportes a mano de noche", p: "Mujeres 25-45, intereses: negocio propio, Shopify, boutique" },
+      { t: "Estilo de vida", h: "Estoy en Bali. Mi tienda en Mérida abrió hace una hora.", i: "Deseo: mostrar la vida que da el sistema.", n: "Emprendedoras atadas al local", a: "La que no toma vacaciones hace años", p: "Público frío de Latinoamérica" },
+      { t: "Historia", h: "Tenía todo en la cabeza. Hasta que un día no pude estar.", i: "Dolor: qué pasa cuando la dueña falta.", n: "Negocios que dependen de una persona", a: "Dueña que es la única que sabe todo", p: "Quienes vieron los videos de historia" },
+      { t: "Regalo", h: "Te regalo las 5 habilidades que uso en mi tienda.", i: "Hacer fácil la compra con el regalo.", n: "Curiosas de la inteligencia artificial", a: "La que ya usa ChatGPT o Claude", p: "Intereses: inteligencia artificial, productividad" },
+      { t: "Objeción", h: "“Yo no sé de tecnología.” Yo tampoco sabía.", i: "Quitar el miedo técnico.", n: "Todas", a: "La que cree que es para programadores", p: "Quienes visitaron la página y no compraron" },
+    ],
+    regalos: [{ n: "Guía: Proveedores a crédito", f: "Guia_Proveedores_a_Credito.pdf", k: "CRÉDITO", d: "El guion para pedir pago a 15 o 25 días." }, { n: "Repositorio SOCIA (muestra)", f: "socia-repo.zip", k: "SOCIA", d: "Las 5 habilidades listas para instalar." }],
+    chat: [["ella", "SOCIA"], ["bot", "¡Hola! Te cuento rápido: SOCIA es el sistema que uso para llevar mi tienda desde donde esté. ¿Hoy cómo llevas tus ventas: cuaderno, Excel o un programa?"], ["ella", "Excel"], ["bot", "Igual que yo antes 😅 Con SOCIA le pides el reporte hablando y listo. Está en $40 hasta el viernes. Mira cómo funciona 👉 (enlace)"], ["bot", "Si entras hoy te llevas de regalo mi guía de proveedores a crédito."]] },
+
+  { id: "mastermind", nombre: "Funnel Mastermind", oferta: "Mujeres de Alto Valor · $497", color: "#5F7A52", foto: "tienda",
+    meta: "Subir a las compradoras de SOCIA a un grupo de ocho semanas. Solo por invitación.",
+    ruta: ["Correo y WhatsApp a compradoras", "Video privado", "Página de aplicación", "Formulario corto", "Llamada de 15 minutos", "Pago", "Grupo privado"],
+    pagina: { tit: "Mujeres de Alto Valor: ocho semanas para que tu tienda camine sin ti", sub: "Grupo de 20 mujeres. Conmigo, cada semana, revisando tu negocio.", cta: "Quiero aplicar",
+      puntos: ["Tus números claros en la semana 2", "Equipo con metas en la semana 4", "Proveedores a crédito en la semana 6", "SOCIA funcionando en tu tienda"],
+      widgets: ["Formulario de aplicación por pasos", "Agenda para reservar la llamada", "Barra de cupos: 20 lugares", "Testimonios (se llenan con las primeras alumnas)"] },
+    videos: [
+      { t: "Invitación privada", h: "Esto no lo voy a publicar. Es solo para las que ya están dentro.", i: "Exclusividad.", n: "Compradoras de SOCIA", a: "La que ya instaló y quiere más", p: "Lista de compradoras" },
+      { t: "Detrás de cámaras", h: "Así reviso mi tienda cada lunes desde donde esté.", i: "Mostrar el método completo.", n: "Tiendas con equipo", a: "Dueña con 2 o más empleadas", p: "Compradoras y asistentes a la masterclass" },
+      { t: "Derrota", h: "Perdí a mi mejor equipo por no cuidarlo. No te pase.", i: "Urgencia por el costo de no actuar.", n: "Negocios con rotación", a: "La que cambia de empleadas cada mes", p: "Quienes abrieron el correo" },
+      { t: "Preguntas", h: "Respondo las 5 dudas que más me hacen del grupo.", i: "Resolver dudas antes de la llamada.", n: "Interesadas", a: "La que ya aplicó", p: "Quienes llenaron el formulario" },
+    ],
+    regalos: [{ n: "Checklist: ¿Tu tienda funciona sin ti?", f: "Checklist_Tu_Tienda_Sin_Ti.pdf", k: "VALOR", d: "Su puntaje define si está lista para el grupo." }],
+    chat: [["ella", "VALOR"], ["bot", "¡Hola! Qué gusto. El grupo es pequeño, así que primero quiero conocerte. ¿Cuánto tiempo lleva tu tienda?"], ["ella", "3 años"], ["bot", "Perfecto, es justo para ti. Llena esta aplicación (2 minutos) y agendamos una llamada corta 👉 (enlace)"]] },
+
+  { id: "alto", nombre: "Funnel Alto Valor", oferta: "Servicios desde $800", color: "#4E5A78", foto: "numeros",
+    meta: "Llevar a las dueñas que ya facturan a los servicios uno a uno.",
+    ruta: ["Contenido de autoridad", "Mensaje directo", "Aplicación", "Llamada de diagnóstico", "Propuesta en PDF", "Pago", "Servicio"],
+    pagina: { tit: "Trabaja conmigo, uno a uno", sub: "Para marcas que ya venden y quieren soltar la operación sin perder el control.", cta: "Agendar diagnóstico",
+      puntos: ["Auditoría de tienda", "SOCIA hecha para ti", "Mentoría 1 a 1 por 90 días"],
+      widgets: ["Agenda de llamadas", "Formulario que filtra por facturación", "Propuesta en PDF desde el sistema interno", "Enlace de aceptación y pago"] },
+    videos: [
+      { t: "Autoridad", h: "Once años, tres tiendas, dos cerradas. Lo que aprendí.", i: "Posicionarla como referente.", n: "Marcas de moda establecidas", a: "Dueña que factura y está agotada", p: "Mujeres 30-50 con negocio propio" },
+      { t: "Caso propio", h: "Mis proveedores hoy me dan crédito. Antes yo les pagaba por adelantado.", i: "Demostrar criterio de negocio.", n: "Marcas que compran mercancía", a: "La que tiene el dinero parado", p: "Parecidas a compradoras" },
+      { t: "Filtro", h: "Esto no es para todas. Si apenas empiezas, mira mi clase de 10 dólares.", i: "Subir el valor y filtrar.", n: "Negocios en marcha", a: "La que ya vende todos los meses", p: "Quienes interactúan seguido" },
+    ],
+    regalos: [{ n: "Guía: Proveedores a crédito", f: "Guia_Proveedores_a_Credito.pdf", k: "DIAGNÓSTICO", d: "Se entrega al agendar la llamada." }],
+    chat: [["ella", "DIAGNÓSTICO"], ["bot", "¡Hola! Para ver si te puedo ayudar: ¿cuánto vende tu tienda al mes, más o menos?"], ["ella", "Unos 15 mil dólares"], ["bot", "Entonces sí vale la pena que hablemos. Elige tu horario aquí 👉 (enlace). Te mando mi guía de proveedores mientras tanto."]] },
+];
+
+/* Tráfico pago: maqueta. Los números son presupuestos y metas propuestas, NO resultados. */
+const CAMPANAS = [
+  { f: "master", n: "MC · Registros masterclass · Latam frío", obj: "Clientes potenciales", pres: 15, meta: "Registro < $1.50", pub: "Mujeres 25-45 · intereses boutique y emprendimiento", pais: "PE · CO · GT · CR · SV", cre: "Números + Historia" },
+  { f: "master", n: "MC · Recordatorio · quienes escribieron CLASE", obj: "Mensajes", pres: 5, meta: "Asistencia > 40%", pub: "Personas que abrieron el chat y no pagaron", pais: "Todos", cre: "Invitación" },
+  { f: "socia", n: "SOCIA · Ventas · Latam frío", obj: "Ventas", pres: 20, meta: "Venta < $15", pub: "Dueñas de tienda · intereses IA y negocio", pais: "PE · CO · GT · CR · SV · MX", cre: "Demostración + Estilo de vida" },
+  { f: "socia", n: "SOCIA · Mensajes · palabra SOCIA", obj: "Mensajes", pres: 10, meta: "Chat < $0.60", pub: "Parecidas a quienes compraron", pais: "PE · CO · MX", cre: "Regalo" },
+  { f: "socia", n: "SOCIA · Recuperar · vieron la página", obj: "Ventas", pres: 6, meta: "Venta < $10", pub: "Visitantes de 14 días sin compra", pais: "Todos", cre: "Objeción" },
+  { f: "mastermind", n: "MAV · Aplicaciones · compradoras", obj: "Clientes potenciales", pres: 5, meta: "Aplicación < $8", pub: "Lista de compradoras de SOCIA y asistentes", pais: "Todos", cre: "Invitación privada" },
+  { f: "alto", n: "ALTO · Diagnósticos · dueñas que facturan", obj: "Clientes potenciales", pres: 8, meta: "Llamada < $25", pub: "Mujeres 30-50 · administradoras de página de negocio", pais: "MX · CO · PE", cre: "Autoridad + Filtro" },
+];
+const ESTRATEGIA = [
+  ["Por qué estos países", "Pautar en Perú, Colombia y Centroamérica cuesta menos que en México o Estados Unidos, y el idioma y el problema son los mismos. México se deja para SOCIA y alto valor, donde el precio lo aguanta."],
+  ["Fase 1 · Probar (2 semanas)", "Poco presupuesto, 2 a 3 videos por campaña. Se mira qué video trae el registro más barato. No se toca nada durante esos días."],
+  ["Fase 2 · Quedarse con lo que sirve", "Se apagan los videos caros y se sube 20% el presupuesto de los que cumplen la meta."],
+  ["Fase 3 · Escalar", "Se abren públicos parecidos a las compradoras y se suma un país nuevo por vez."],
+  ["Cómo se mide", "Cada venta y cada registro caen en el sistema interno. El costo por resultado se compara contra la meta de cada campaña."],
+];
+
+/* Calendario de 4 semanas */
+const SEMANAS = [
+  { tema: "Semana 1 · Mi historia", dias: [["Reel", "El día que descubrí que mi gerente me robaba", "master"], ["Carrusel", "5 señales de que alguien te roba en tu tienda", "master"], ["Historias", "Un día mío trabajando desde Bali", "socia"], ["Reel", "Cerré mi primera tienda y no fue por dinero", "alto"], ["Reel", "Ser emprendedora soltera es caro. Te cuento", "master"], ["Foto", "Mi oficina de hoy (Bali) y mi tienda (Mérida)", "socia"], ["En vivo", "Pregúntame lo que quieras de tener tienda", "master"]] },
+  { tema: "Semana 2 · Proveedores y números", dias: [["Reel", "Le dije a mi proveedor: o me das crédito o me voy", "socia"], ["Carrusel", "Cuánto tiene que vender tu tienda: la regla del doble", "master"], ["Historias", "Así reviso mis números un martes", "socia"], ["Reel", "Mi nómina es de 3 mil dólares. Así la pago tranquila", "alto"], ["Reel", "Comenta CRÉDITO y te mando mi guion", "socia"], ["Foto", "Las telas que llegaron esta semana", "alto"], ["En vivo", "Reviso los números de una seguidora", "mastermind"]] },
+  { tema: "Semana 3 · SOCIA", dias: [["Reel", "Le pregunto a mi computadora cuánto vendí hoy", "socia"], ["Carrusel", "5 cosas que SOCIA hace por mi tienda", "socia"], ["Historias", "Instalando SOCIA en vivo", "socia"], ["Reel", "“Yo no sé de tecnología.” Yo tampoco sabía", "socia"], ["Reel", "Comenta SOCIA y te cuento cómo funciona", "socia"], ["Foto", "Estoy en Bali. Mi tienda abrió hace una hora", "socia"], ["En vivo", "Demostración de SOCIA con preguntas", "socia"]] },
+  { tema: "Semana 4 · Masterclass", dias: [["Reel", "600 dólares de anuncios, 50 mil en ventas", "master"], ["Carrusel", "Las 4 etapas de mi mejor mes", "master"], ["Historias", "Cuenta regresiva: faltan 3 días", "master"], ["Reel", "“Eso funciona en México, aquí no.” Mira", "master"], ["Reel", "Comenta CLASE: mañana es la masterclass", "master"], ["Clase", "MASTERCLASS EN VIVO", "master"], ["Historias", "Lo que pasó ayer + precio de SOCIA por 48 horas", "socia"]] },
+];
+const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+
+const CONFIRMAR = ["Nombres SOCIA y Mujeres de Alto Valor", "Precios de cada oferta y de los servicios", "Qué tiene hoy Talisa armado en Claude (para la demostración)", "Fechas y cifras de su historia", "Su WhatsApp, Instagram y pasarela de pago", "Porcentaje de comisión de la agencia"];

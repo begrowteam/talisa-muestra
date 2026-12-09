@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Talisa Sanguinetti · Sistema interno</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Talisa Sanguinetti · Sistema interno">
+<meta property="og:description" content="Lista de espera, clientes, ofertas, propuestas en PDF y pagos. Acceso con clave.">
+<meta property="og:image" content="https://begrowteam.github.io/talisa-muestra/img/portada_talisa_v1.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17130F"><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#B4552D;--ink:#17130F;--mute:#7A7067;--navy:#17130F;--line:rgba(23,19,15,.1);--bg:#F5EFE6}
+.mono{font-family:"Instrument Serif",Georgia,serif;font-style:normal;letter-spacing:-.04em;color:#fff}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400!important;font-size:38px!important;letter-spacing:-.02em}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;font-size:15px;line-height:1.4}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+h1{font-size:28px;font-weight:700;letter-spacing:-.025em}h2{font-size:15px;font-weight:600;margin-bottom:8px}
+svg.lucide{width:1em;height:1em}
+.shell{min-height:100vh}
+.side{background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.brand b{display:block;font-size:15px}.brand small{color:var(--mute);font-size:12px}
+.nav{display:flex;gap:4px;overflow-x:auto;padding:0 8px 8px}
+.navlink{display:flex;align-items:center;gap:10px;white-space:nowrap;padding:8px 10px;border-radius:12px;font-size:14px;font-weight:500;transition:background .15s;width:auto}
+.navlink:hover,.navlink.on{background:rgba(0,0,0,.06)}
+main{padding:16px;max-width:1100px;margin:0 auto;width:100%}
+@media(min-width:820px){.shell{display:flex}.side{width:250px;height:100vh;border-bottom:0;border-right:1px solid var(--line);flex:none}.nav{display:block;padding:0 12px}.navlink{width:100%;margin-bottom:2px}main{padding:32px}}
+.tile{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;color:#fff;flex:none;font-size:18px}
+.tile.s{width:28px;height:28px;border-radius:7px;font-size:15px}
+.stack>*+*{margin-top:16px}
+.card{background:#fff;padding:20px;border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
+.card.p0{padding:0;overflow-x:auto}
+.btn,.btn-ghost,.btn-danger,.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;font-size:14px;font-weight:600;border-radius:980px;transition:filter .15s,transform .15s,background .15s;white-space:nowrap}
+.btn{background:var(--brand);color:#fff}.btn:hover{filter:brightness(.93)}.btn:active,.btn-ghost:active{transform:scale(.97)}
+.btn-ghost{background:#e8e8ed}.btn-ghost:hover{background:#dcdce2}
+.btn-danger{background:#ff3b30;color:#fff}.btn-wa{background:#25d366;color:#fff}
+.btn[disabled]{opacity:.5;pointer-events:none}.w100{width:100%}
+.input{width:100%;padding:10px 14px;font:inherit;font-size:15px;border-radius:12px;background:var(--bg);border:1px solid transparent;outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+.input:focus{background:#fff;border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 22%,transparent)}
+.label{display:block;margin-bottom:6px;font-size:12px;font-weight:500;color:var(--mute)}
+table{width:100%;border-collapse:collapse}
+.th{padding:12px 16px;text-align:left;font-size:12px;font-weight:600;color:var(--mute)}
+.td{padding:12px 16px;font-size:14px;border-top:1px solid var(--line)}
+.link{color:#0a84c8;font-weight:500}.link:hover{text-decoration:underline}
+.muted{color:var(--mute)}.xs{font-size:12px}.sm{font-size:14px}.r{text-align:right}.b{font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}
+.grid{display:grid;gap:12px}
+@media(min-width:760px){.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g12{grid-template-columns:repeat(12,1fr)}.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.full{grid-column:1/-1}}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}@media(min-width:1000px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpis .n{margin-top:12px;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.brandcard{background:linear-gradient(135deg,var(--navy),#3A2A20);color:#fff;border-radius:22px;padding:24px;display:grid;gap:16px}
+@media(min-width:640px){.brandcard{grid-template-columns:repeat(3,1fr)}}
+.brandcard small{color:rgba(255,255,255,.6);font-size:12px}.brandcard div div{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:4px}
+details>summary{list-style:none;font-weight:600;cursor:pointer;font-size:14px}details>summary::-webkit-details-marker{display:none}
+details[open]>summary{margin-bottom:14px}
+.badge{display:inline-block;padding:3px 10px;border-radius:980px;font-size:12px;font-weight:600;background:#e8e8ed}
+.badge.ok{background:#e3f8e9;color:#1d7a3a}.badge.no{background:#ffe5e3;color:#c0271d}.badge.wait{background:#fff2d9;color:#9a6200}.badge.info{background:#e3f4fd;color:#0a6fa3}
+.warn{background:#fff7e6;color:#8a5a00;border-radius:14px;padding:10px 14px;font-size:13px}
+.err{background:#ffeceb;color:#b3261e;border-radius:14px;padding:10px 14px;font-size:14px}
+.lr{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:980px;font-size:14px;font-weight:500;transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:99;max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}#toast.bad{background:#ff3b30}
+.center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.login{width:100%;max-width:380px;text-align:center}.login>*+*{margin-top:16px}
+.portal{max-width:680px;margin:0 auto;padding:16px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+main>.stack>*,.portal>*{animation:rise .35s ease both}
+@keyframes spin{to{transform:rotate(360deg)}}.spin{animation:spin 1s linear infinite;display:inline-flex}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="center muted">Cargando…</div></div>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<script src="config.js"></script>
+<script>
+/* ============ Base ============ */
+const CFG = window.MARCA || {}, app = document.getElementById("app");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cop = (n) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(Number(n ?? 0));
+const fdate = (d) => (d ? new Date(d).toLocaleDateString("es-MX", { timeZone: "America/Merida" }) : "—");
+const fdt = (d) => (d ? new Date(d).toLocaleString("es-MX", { timeZone: "America/Merida" }) : "—");
+const totals = (ls) => { let s = 0, t = 0; for (const l of ls) { const b = Number(l.quantity) * Number(l.unit_price) * (1 - Number(l.discount_pct) / 100); s += b; t += b * Number(l.tax_rate) / 100; } const r = (n) => Math.round(n * 100) / 100; return { subtotal: r(s), tax: r(t), total: r(s + t) }; };
+const waNum = (n) => { const d = String(n ?? "").replace(/\D/g, ""); return d.length === 10 ? "52" + d : d; };
+const WA_ICO = '<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
+const ST = { BORRADOR: "", ENVIADA: "info", VISTA: "info", ACEPTADA: "ok", RECHAZADA: "no", VENCIDA: "wait", CONFIRMADA: "ok", ANULADA: "no" };
+const badge = (s) => `<span class="badge ${ST[s] ?? ""}">${esc(s)}</span>`;
+function toast(m, bad) { const t = document.getElementById("toast"); t.textContent = m; t.className = "on" + (bad ? " bad" : ""); clearTimeout(toast.t); toast.t = setTimeout(() => (t.className = ""), bad ? 5000 : 2600); }
+
+let tok = localStorage.getItem("talisa_tok") || "", db, CO = null;
+function conectar() { db = supabase.createClient(CFG.url, CFG.key, { db: { schema: CFG.schema || "public" }, auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, global: { headers: { "x-app-token": tok } } }); }
+const run = async (p) => { const { data, error } = await p; if (error) throw new Error(error.message); return data; };
+const rpc = (fn, args) => run(db.rpc(fn, args));
+const fd = (form) => { const o = {}; for (const [k, v] of new FormData(form)) o[k] = typeof v === "string" ? v.trim() : v; return o; };
+const nul = (v) => (v === "" || v === undefined ? null : v);
+const linkPortal = (token) => location.origin + location.pathname + "#/q/" + token;
+
+/* ============ Marco ============ */
+const NAV = [["#/", "Inicio", "layout-grid", "#B4552D"], ["#/lista", "Lista de espera", "sparkles", "#C98A2B"], ["#/clientes", "Clientes", "users", "#5F7A52"], ["#/ofertas", "Ofertas", "gem", "#8F3F1F"],
+  ["#/cotizaciones", "Propuestas", "file-text", "#4E5A78"], ["#/facturas", "Ventas y pagos", "receipt", "#A3475B"], ["#/config", "Configuración", "settings", "#8e8e93"]];
+function marco(html) {
+  const h = location.hash || "#/";
+  const on = (href) => (href === "#/" ? h === "#/" || h === "" : h.startsWith(href));
+  app.innerHTML = `<div class="shell" style="--brand:${esc(CO?.primary_color || "#B4552D")}"><aside class="side">
+    <div class="brand"><span class="tile" style="background:var(--navy);width:40px;height:40px;border-radius:11px;font-size:22px"><i class="mono">TS</i></span><div><b>${esc(CO?.name || "Sistema")}</b><small>Sistema interno</small></div></div>
+    <nav class="nav">${NAV.map(([href, l, i, c]) => `<a class="navlink ${on(href) ? "on" : ""}" href="${href}"><span class="tile s" style="background:${c}"><i data-lucide="${i}"></i></span>${l}</a>`).join("")}
+      <button class="navlink" data-act="salir"><span class="tile s" style="background:#1d1d1f"><i data-lucide="log-out"></i></span>Salir</button></nav>
+    </aside><main><div class="stack">${html}</div></main></div>`;
+  lucide.createIcons();
+}
+
+/* ============ Entrada con clave ============ */
+async function vistaEntrada(nueva, error) {
+  app.innerHTML = `<div class="center"><form class="card login" id="f-entrar">
+    <span class="tile" style="background:var(--navy);width:56px;height:56px;border-radius:15px;font-size:30px"><i class="mono">TS</i></span>
+    <div><div style="font-size:20px;font-weight:600">Talisa Sanguinetti</div><div class="muted sm">${nueva ? "Crea la clave de entrada del sistema" : "Sistema interno"}</div></div>
+    ${error ? `<p class="err">${esc(error)}</p>` : ""}
+    <input class="input" style="text-align:center" name="clave" type="password" required ${nueva ? 'minlength="6" placeholder="Clave nueva (mínimo 6)" autocomplete="new-password"' : 'placeholder="Clave" autocomplete="current-password"'} autofocus>
+    ${nueva ? '<input class="input" style="text-align:center" name="clave2" type="password" required placeholder="Repite la clave" autocomplete="new-password">' : ""}
+    <button class="btn w100">${nueva ? "Crear clave y entrar" : "Entrar"}</button>
+    ${nueva ? '<p class="muted xs">Guárdala bien: es la misma para todo el equipo.</p>' : ""}
+  </form></div>`;
+  lucide.createIcons();
+  document.getElementById("f-entrar").onsubmit = async (e) => {
+    e.preventDefault(); const v = fd(e.target), b = e.target.querySelector("button"); b.disabled = true;
+    try {
+      if (nueva && v.clave !== v.clave2) return vistaEntrada(true, "Las dos claves no coinciden.");
+      const t = await rpc(nueva ? "app_crear_clave" : "app_entrar", { p_clave: v.clave });
+      if (!t) return vistaEntrada(false, "Clave incorrecta.");
+      tok = t; localStorage.setItem("talisa_tok", t); conectar(); ruta();
+    } catch (err) { vistaEntrada(nueva, err.message); }
+  };
+}
+
+/* ============ Vistas ============ */
+const V = {};
+
+V.inicio = async () => {
+  const t = await rpc("tablero");
+  const k = [["En lista de espera", t.leads, "sparkles", "#C98A2B"], ["Sin contactar", t.leads_nuevos, "message-circle", "#B4552D"], ["Registros esta semana", t.leads_semana, "trending-up", "#C98A2B"], ["Clientes", t.clientes, "users", "#5F7A52"],
+    ["Propuestas", t.cotizaciones, "file-text", "#4E5A78"], ["Esperando respuesta", t.pendientes, "clock", "#C98A2B"], ["Aceptadas", t.aceptadas, "circle-check", "#5F7A52"], ["Vendido este mes", cop(t.facturado_mes), "receipt", "#A3475B"]];
+  return `<h1>Hola, <span class="muted">${esc(CO.name)}</span></h1>
+    <div class="brandcard">${[["Vendido en total", t.facturado], ["Dinero recibido", t.recibido], ["Por cobrar", t.facturado - t.recibido]].map(([l, v]) => `<div><small>${l}</small><div>${cop(v)}</div></div>`).join("")}</div>
+    <div class="kpis">${k.map(([l, v, i, c]) => `<div class="card"><span class="tile" style="background:${c}"><i data-lucide="${i}"></i></span><div class="n">${esc(v)}</div><div class="muted xs">${l}</div></div>`).join("")}</div>
+    <div class="card"><h2>Lo más vendido</h2>${t.top.length ? t.top.map((x) => `<div class="lr"><span>${esc(x.description)}</span><b>${x.qty}</b></div>`).join("") : '<p class="muted sm">Aún no hay ventas registradas.</p>'}</div>`;
+};
+
+V.clientes = async (id) => {
+  const [cs, inv, pay] = await Promise.all([run(db.from("customers").select("*").order("created_at", { ascending: false }).limit(500)),
+    run(db.from("invoices").select("id,customer_id,total,status,number")), run(db.from("payments").select("invoice_id,amount"))]);
+  const paid = {}; for (const p of pay) paid[p.invoice_id] = (paid[p.invoice_id] || 0) + Number(p.amount);
+  const saldo = {}; for (const i of inv) if (i.status !== "ANULADA") saldo[i.customer_id] = (saldo[i.customer_id] || 0) + Number(i.total) - (paid[i.id] || 0);
+  const sel = id ? cs.find((c) => String(c.id) === String(id)) : null;
+  let hist = "";
+  if (sel) {
+    const qs = await run(db.from("quotes").select("id,number,status").eq("customer_id", sel.id).order("id", { ascending: false }));
+    const wa = waNum(sel.whatsapp || sel.phone);
+    hist = `<div class="card stack"><div class="row between"><h2 style="margin:0;font-size:18px">${esc(sel.name)}</h2>${wa ? `<a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/${wa}">${WA_ICO}WhatsApp</a>` : ""}</div>
+      <p class="muted sm">${esc([sel.id_number && sel.id_type + " " + sel.id_number, sel.address, sel.city, sel.email, sel.whatsapp || sel.phone].filter(Boolean).join(" · "))}</p>
+      <div class="grid g2 sm"><div><b>Propuestas</b>${qs.map((x) => `<div><a class="link" href="#/cotizaciones/${x.id}">#${x.number}</a> ${badge(x.status)}</div>`).join("") || '<div class="muted">Ninguna</div>'}</div>
+      <div><b>Facturas</b>${inv.filter((x) => x.customer_id === sel.id).map((x) => `<div><a class="link" href="#/facturas/${x.id}">#${x.number}</a> · ${cop(x.total)}</div>`).join("") || '<div class="muted">Ninguna</div>'}</div></div></div>`;
+  }
+  return `<h1>Clientes</h1>${hist}
+    <input class="input" id="buscar" placeholder="Buscar por nombre o documento">
+    <details class="card"><summary>+ Nuevo cliente</summary><form class="grid g3" data-form="cliente">
+      <div><label class="label">Nombre / razón social *</label><input class="input" name="name" required></div>
+      <div><label class="label">Tipo de documento</label><select class="input" name="id_type"><option>INE</option><option>RFC</option><option>Pasaporte</option><option>Otro</option></select></div>
+      <div><label class="label">Número (opcional)</label><input class="input" name="id_number"></div>
+      <div><label class="label">Teléfono</label><input class="input" name="phone"></div><div><label class="label">WhatsApp</label><input class="input" name="whatsapp"></div>
+      <div><label class="label">Correo</label><input class="input" name="email" type="email"></div><div><label class="label">Dirección</label><input class="input" name="address"></div>
+      <div><label class="label">Ciudad</label><input class="input" name="city" value=""></div><div><label class="label">Tipo de cliente</label><select class="input" name="type"><option value="PERSONA">Persona</option><option value="EMPRESA">Empresa</option></select></div>
+      <div class="full"><label class="label">Observaciones</label><input class="input" name="notes"></div>
+      <div class="full"><button class="btn">Guardar cliente</button></div></form></details>
+    <div class="card p0"><table><thead><tr><th class="th">Cliente</th><th class="th">Documento</th><th class="th">Contacto</th><th class="th r">Saldo</th></tr></thead><tbody id="tb-clientes">
+      ${cs.map((c) => `<tr data-q="${esc((c.name + " " + (c.id_number || "")).toLowerCase())}"><td class="td"><a class="link" href="#/clientes/${c.id}">${esc(c.name)}</a></td><td class="td">${c.id_number ? esc(c.id_type) + " " + esc(c.id_number) : "—"}</td><td class="td">${esc(c.whatsapp || c.phone || c.email || "—")}</td><td class="td r">${cop(saldo[c.id] || 0)}</td></tr>`).join("") || '<tr><td class="td muted" colspan="4">Sin clientes todavía.</td></tr>'}
+    </tbody></table></div>`;
+};
+
+const CATS = { ENTRADA: "Entrada (bajo costo)", PROGRAMA: "Programa (medio)", MENTORIA: "Mentoría (alto)", OTRO: "Otro" };
+V.ofertas = async () => {
+  const [ps, si] = await Promise.all([run(db.from("products").select("*").eq("active", true).order("sale_price")), run(db.from("sale_items").select("product_id,quantity,unit_price,discount_pct"))]);
+  const v = {}; for (const i of si) { const o = (v[i.product_id] ||= { n: 0, t: 0 }); o.n += Number(i.quantity); o.t += Number(i.quantity) * Number(i.unit_price) * (1 - Number(i.discount_pct) / 100); }
+  return `<h1>Ofertas</h1><p class="muted sm">Tu escalera: una oferta de entrada para llenar la sala, un programa y la mentoría. Los precios son una propuesta inicial: cámbialos aquí.</p>
+    <details class="card"><summary>+ Nueva oferta</summary><form class="grid g4" data-form="producto">
+      <div><label class="label">Código *</label><input class="input" name="code" required placeholder="LOW-02"></div><div class="c2"><label class="label">Nombre *</label><input class="input" name="name" required></div>
+      <div><label class="label">Nivel</label><select class="input" name="category">${Object.entries(CATS).map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select></div>
+      <div><label class="label">Precio (USD)</label><input class="input" name="sale_price" type="number" step="0.01" min="0" required></div>
+      <div class="full"><button class="btn">Guardar oferta</button></div></form></details>
+    <div class="grid g3">${ps.map((p) => `<form class="card stack" data-form="precio"><input type="hidden" name="id" value="${p.id}">
+      <div class="row between"><span class="badge info">${esc(CATS[p.category] || p.category)}</span><span class="muted xs">${esc(p.code)}</span></div>
+      <b style="font-size:17px;line-height:1.25">${esc(p.name)}</b>
+      <div><label class="label">Precio (USD)</label><input class="input" name="sale_price" type="number" step="0.01" min="0" value="${Number(p.sale_price)}"></div>
+      <div class="lr"><span class="muted sm">Vendidas</span><b>${v[p.id]?.n || 0}</b></div><div class="lr"><span class="muted sm">Ingresos</span><b>${cop(v[p.id]?.t || 0)}</b></div>
+      <button class="btn-ghost">Guardar precio</button></form>`).join("") || '<p class="muted">Sin ofertas todavía.</p>'}</div>`;
+};
+
+const LST = { NUEVO: "info", CONTACTADO: "wait", "COMPRÓ": "ok", DESCARTADO: "no" };
+V.lista = async () => {
+  const ls = await run(db.from("leads").select("*").order("created_at", { ascending: false }).limit(1000));
+  const por = (k) => { const o = {}; for (const l of ls) if (l[k]) o[l[k]] = (o[l[k]] || 0) + 1; return Object.entries(o).sort((a, b) => b[1] - a[1]); };
+  const barras = (t, k) => `<div class="card"><h2>${t}</h2>${por(k).map(([l, n]) => `<div style="margin:8px 0"><div class="lr sm"><span>${esc(l)}</span><b>${n}</b></div><div style="height:6px;border-radius:6px;background:var(--line);overflow:hidden"><div style="height:100%;width:${Math.round(n / ls.length * 100)}%;background:var(--brand)"></div></div></div>`).join("") || '<p class="muted sm">Aún sin datos.</p>'}</div>`;
+  return `<div class="row between"><h1>Lista de espera</h1><button class="btn-ghost" data-act="csv"><i data-lucide="download"></i>Descargar lista</button></div>
+    <p class="muted sm">Aquí cae cada persona que se registra en tu página. Escríbele por WhatsApp y marca cómo va.</p>
+    <div class="grid g3">${barras("Qué les interesa", "interest")}${barras("En qué punto están", "stage")}${barras("Qué les cuesta más", "challenge")}</div>
+    <div class="card p0" style="overflow-x:auto"><table><thead><tr><th class="th">Persona</th><th class="th">Interés</th><th class="th">Su reto</th><th class="th">Fecha</th><th class="th">Estado</th><th class="th"></th></tr></thead><tbody>
+      ${ls.map((l) => { const wa = waNum(l.whatsapp), msg = encodeURIComponent(`Hola ${l.name.split(" ")[0]}, soy Talisa. Vi que te registraste${l.interest ? " para " + l.interest.toLowerCase() : ""}. Te cuento los detalles por aquí.`);
+        return `<tr><td class="td"><b>${esc(l.name)}</b><div class="muted xs">${esc([l.business, l.stage].filter(Boolean).join(" · "))}</div></td><td class="td">${esc(l.interest || "—")}</td><td class="td">${esc(l.challenge || "—")}</td><td class="td">${fdate(l.created_at)}</td>
+        <td class="td"><select class="input" style="padding:6px 8px;width:auto" data-lead="${l.id}">${Object.keys(LST).map((s) => `<option ${s === l.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+        <td class="td r" style="white-space:nowrap"><a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${msg}">${WA_ICO}Escribir</a> <button class="btn-ghost" data-act="a-cliente" data-id="${l.id}" title="Pasar a clientes"><i data-lucide="user-plus"></i></button></td></tr>`; }).join("") || '<tr><td class="td muted" colspan="6">Aún no hay registros. Comparte el enlace de tu página.</td></tr>'}
+    </tbody></table></div>`;
+};
+
+V.cotizaciones = async () => {
+  await run(db.from("quotes").update({ status: "VENCIDA" }).in("status", ["ENVIADA", "VISTA"]).lt("valid_until", new Date().toISOString()));
+  const qs = await run(db.from("quotes").select("id,number,status,valid_until,customers(name),quote_items(quantity,unit_price,discount_pct,tax_rate)").order("id", { ascending: false }).limit(200));
+  return `<div class="row between"><h1>Propuestas</h1><a class="btn" href="#/cotizaciones/nueva"><i data-lucide="plus"></i>Nueva</a></div>
+    <div class="card p0"><table><thead><tr><th class="th">N.º</th><th class="th">Cliente</th><th class="th">Estado</th><th class="th">Vence</th><th class="th r">Total</th></tr></thead><tbody>
+    ${qs.map((r) => `<tr><td class="td"><a class="link" href="#/cotizaciones/${r.id}">#${r.number}</a></td><td class="td">${esc(r.customers?.name)}</td><td class="td">${badge(r.status)}</td><td class="td">${fdate(r.valid_until)}</td><td class="td r">${cop(totals(r.quote_items).total)}</td></tr>`).join("") || '<tr><td class="td muted" colspan="5">Aún no hay cotizaciones. Toca "Nueva" para crear la primera y descargarla en PDF.</td></tr>'}
+    </tbody></table></div>`;
+};
+
+let NQ = null; // estado del formulario de propuesta nueva
+const filaVacia = () => ({ product_id: "", description: "", quantity: 1, unit_price: 0, discount_pct: 0, tax_rate: 0 });
+function pintarFilas() {
+  const box = document.getElementById("filas"); if (!box) return;
+  box.innerHTML = NQ.rows.map((r, i) => `<div class="grid g12" style="padding-bottom:12px;border-bottom:1px solid var(--line)">
+    <div class="c3"><label class="label">Oferta</label><select class="input" data-f="product_id" data-i="${i}"><option value="">Libre…</option>${NQ.products.map((p) => `<option value="${p.id}" ${String(r.product_id) === String(p.id) ? "selected" : ""}>${esc(p.code)} · ${esc(p.name)}</option>`).join("")}</select></div>
+    <div class="c3"><label class="label">Descripción</label><input class="input" data-f="description" data-i="${i}" value="${esc(r.description)}"></div>
+    <div><label class="label">Cant.</label><input class="input" type="number" min="1" data-f="quantity" data-i="${i}" value="${r.quantity}"></div>
+    <div class="c2"><label class="label">Precio unit.</label><input class="input" type="number" min="0" step="0.01" data-f="unit_price" data-i="${i}" value="${r.unit_price}"></div>
+    <div><label class="label">Dto %</label><input class="input" type="number" min="0" max="100" data-f="discount_pct" data-i="${i}" value="${r.discount_pct}"></div>
+    <div><label class="label">Impuesto %</label><input class="input" type="number" min="0" data-f="tax_rate" data-i="${i}" value="${r.tax_rate}"></div>
+    <div style="display:flex;align-items:flex-end">${NQ.rows.length > 1 ? `<button type="button" class="btn-ghost" data-act="quitar-fila" data-i="${i}" aria-label="Quitar línea"><i data-lucide="x"></i></button>` : ""}</div></div>`).join("");
+  lucide.createIcons(); pintarTotal();
+}
+function pintarTotal() { const t = totals(NQ.rows), el = document.getElementById("nq-total"); if (el) el.innerHTML = `<span class="muted sm">Subtotal ${cop(t.subtotal)} · Impuesto ${cop(t.tax)}</span><br>Total: ${cop(t.total)}`; }
+V.nueva = async () => {
+  const [cs, ps] = await Promise.all([run(db.from("customers").select("id,name,id_number").order("name")), run(db.from("products").select("id,code,name,sale_price,tax_rate").eq("active", true).order("name"))]);
+  NQ = { products: ps, rows: [filaVacia()] };
+  setTimeout(pintarFilas);
+  return `<h1>Nueva propuesta</h1><form class="stack" data-form="cotizacion">
+    <div class="card grid g3"><div class="c2"><label class="label">¿Para quién es? *</label><select class="input" name="customer_id" required>${cs.length ? '<option value="">Elige un cliente…</option>' : ""}${cs.map((c) => `<option value="${c.id}">${esc(c.name)}${c.id_number ? " · " + esc(c.id_number) : ""}</option>`).join("")}<option value="nuevo">+ Cliente nuevo</option></select></div>
+      <div><label class="label">Vigencia (días)</label><input class="input" name="valid_days" type="number" min="1" value="15"></div>
+      <div class="full grid g3" id="cli-nuevo" style="${cs.length ? "display:none" : ""}"><div><label class="label">Nombre del cliente *</label><input class="input" name="n_name"></div><div><label class="label">WhatsApp del cliente</label><input class="input" name="n_whatsapp" inputmode="tel" placeholder="300 000 0000"></div><div><label class="label">Cédula o NIT (opcional)</label><input class="input" name="n_doc"></div></div>
+      <div class="c2"><label class="label">Dirección del servicio o entrega</label><input class="input" name="delivery_address"></div><div><label class="label">Tiempo de entrega</label><input class="input" name="delivery_time" placeholder="Ej: 3 días hábiles"></div>
+      <div class="full"><label class="label">Observaciones para el cliente</label><textarea class="input" name="notes" rows="2"></textarea></div></div>
+    <div class="card stack"><div id="filas" class="stack"></div><button type="button" class="btn-ghost" data-act="agregar-fila"><i data-lucide="plus"></i>Agregar línea</button>
+      <div class="r b" style="font-size:18px" id="nq-total"></div></div>
+    <button class="btn" style="padding:14px 26px;font-size:16px"><i data-lucide="file-down"></i>Crear propuesta y descargar PDF</button>
+    <p class="muted xs">Al crearla se descarga el PDF y queda guardada para enviarla por WhatsApp.</p></form>`;
+};
+
+V.cotizacion = async (id) => {
+  const qt = (await run(db.from("quotes").select("*,customers(*),quote_items(*)").eq("id", id)))[0];
+  if (!qt) return "<p>No encontrada.</p>";
+  const items = qt.quote_items.sort((a, b) => a.id - b.id), t = totals(items), c = qt.customers;
+  const sale = (await run(db.from("sales").select("id,invoices(id)").eq("quote_id", id)))[0];
+  const inv = sale ? (Array.isArray(sale.invoices) ? sale.invoices[0] : sale.invoices) : null;
+  const url = linkPortal(qt.token), wa = waNum(c.whatsapp || c.phone);
+  const msg = `Hola ${c.name}, le compartimos su propuesta N.º ${qt.number} de ${CO.name}.\n\nPuede verla, descargarla en PDF y aceptarla aquí:\n${url}`;
+  V._pdf = { quote: qt, customer: c, items, company: CO };
+  if (sessionStorage.getItem("talisa_pdf") === String(id)) { sessionStorage.removeItem("talisa_pdf"); setTimeout(() => pdfCotizacion(V._pdf).catch((e) => toast(e.message, true)), 400); }
+  return `<div class="row between"><h1>Propuesta #${qt.number}</h1>${badge(qt.status)}</div>
+    <div class="card sm"><b>${esc(c.name)}</b>${c.id_number ? " · " + esc(c.id_number) : ""}<br>Emitida ${fdate(qt.issue_date)} · vence ${fdate(qt.valid_until)}<br>Lugar: ${esc(qt.delivery_address || "—")} · Entrega: ${esc(qt.delivery_time || "—")}
+      ${qt.responded_at ? `<div class="muted" style="margin-top:6px">Respuesta del cliente: ${fdt(qt.responded_at)} · IP ${esc(qt.response_ip)}${qt.response_note ? ` · "${esc(qt.response_note)}"` : ""}</div>` : ""}</div>
+    <div class="card p0"><table><thead><tr><th class="th">Descripción</th><th class="th r">Cant.</th><th class="th r">Precio</th><th class="th r">Dto</th><th class="th r">Imp.</th></tr></thead><tbody>
+      ${items.map((i) => `<tr><td class="td">${esc(i.description)}</td><td class="td r">${i.quantity}</td><td class="td r">${cop(i.unit_price)}</td><td class="td r">${Number(i.discount_pct)}%</td><td class="td r">${Number(i.tax_rate)}%</td></tr>`).join("")}</tbody></table>
+      <div class="td r">Subtotal ${cop(t.subtotal)} · Impuesto ${cop(t.tax)} · <b>Total ${cop(t.total)}</b></div></div>
+    <div class="card stack sm"><h2>Enviar al cliente</h2>
+      <div class="row"><button class="btn" data-act="pdf"><i data-lucide="file-down"></i>Descargar PDF</button>
+        ${wa ? `<a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">${WA_ICO}Enviar por WhatsApp</a>` : '<span class="muted xs">Para enviar por WhatsApp, agrega el número del cliente.</span>'}
+        <button class="btn-ghost" data-act="copiar" data-v="${esc(url)}"><i data-lucide="copy"></i>Copiar enlace</button></div>
+      <p class="muted xs">El botón de WhatsApp abre el chat del cliente con el enlace ya escrito. En ese enlace él ve la propuesta, la descarga en PDF y la acepta o rechaza.</p></div>
+    <div class="card stack sm"><h2>Siguiente paso</h2><div class="row">
+      ${qt.status === "BORRADOR" ? `<button class="btn" data-act="enviada" data-id="${qt.id}">Ya la envié: marcar como enviada</button>` : ""}
+      ${["ENVIADA", "VISTA"].includes(qt.status) ? '<span class="muted">Esperando la respuesta del cliente.</span>' : ""}
+      ${qt.status === "ACEPTADA" && !sale ? `<button class="btn" data-act="convertir" data-id="${qt.id}">Convertir en venta</button>` : ""}
+      ${sale && !inv ? `<button class="btn" data-act="facturar" data-id="${sale.id}">Crear factura interna</button>` : ""}
+      ${inv ? `<a class="btn-ghost" href="#/facturas/${inv.id}">Ver factura</a>` : ""}
+      ${["RECHAZADA", "VENCIDA"].includes(qt.status) ? '<span class="muted">Esta propuesta quedó cerrada.</span>' : ""}</div></div>`;
+};
+
+V.facturas = async () => {
+  const [rows, pay] = await Promise.all([run(db.from("invoices").select("*,customers(name)").order("id", { ascending: false }).limit(200)), run(db.from("payments").select("invoice_id,amount"))]);
+  const paid = {}; for (const p of pay) paid[p.invoice_id] = (paid[p.invoice_id] || 0) + Number(p.amount);
+  return `<h1>Facturas y pagos</h1><p class="warn">Estas facturas son documentos internos. No son facturas electrónicas de la DIAN.</p>
+    <div class="card p0"><table><thead><tr><th class="th">N.º</th><th class="th">Cliente</th><th class="th r">Total</th><th class="th r">Saldo</th><th class="th">Vence</th></tr></thead><tbody>
+    ${rows.map((r) => `<tr><td class="td"><a class="link" href="#/facturas/${r.id}">#${r.number}</a></td><td class="td">${esc(r.customers?.name)}</td><td class="td r">${cop(r.total)}</td><td class="td r b">${cop(Number(r.total) - (paid[r.id] || 0))}</td><td class="td">${fdate(r.due_date)}</td></tr>`).join("") || '<tr><td class="td muted" colspan="5">Sin facturas.</td></tr>'}
+    </tbody></table></div>`;
+};
+
+V.factura = async (id) => {
+  const inv = (await run(db.from("invoices").select("*,customers(name,id_number)").eq("id", id)))[0];
+  if (!inv) return "<p>No encontrada.</p>";
+  const [items, pays] = await Promise.all([run(db.from("sale_items").select("*").eq("sale_id", inv.sale_id).order("id")), run(db.from("payments").select("*").eq("invoice_id", id).order("id"))]);
+  const paid = pays.reduce((s, p) => s + Number(p.amount), 0), saldo = Number(inv.total) - paid;
+  return `<div class="row between"><h1>Factura interna #${inv.number}</h1>${badge(saldo <= 0 ? "PAGADA" : "PENDIENTE").replace('class="badge "', `class="badge ${saldo <= 0 ? "ok" : "wait"}"`)}</div>
+    <p class="warn">Documento interno: no es una factura electrónica validada por la DIAN.</p>
+    <div class="card sm"><b>${esc(inv.customers.name)}</b>${inv.customers.id_number ? " · " + esc(inv.customers.id_number) : ""}<br>Expedida ${fdate(inv.issue_date)} · Vence ${fdate(inv.due_date)}</div>
+    <div class="card p0"><table><tbody>${items.map((i) => `<tr><td class="td">${esc(i.description)}</td><td class="td r">${i.quantity} × ${cop(i.unit_price)}</td></tr>`).join("")}</tbody></table>
+      <div class="td r">Subtotal ${cop(inv.subtotal)} · Impuesto ${cop(inv.tax_total)} · <b>Total ${cop(inv.total)}</b><br>Pagado ${cop(paid)} · <b>Saldo ${cop(saldo)}</b></div></div>
+    <div class="card"><h2>Pagos registrados</h2>${pays.map((p) => `<div class="lr"><span>${fdate(p.paid_at)} · ${esc(p.method)} · ref: ${esc(p.reference)}</span><b>${cop(p.amount)}</b></div>`).join("") || '<p class="muted sm">Sin pagos.</p>'}</div>
+    ${saldo > 0 ? `<form class="card grid g4" data-form="pago"><input type="hidden" name="invoice" value="${inv.id}">
+      <div><label class="label">Monto</label><input class="input" name="amount" type="number" step="0.01" min="1" max="${saldo}" required></div>
+      <div><label class="label">Medio</label><select class="input" name="method"><option>TRANSFERENCIA</option><option>EFECTIVO</option><option>CONSIGNACION</option><option>TARJETA</option><option>OTRO</option></select></div>
+      <div class="c2"><label class="label">Referencia verificable *</label><input class="input" name="reference" required placeholder="N.º de transferencia, recibo…"></div>
+      <div class="full"><button class="btn">Registrar pago</button></div></form>` : ""}`;
+};
+
+V.config = async () => {
+  const f = (k, l, t = "text") => `<div><label class="label">${l}</label><input class="input" name="${k}" type="${t}" value="${esc(CO[k] ?? "")}"></div>`;
+  return `<h1>Configuración</h1><form class="card grid g2" data-form="empresa">
+    ${f("name", "Nombre comercial")}${f("legal_name", "Razón social")}${f("nit", "NIT")}${f("slogan", "Frase de la marca")}${f("address", "Dirección")}${f("city", "Ciudad")}${f("phone", "Teléfono")}${f("whatsapp", "WhatsApp")}${f("email", "Correo", "email")}${f("website", "Página web")}
+    <div><label class="label">Color de la marca</label><input class="input" name="primary_color" type="color" value="${esc(CO.primary_color || "#B4552D")}" style="height:44px;padding:4px"></div>
+    <div class="full"><label class="label">Datos para el pago (salen en el PDF)</label><textarea class="input" name="bank_info" rows="2">${esc(CO.bank_info ?? "")}</textarea></div>
+    <div class="full"><label class="label">Condiciones de la propuesta (salen en el PDF)</label><textarea class="input" name="quote_terms" rows="4">${esc(CO.quote_terms ?? "")}</textarea></div>
+    <div class="full"><button class="btn">Guardar</button></div></form>`;
+};
+
+/* ============ Enlace público del cliente ============ */
+async function vistaPortal(token) {
+  conectar();
+  let d; try { d = await rpc("portal_cotizacion", { p_token: token }); } catch (e) { d = null; }
+  if (!d) { app.innerHTML = '<div class="center"><div class="card">Este enlace no es válido.</div></div>'; return; }
+  const q = d.quote, co = d.company, t = totals(d.items), abierta = ["ENVIADA", "VISTA"].includes(q.status) && new Date(q.valid_until) >= new Date(), wa = waNum(co.whatsapp);
+  V._pdf = { quote: q, customer: d.customer, items: d.items, company: co };
+  app.innerHTML = `<div class="portal stack" style="--brand:${esc(co.primary_color)}">
+    <div class="brandcard" style="display:flex;align-items:center;gap:14px"><span class="tile" style="background:rgba(255,255,255,.12);width:48px;height:48px;border-radius:13px;font-size:26px"><i class="mono">TS</i></span>
+      <div style="margin:0"><div style="font-size:19px;margin:0">${esc(co.name)}</div><small>${esc([co.slogan, co.city].filter(Boolean).join(" · "))}</small></div></div>
+    <div class="card sm"><div class="row between"><b style="font-size:17px">Propuesta N.º ${q.number}</b>${badge(q.status)}</div>Para ${esc(d.customer.name)}<br><span class="muted">Emitida ${fdate(q.issue_date)} · Vigente hasta ${fdate(q.valid_until)}</span></div>
+    <div class="card p0"><table><tbody>${d.items.map((i) => `<tr><td class="td">${esc(i.description)}<div class="muted xs">${i.quantity} × ${cop(i.unit_price)}${Number(i.discount_pct) > 0 ? ` (−${Number(i.discount_pct)}%)` : ""}</div></td><td class="td r b">${cop(i.quantity * i.unit_price * (1 - i.discount_pct / 100))}</td></tr>`).join("")}</tbody></table>
+      <div class="td r"><span class="muted sm">Subtotal ${cop(t.subtotal)} · Impuesto ${cop(t.tax)}</span><div style="font-size:20px;font-weight:700">Total ${cop(t.total)}</div></div></div>
+    ${q.notes ? `<div class="card sm">${esc(q.notes)}</div>` : ""}
+    ${co.quote_terms ? `<div class="card xs muted" style="white-space:pre-line">${esc(co.quote_terms)}</div>` : ""}
+    <button class="btn-ghost w100" data-act="pdf"><i data-lucide="file-down"></i>Descargar en PDF</button>
+    ${abierta ? `<form class="card stack" id="f-resp"><textarea class="input" name="nota" rows="2" placeholder="Comentario o cambios que quieres pedir (opcional)"></textarea>
+      <div class="row"><button class="btn" name="a" value="ACEPTADA" style="flex:1">Aceptar propuesta</button><button class="btn-danger" name="a" value="RECHAZADA">Rechazar</button></div></form>`
+      : `<p class="card sm">${q.status === "ACEPTADA" ? "¡Gracias! Ya aceptaste esta propuesta. Pronto te contactamos." : q.status === "RECHAZADA" ? "Esta propuesta fue rechazada." : "Esta propuesta ya no admite respuesta."}</p>`}
+    ${wa ? `<a class="btn-wa w100" target="_blank" rel="noopener" href="https://wa.me/${wa}">${WA_ICO}Escribirnos por WhatsApp</a>` : ""}
+    <p class="muted xs" style="text-align:center">Documento comercial: no es una factura electrónica.</p></div>`;
+  lucide.createIcons();
+  const f = document.getElementById("f-resp");
+  if (f) f.onsubmit = async (e) => { e.preventDefault(); const a = e.submitter?.value; if (!a) return; f.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    try { const r = await rpc("portal_responder", { p_token: token, p_accion: a, p_nota: fd(f).nota || "" }); if (r) toast(r, true); } catch (err) { toast(err.message, true); } vistaPortal(token); };
+}
+
+/* ============ PDF de la propuesta ============ */
+async function pdfCotizacion({ quote: qt, customer: cu, items, company: co }) {
+  const { PDFDocument, StandardFonts, rgb } = PDFLib;
+  const hex = (h) => { const n = parseInt((/^#[0-9a-f]{6}$/i.test(h || "") ? h : "#B4552D").slice(1), 16); return rgb((n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255); };
+  const safe = (s) => String(s ?? "").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[  ]/g, " ").replace(/[^\x20-\x7e\xa0-\xff\n]/g, "");
+  const pdf = await PDFDocument.create(), R = await pdf.embedFont(StandardFonts.Helvetica), B = await pdf.embedFont(StandardFonts.HelveticaBold), TR = await pdf.embedFont(StandardFonts.TimesRoman);
+  const wrap = (text, font, size, max) => { const out = []; for (const par of safe(text).split("\n")) { let line = ""; for (const w of par.split(/\s+/)) { const t = line ? line + " " + w : w; if (font.widthOfTextAtSize(t, size) > max && line) { out.push(line); line = w; } else line = t; } out.push(line); } return out; };
+  const W = 595.28, H = 841.89, M = 44, brand = hex(co.primary_color), navy = rgb(0.09, 0.075, 0.06), ink = rgb(0.11, 0.11, 0.12), mute = rgb(0.45, 0.45, 0.48), line = rgb(0.88, 0.89, 0.91), white = rgb(1, 1, 1);
+  const t = totals(items); pdf.setTitle(safe(`Propuesta ${qt.number} - ${co.name}`));
+  let page, y = 0;
+  const txt = (s, x, yy, size = 10, font = R, color = ink) => page.drawText(safe(s), { x, y: yy, size, font, color });
+  const right = (s, x, yy, size = 10, font = R, color = ink) => txt(s, x - font.widthOfTextAtSize(safe(s), size), yy, size, font, color);
+  const footer = () => { page.drawLine({ start: { x: M, y: 58 }, end: { x: W - M, y: 58 }, thickness: 0.7, color: line });
+    txt([co.name, co.city, co.nit && `RFC ${co.nit}`, co.phone && `Tel. ${co.phone}`, co.email, co.address].filter(Boolean).join("  ·  "), M, 44, 8, R, mute);
+    txt("Documento comercial: no es una factura electrónica ni tiene validez tributaria.", M, 32, 7.5, R, mute); };
+  const newPage = (first) => { page = pdf.addPage([W, H]);
+    if (first) { page.drawRectangle({ x: 0, y: H - 118, width: W, height: 118, color: navy }); page.drawRectangle({ x: 0, y: H - 122, width: W, height: 4, color: brand });
+      // Imagotipo: monograma + nombre
+      page.drawCircle({ x: M + 26, y: H - 60, size: 25, borderColor: white, borderWidth: 0.9 }); txt("TS", M + 26 - TR.widthOfTextAtSize("TS", 24) / 2, H - 68, 24, TR, white);
+      txt(String(co.name ?? ""), M + 68, H - 60, 25, TR, white); txt([co.slogan, co.city].filter(Boolean).join("  ·  "), M + 68, H - 78, 10, R, rgb(0.85, 0.77, 0.66));
+      right("PROPUESTA", W - M, H - 52, 11, B, brand); right(`N.º ${qt.number}`, W - M, H - 80, 24, B, white); y = H - 152; } else y = H - 60;
+    footer(); };
+  const need = (h) => { if (y - h < 78) newPage(false); };
+  newPage(true);
+  const colR = W / 2 + 10;
+  txt("CLIENTE", M, y, 8, B, mute); txt("DATOS DE LA PROPUESTA", colR, y, 8, B, mute); y -= 16; txt(cu.name, M, y, 12.5, B);
+  const L = [cu.id_number && `${cu.id_type ?? ""} ${cu.id_number}`.trim(), cu.whatsapp || cu.phone, cu.email, [cu.address, cu.city].filter(Boolean).join(", ")].filter(Boolean);
+  const D = [["Emitida", fdate(qt.issue_date)], ["Válida hasta", fdate(qt.valid_until)]]; if (qt.delivery_address) D.push(["Lugar", qt.delivery_address]); if (qt.delivery_time) D.push(["Tiempo de entrega", qt.delivery_time]);
+  let yl = y - 15, yr = y + 1;
+  for (const l of L) { txt(l, M, yl, 9.5, R, mute); yl -= 13; }
+  for (const [k, v] of D) { txt(k, colR, yr, 9.5, R, mute); for (const ln of wrap(v, B, 9.5, W - M - colR - 96)) { txt(ln, colR + 96, yr, 9.5, B); yr -= 13; } }
+  y = Math.min(yl, yr) - 14;
+  const X = { d: M + 10, c: 348, p: 428, dt: 470, t: W - M - 10 };
+  const head = () => { page.drawRectangle({ x: M, y: y - 8, width: W - 2 * M, height: 24, color: rgb(0.955, 0.96, 0.97) });
+    txt("DESCRIPCIÓN", X.d, y, 8, B, mute); right("CANT.", X.c, y, 8, B, mute); right("PRECIO", X.p, y, 8, B, mute); right("DTO", X.dt, y, 8, B, mute); right("TOTAL", X.t, y, 8, B, mute); y -= 26; };
+  head();
+  for (const i of items) { const lines = wrap(i.description, R, 10, 270), h = lines.length * 13 + 10; if (y - h < 78) { newPage(false); head(); }
+    const base = Number(i.quantity) * Number(i.unit_price) * (1 - Number(i.discount_pct) / 100);
+    lines.forEach((ln, k) => txt(ln, X.d, y - k * 13, 10)); right(i.quantity, X.c, y, 10); right(cop(i.unit_price), X.p, y, 10);
+    right(Number(i.discount_pct) > 0 ? `${Number(i.discount_pct)}%` : "-", X.dt, y, 10, R, mute); right(cop(base), X.t, y, 10, B);
+    y -= h; page.drawLine({ start: { x: M, y: y + 6 }, end: { x: W - M, y: y + 6 }, thickness: 0.6, color: line }); y -= 6; }
+  need(96); y -= 6; const bx = W - M - 220;
+  txt("Subtotal", bx + 12, y, 10, R, mute); right(cop(t.subtotal), X.t, y, 10); y -= 16; txt("Impuesto", bx + 12, y, 10, R, mute); right(cop(t.tax), X.t, y, 10); y -= 14;
+  page.drawRectangle({ x: bx, y: y - 22, width: 220, height: 30, color: navy }); txt("TOTAL", bx + 12, y - 12, 10, B, white); right(cop(t.total), X.t, y - 13, 14, B, white); y -= 48;
+  for (const [title, body] of [["OBSERVACIONES", qt.notes], ["DATOS PARA EL PAGO", co.bank_info], ["CONDICIONES", co.quote_terms]]) { if (!body) continue;
+    need(28); txt(title, M, y, 8, B, mute); y -= 14; for (const ln of wrap(body, R, 9, W - 2 * M)) { need(14); txt(ln, M, y, 9); y -= 12; } y -= 10; }
+  if (co.whatsapp) { need(30); txt(`¿Dudas o cambios? Escríbenos por WhatsApp: ${co.whatsapp}`, M, y, 10, B, brand); }
+  const blob = new Blob([await pdf.save()], { type: "application/pdf" }), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `Propuesta_${qt.number}_${safe(co.name).replace(/\s+/g, "_")}.pdf`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+
+/* ============ Acciones ============ */
+const FORMS = {
+  cliente: async (v) => { const idn = v.id_number.replace(/[\s.\-]/g, "") || null;
+    if (idn) { const dup = await run(db.from("customers").select("id").eq("id_number", idn)); if (dup.length) throw new Error("Ya existe un cliente con ese documento."); }
+    if (v.email) { const d2 = await run(db.from("customers").select("id").ilike("email", v.email)); if (d2.length) throw new Error("Ya existe un cliente con ese correo."); }
+    await run(db.from("customers").insert({ name: v.name, id_type: v.id_type, id_number: idn, phone: nul(v.phone), whatsapp: nul(v.whatsapp), email: nul(v.email), address: nul(v.address), city: nul(v.city), type: v.type, notes: nul(v.notes) })); return "Cliente guardado."; },
+  producto: async (v) => { const dup = await run(db.from("products").select("id").eq("code", v.code)); if (dup.length) throw new Error("Ya existe una oferta con ese código.");
+    await run(db.from("products").insert({ code: v.code, name: v.name, category: v.category, sale_price: Number(v.sale_price || 0), tax_rate: 0, is_service: true, warranty_months: 0 })); return "Oferta guardada."; },
+  precio: async (v) => { await run(db.from("products").update({ sale_price: Math.max(0, Number(v.sale_price || 0)) }).eq("id", Number(v.id))); return "Precio guardado."; },
+  cotizacion: async (v) => { const items = NQ.rows.filter((r) => r.description.trim() && Number(r.quantity) > 0).map((r) => ({ ...r, product_id: r.product_id || "" }));
+    if (!items.length) throw new Error("Agrega al menos una línea con descripción.");
+    let cid = v.customer_id;
+    if (cid === "nuevo") { if (!v.n_name) throw new Error("Escribe el nombre del cliente.");
+      const doc = v.n_doc.replace(/[\s.\-]/g, "") || null;
+      if (doc) { const dup = await run(db.from("customers").select("id").eq("id_number", doc)); if (dup.length) throw new Error("Ya existe un cliente con ese documento: elígelo en la lista."); }
+      cid = (await run(db.from("customers").insert({ name: v.n_name, whatsapp: nul(v.n_whatsapp), id_number: doc, }).select("id")))[0].id; }
+    if (!cid) throw new Error("Elige para quién es la propuesta.");
+    const id = await rpc("crear_cotizacion", { p: { customer_id: Number(cid), valid_days: Number(v.valid_days || 15), delivery_address: v.delivery_address, delivery_time: v.delivery_time, notes: v.notes, items } });
+    sessionStorage.setItem("talisa_pdf", String(id)); location.hash = "#/cotizaciones/" + id; return "Propuesta creada."; },
+  pago: async (v) => { const r = await rpc("registrar_pago", { p_invoice: Number(v.invoice), p_amount: Number(v.amount), p_method: v.method, p_reference: v.reference }); if (r) throw new Error(r); return "Pago registrado."; },
+  empresa: async (v) => { const o = {}; for (const k of ["legal_name", "nit", "slogan", "address", "city", "phone", "whatsapp", "email", "website", "bank_info", "quote_terms"]) o[k] = nul(v[k]);
+    o.name = v.name || CO.name; o.primary_color = /^#[0-9a-f]{6}$/i.test(v.primary_color) ? v.primary_color : "#B4552D";
+    await run(db.from("company").update(o).eq("id", 1)); CO = null; return "Datos guardados."; },
+};
+const ACTS = {
+  salir: async () => { try { await rpc("app_salir"); } catch (e) {} tok = ""; localStorage.removeItem("talisa_tok"); conectar(); ruta(); },
+  pdf: async () => { await pdfCotizacion(V._pdf); },
+  copiar: async (b) => { await navigator.clipboard.writeText(b.dataset.v); toast("Enlace copiado."); },
+  enviada: async (b) => { await run(db.from("quotes").update({ status: "ENVIADA", sent_at: new Date().toISOString() }).eq("id", b.dataset.id).eq("status", "BORRADOR")); toast("Marcada como enviada."); ruta(); },
+  convertir: async (b) => { const r = await rpc("convertir_en_venta", { p_id: Number(b.dataset.id) }); if (r) throw new Error(r); toast("Venta creada."); ruta(); },
+  facturar: async (b) => { const id = await rpc("facturar_venta", { p_sale: Number(b.dataset.id) }); if (id) location.hash = "#/facturas/" + id; },
+  "a-cliente": async (b) => { const id = await rpc("lead_a_contacto", { p_id: Number(b.dataset.id) }); if (id) location.hash = "#/clientes/" + id; },
+  csv: async () => { const ls = await run(db.from("leads").select("*").order("created_at", { ascending: false })); const q = (x) => '"' + String(x ?? "").replace(/"/g, '""') + '"';
+    const csv = "\ufeff" + [["Nombre", "WhatsApp", "Negocio", "Punto", "Interés", "Reto", "Estado", "Fecha"], ...ls.map((l) => [l.name, l.whatsapp, l.business, l.stage, l.interest, l.challenge, l.status, fdate(l.created_at)])].map((r) => r.map(q).join(",")).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "Lista_de_espera_Talisa.csv"; document.body.appendChild(a); a.click(); a.remove(); },
+  "agregar-fila": async () => { NQ.rows.push(filaVacia()); pintarFilas(); },
+  "quitar-fila": async (b) => { NQ.rows.splice(Number(b.dataset.i), 1); pintarFilas(); },
+};
+document.addEventListener("submit", async (e) => {
+  const f = e.target.closest("[data-form]"); if (!f) return; e.preventDefault();
+  const b = f.querySelector("button:not([type=button])"); if (b) b.disabled = true;
+  const antes = location.hash;
+  try { const m = await FORMS[f.dataset.form](fd(f)); if (m) toast(m); if (location.hash === antes) ruta(); } catch (err) { toast(err.message, true); if (b) b.disabled = false; }
+});
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-act]"); if (!b) return; e.preventDefault(); b.disabled = true;
+  try { await ACTS[b.dataset.act](b); } catch (err) { toast(err.message, true); } b.disabled = false;
+});
+document.addEventListener("change", async (e) => { const el = e.target; if (!el.dataset.lead) return;
+  try { await run(db.from("leads").update({ status: el.value }).eq("id", Number(el.dataset.lead))); toast("Estado guardado."); } catch (err) { toast(err.message, true); } });
+document.addEventListener("input", (e) => {
+  const el = e.target;
+  if (el.id === "buscar") { const s = el.value.trim().toLowerCase(); document.querySelectorAll("#tb-clientes tr[data-q]").forEach((tr) => (tr.style.display = tr.dataset.q.includes(s) ? "" : "none")); return; }
+  if (el.name === "customer_id") { const box = document.getElementById("cli-nuevo"); if (box) box.style.display = el.value === "nuevo" ? "" : "none"; return; }
+  if (el.dataset.f && NQ) { const r = NQ.rows[Number(el.dataset.i)], f = el.dataset.f;
+    if (f === "product_id") { const p = NQ.products.find((x) => String(x.id) === el.value); Object.assign(r, p ? { product_id: p.id, description: p.name, unit_price: Number(p.sale_price), tax_rate: Number(p.tax_rate) } : { product_id: "" }); pintarFilas(); return; }
+    if (f === "description") r.description = el.value; else { let n = Number(el.value) || 0; if (f === "discount_pct") n = Math.min(100, Math.max(0, n)); else n = Math.max(0, n); r[f] = n; }
+    pintarTotal(); }
+});
+
+/* ============ Rutas ============ */
+async function ruta() {
+  const h = location.hash || "#/", p = h.slice(2).split("/");
+  if (!CFG.url || !CFG.key) { app.innerHTML = '<div class="center"><div class="card">El sistema aún no está conectado a su base de datos.</div></div>'; return; }
+  if (p[0] === "q" && p[1]) return vistaPortal(p[1]);
+  if (!db) conectar();
+  try {
+    const est = await rpc("app_estado");
+    if (!est.dentro) return vistaEntrada(!est.tiene_clave);
+    if (!CO) CO = (await run(db.from("company").select("*").eq("id", 1)))[0];
+    const html = p[0] === "" ? await V.inicio() : p[0] === "clientes" ? await V.clientes(p[1]) : p[0] === "ofertas" ? await V.ofertas() : p[0] === "lista" ? await V.lista()
+      : p[0] === "cotizaciones" ? (p[1] === "nueva" ? await V.nueva() : p[1] ? await V.cotizacion(p[1]) : await V.cotizaciones())
+      : p[0] === "facturas" ? (p[1] ? await V.factura(p[1]) : await V.facturas()) : p[0] === "config" ? await V.config() : "<p>Página no encontrada.</p>";
+    marco(html); window.scrollTo(0, 0);
+  } catch (err) { app.innerHTML = `<div class="center"><div class="card stack" style="max-width:420px;text-align:center"><b>No se pudo cargar</b><p class="muted sm">${esc(err.message)}</p><button class="btn" onclick="location.reload()">Reintentar</button></div></div>`; }
+}
+addEventListener("hashchange", ruta);
+ruta();
+</script>
+</body>
+</html>
