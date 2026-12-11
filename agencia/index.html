@@ -271,6 +271,7 @@ aside.ab .menu{display:block;animation:baja .22s ease}
 .paso .pt{margin:0;grid-row:1/3}.paso b{font-size:14.5px}.paso small{grid-column:2;font-size:13px}
 .paso:before{top:-14px;left:16px;width:2px;height:14px}
 .adm .tabs{overflow-x:auto;scrollbar-width:none}.adm .tabs button{white-space:nowrap;flex:none;padding:11px 13px}}
+#app svg.lucide{flex-shrink:0}
 </style>
 </head>
 <body>
@@ -291,7 +292,7 @@ aside.ab .menu{display:block;animation:baja .22s ease}
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], app = $("#app");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = (n) => `<i data-lucide="${n}"></i>`;
-const NAV = [["#/", "Proyecto", "layout-grid"], ["#/ofertas", "Infoproductos", "gem"], ["#/funnels", "Funnels", "filter"], ["#/trafico", "Tráfico pago", "megaphone"], ["#/calendario", "Calendario", "calendar-days"], ["#/servicios", "Servicios", "crown"], ["#/entregables", "Entregables", "folder-down"]];
+const NAV = [["#/", "Proyecto", "layout-grid"], ["#/ofertas", "Infoproductos", "gem"], ["#/funnels", "Funnels", "filter"], ["#/trafico", "Tráfico pago", "megaphone"], ["#/contenido", "Contenido", "clapperboard"], ["#/calendario", "Calendario", "calendar-days"], ["#/servicios", "Servicios", "crown"], ["#/entregables", "Entregables", "folder-down"]];
 const F = (id) => FUNNELS.find((f) => f.id === id), O = (id) => OFERTAS.find((o) => o.id === id);
 const corto = (f) => f.nombre.replace("Funnel ", "");
 const lista = (a) => `<ul class="ok">${a.map((x) => `<li>${ic("check")}<span>${esc(x)}</span></li>`).join("")}</ul>`;
@@ -304,12 +305,15 @@ const V = {};
 V.inicio = () => `
   <div class="hero up"><img src="${IMG}hero.jpg" alt=""><div><span class="chip p">Vista previa</span>
     <h1 style="margin-top:18px">Tu marca, completa. <i>Lista para recorrer.</i></h1>
-    <p>Ofertas, embudos, anuncios y calendario. Desde Bali, para emprendedoras de toda Latinoamérica.</p>
+    <p>${esc(MARCA.frase)} Ofertas, embudos, anuncios, contenido y calendario. Desde Bali, para quien emprende en toda Latinoamérica.</p>
     <a class="btn" href="#/ofertas">Empezar por las ofertas ${ic("arrow-right")}</a></div></div>
+  <div class="card dk up" style="margin-bottom:16px"><span class="chip p">Actualizado · 10 de diciembre</span><h2 style="margin:14px 0 6px">Lo que pediste. <i>Ya está aplicado.</i></h2><p class="mut" style="margin-bottom:8px">Leímos tu chat, tus cuatro documentos y tus audios.</p>${PEDIDOS.map(([a, b]) => `<div class="row" style="align-items:flex-start;gap:14px;border-top:1px solid rgba(255,255,255,.12)">${ic("check")}<span style="flex:1"><b>${esc(a)}</b><br><span class="mut sm">${esc(b)}</span></span></div>`).join("")}</div>
+  <div class="grid g2 up" style="margin-bottom:56px"><div class="card"><span class="cap">Tu posicionamiento</span><p style="font-size:26px;font-weight:700;letter-spacing:-.028em;line-height:1.12;margin:10px 0 12px">“${esc(MARCA.frase)}”</p><p class="mut">${esc(MARCA.posicion)}</p><p class="mut sm" style="margin-top:12px">${esc(MARCA.quien)}</p></div>
+    <div class="card"><span class="cap">Tu papel</span><p style="font-size:26px;font-weight:700;letter-spacing:-.028em;line-height:1.12;margin:10px 0 12px">“${esc(MARCA.papel)}”</p><p class="mut">${esc(MARCA.orden)}</p><p class="sm" style="margin-top:12px">Llamado en todo el contenido: escribir <span class="kw">${esc(MARCA.llamado)}</span> por mensaje directo.</p><a class="lk sm" style="margin-top:12px;display:inline-flex" href="#/contenido">Ver tu contenido ${ic("arrow-right")}</a></div></div>
   <h2 class="up">La escalera. <i>De 10 a 5,000 dólares.</i></h2><p class="sub">Cada paso prepara el siguiente. La clienta entra barato y sube sola.</p>
-  <div class="card up">${flujo([["Masterclass", "$10"], ["SOCIA", "$40 a $100"], ["Kit Proveedores", "$27"], ["Mastermind", "$497"], ["Uno a uno", "$800 a $5,000"]])}</div>
+  <div class="card up">${flujo([["Masterclass", "$10"], ["Kit ORDEN", "$27"], ["SOCIA", "$40 a $100"], ["Círculo Sin Filtro", "$497"], ["Uno a uno", "$800 a $5,000"]])}</div>
   <h2 class="up" style="margin-top:56px">Las áreas. <i>Entra a cada una.</i></h2><p class="sub">Todo lo que vamos a construir, ya armado para verlo.</p>
-  <div class="grid g3">${NAV.slice(1).map(([h, l, i], k) => { const d = { "#/ofertas": `${OFERTAS.length} ofertas, una ganadora`, "#/funnels": `${FUNNELS.length} embudos con página, videos y chat`, "#/trafico": `${CAMPANAS.length} campañas, ${CONJUNTOS.flat().length} conjuntos`, "#/calendario": "28 días de contenido", "#/servicios": `${SERVICIOS.length} servicios uno a uno`, "#/entregables": "3 PDF y un repositorio" }[h];
+  <div class="grid g3">${NAV.slice(1).map(([h, l, i], k) => { const d = { "#/ofertas": `${OFERTAS.length} ofertas, una ganadora`, "#/funnels": `${FUNNELS.length} embudos con página, videos y chat`, "#/trafico": `${CAMPANAS.length} campañas, ${CONJUNTOS.flat().length} conjuntos`, "#/contenido": `${TEMAS.length} temas, ${IDEAS.length} ideas y ${GANCHOS.length} ganchos tuyos`, "#/calendario": "28 días de contenido", "#/servicios": `${SERVICIOS.length} servicios uno a uno`, "#/entregables": "2 PDF y un repositorio" }[h];
     return `<a class="card area hov up" style="--d:${k * .05}s" href="${h}"><span class="tile" style="background:var(--pj)">${ic(i)}</span><div><b>${l}</b><span class="mut">${d}</span></div></a>`; }).join("")}</div>
   <div class="card up" style="margin-top:16px"><h3>Por confirmar contigo. <i>Antes de salir.</i></h3><div class="grid g2" style="margin-top:16px;gap:10px 30px">${CONFIRMAR.map((x) => `<div style="display:flex;gap:10px">${ic("circle-dashed")}<span>${esc(x)}</span></div>`).join("")}</div></div>`;
 
@@ -459,15 +463,40 @@ V.calendario = () => `<h1 class="up">Calendario. <i>28 días listos para grabar.
   <div class="grid g2" style="margin-top:24px">${SEMANAS.map((s, k) => `<div class="card up" style="--d:${k * .04}s"><span class="cap">Semana ${k + 1}</span><h3 style="margin-top:6px">${esc(s.tema.split(" · ")[1])}</h3></div>`).join("")}</div>
   <div class="card up" style="margin-top:16px"><h3 style="margin-bottom:14px">Reglas. <i>Para no pensar cada día.</i></h3>${lista(["Tres reels, un carrusel, un día de historias, una foto y un en vivo por semana", "Las derrotas primero: generan más confianza que las victorias", "Un solo llamado a la acción por pieza", "Un día de grabación cubre toda la semana"])}</div>`;
 
-V.servicios = () => `<h1 class="up">Servicios. <i>Tu tiempo, a precio alto.</i></h1><p class="sub">Solo se ofrecen a quien ya pasó por la clase, SOCIA o el mastermind.</p>
+V.contenido = () => `<h1 class="up">Contenido. <i>Lo que tú ya viviste.</i></h1><p class="sub">Tus temas, tus ganchos y tus ideas, ordenados para prender la cámara y hablar. Todo sale de lo que nos enviaste.</p>
+  <div class="grid g2 up"><div class="card dk"><span class="cap">Tu biografía</span><div style="margin-top:14px;display:grid;gap:6px">${MARCA.bio.map((b, i) => `<span style="${i ? "" : "font-weight:700;font-size:19px"}">${esc(b)}</span>`).join("")}</div><p class="mut sm" style="margin-top:16px">${esc(MARCA.usuario)} · ${esc(MARCA.firma)}</p></div>
+    <div class="card"><span class="cap">Cómo va cada video</span><div style="margin-top:14px">${flujo(FORMATO.map((x) => [x]))}</div><p class="mut sm" style="margin-top:14px">Cortos, naturales y fáciles de grabar. La frase más fuerte va primero. Enseñar antes que inspirar.</p></div></div>
+  <h2 class="up" style="margin:56px 0 6px">A quién le hablas. <i>Dos personas.</i></h2><p class="sub">Háblale directo: “Si tienes un negocio pequeño y haces todo sola…”</p>
+  <div class="grid g2">${MARCA.avatares.map((a, k) => `<div class="card up" style="--d:${k * .06}s"><span class="chip ${k ? "" : "p"}">${k ? "Secundaria" : "Principal"}</span><h3 style="margin:12px 0 4px">${esc(a.n)}</h3><p class="sm soft">${esc(a.e)}</p><p class="mut" style="margin-top:10px">${esc(a.d)}</p></div>`).join("")}</div>
+  <h2 class="up" style="margin:56px 0 6px">Cinco pilares. <i>De esto hablas.</i></h2><p class="sub">Cada video cae en uno.</p>
+  <div class="grid g3">${PILARES.map(([n, d, i], k) => `<div class="card up" style="--d:${k * .05}s"><span class="tile" style="background:${k ? "#1d1d1f" : "var(--pj)"}">${ic(i)}</span><h3 style="margin:14px 0 6px">${esc(n)}</h3><p class="mut sm">${esc(d)}</p></div>`).join("")}</div>
+  <h2 class="up" style="margin:56px 0 6px">Tres miniseries. <i>En este orden.</i></h2><p class="sub">La primera ya la tienes escrita. Es la que conviene grabar en tus primeros tres días.</p>
+  <div class="grid g3">${MINISERIES.map(([a, b, c], k) => `<div class="card up ${k ? "" : "dk"}" style="--d:${k * .06}s"><span class="chip ${k ? "" : "p"}">${esc(a)}</span><h3 style="margin:12px 0 8px">${esc(b)}</h3><p class="mut sm">${esc(c)}</p></div>`).join("")}</div>
+  <h2 class="up" style="margin:56px 0 6px">Tus temas. <i>Con su gancho.</i></h2><p class="sub">Cada uno puede ser una serie o varios videos.</p>
+  <div class="card up" style="padding-top:8px;padding-bottom:8px">${TEMAS.map(([t, v, g]) => `<div class="row" style="align-items:flex-start;gap:14px;flex-wrap:wrap"><span style="flex:1 1 240px"><b>${esc(t)}</b><br><span class="mut sm">${esc(v)}</span></span><span style="flex:1 1 240px;font-weight:600;letter-spacing:-.01em">“${esc(g)}”</span></div>`).join("")}</div>
+  <h2 class="up" style="margin:56px 0 6px">Tus historias. <i>Lo que te hace creíble.</i></h2><p class="sub">Van bien con voz en off, a cámara o en carrusel.</p>
+  <div class="grid g2">${HISTORIAS.map(([t, l], k) => `<div class="card up" style="--d:${k * .04}s"><h3 style="margin-bottom:14px">${esc(t)}</h3>${lista(l)}</div>`).join("")}</div>
+  <h2 class="up" style="margin:56px 0 6px">25 ideas de reels. <i>Para no quedarte en blanco.</i></h2><p class="sub">Tu banco de ideas, tal como lo armaste.</p>
+  <div class="card up"><div class="grid g2" style="gap:10px 30px">${IDEAS.map((x, i) => `<div style="display:flex;gap:10px"><span class="soft sm" style="min-width:22px">${i + 1}</span><span>${esc(x)}</span></div>`).join("")}</div></div>
+  <h2 class="up" style="margin:56px 0 6px">30 ganchos. <i>La primera frase.</i></h2><p class="sub">Las afirmaciones personales fuertes se usan solo cuando son experiencias reales tuyas.</p>
+  <div class="card up"><div class="grid g2" style="gap:10px 30px">${GANCHOS.map((x, i) => `<div style="display:flex;gap:10px"><span class="soft sm" style="min-width:22px">${i + 1}</span><span>${esc(x)}</span></div>`).join("")}</div></div>
+  <h2 class="up" style="margin:56px 0 6px">Lo que no se muestra. <i>Tus límites.</i></h2><p class="sub">Por confirmar contigo. Hasta entonces, nada de esto sale en un video.</p>
+  <div class="grid g2"><div class="card up">${lista(MARCA.limites)}<p class="mut sm" style="margin-top:14px">${esc(MARCA.reservado)}</p></div>
+    <div class="card dk up" style="--d:.06s"><span class="tile" style="background:var(--pj)">${ic("lock")}</span><h3 style="margin:14px 0 6px">Tus guiones completos. <i>En privado.</i></h3><p class="mut">Tus documentos y guiones palabra por palabra no están en esta página. Los tiene la agencia guardados y de ahí salen tus videos.</p></div></div>
+  <h2 class="up" style="margin:56px 0 6px">Nos falta de ti. <i>Para que suene a ti.</i></h2><p class="sub">Con esto el contenido deja de ser genérico.</p>
+  <div class="grid g2" style="align-items:start"><div class="card up"><h3 style="margin-bottom:14px">Material.</h3>${FALTA.map((x) => `<div style="display:flex;gap:10px;margin-bottom:10px">${ic("circle-dashed")}<span>${esc(x)}</span></div>`).join("")}</div>
+    <div class="card up" style="--d:.06s"><h3 style="margin-bottom:14px">13 preguntas de tu historia.</h3>${PREGUNTAS.map((x) => `<div style="display:flex;gap:10px;margin-bottom:10px">${ic("circle-dashed")}<span>${esc(x)}</span></div>`).join("")}</div></div>
+  <div style="display:flex;gap:10px;margin-top:40px;flex-wrap:wrap"><a class="btn" href="#/calendario">Ver el calendario ${ic("arrow-right")}</a><a class="btn g" href="#/funnel/mastermind">Ver el funnel de CÍRCULO</a></div>`;
+
+V.servicios = () => `<h1 class="up">Servicios. <i>Tu tiempo, a precio alto.</i></h1><p class="sub">Solo se ofrecen a quien ya pasó por la clase, SOCIA o Círculo Sin Filtro. Aquí sí entra tu método de proveedores a crédito.</p>
   <div class="grid g3">${SERVICIOS.map((s, k) => `<div class="card hov up ${s.top ? "dk" : ""}" style="--d:${k * .06}s;display:flex;flex-direction:column;gap:12px"><span class="chip ${s.top ? "p" : ""}" style="align-self:flex-start">${s.top ? "Recomendado" : "Uno a uno"}</span><h2>${esc(s.n)}</h2><span class="pr">${s.p}</span><p class="mut">${esc(s.d)}</p><p class="sm" style="margin-top:auto"><b>Para.</b> ${esc(s.para)}</p></div>`).join("")}</div>
   <div class="card up" style="margin-top:16px"><h3 style="margin-bottom:16px">Cómo se vende. <i>Sin perseguir a nadie.</i></h3>${flujo([["Contenido de autoridad"], ["Aplicación"], ["Llamada de 20 min"], ["Propuesta en PDF"], ["Pago"]])}</div>
   <div class="grid g2" style="margin-top:16px"><div class="card up"><h3 style="margin-bottom:8px">Por qué estos precios.</h3><p class="mut">Con once años de marca y tiendas propias, su hora no compite con cursos de 10 dólares. Los valores se ajustan con Talisa.</p></div>
     <div class="card up" style="display:flex;justify-content:space-between;align-items:center;gap:14px"><div><h3>La propuesta sale del sistema.</h3><p class="mut">En PDF, con enlace para aceptar.</p></div><a class="btn" href="#/funnel/alto">Ver el funnel</a></div></div>`;
 
-V.entregables = () => { const E = [["Guía: Proveedores a crédito", "5 páginas · regalo de SOCIA", "Guia_Proveedores_a_Credito.pdf", "proveedores"], ["Checklist: ¿Tu tienda funciona sin ti?", "3 páginas · regalo de la clase", "Checklist_Tu_Tienda_Sin_Ti.pdf", "tienda"], ["Cuaderno de la masterclass", "4 páginas · para imprimir", "Cuaderno_Masterclass_50K.pdf", "clase"]];
+V.entregables = () => { const E = [["Checklist: ¿Tu tienda funciona sin ti?", "3 páginas · regalo de la clase", "Checklist_Tu_Tienda_Sin_Ti.pdf", "tienda"], ["Cuaderno de la masterclass", "4 páginas · con la explicación que pediste", "Cuaderno_Masterclass_50K.pdf?v=2", "clase"]];
   return `<h1 class="up">Entregables. <i>Ya creados.</i></h1><p class="sub">Lo que se regala y lo que se vende, en su primera versión. Ábrelos.</p>
-  <div class="grid g3">${E.map(([n, t, f, im], k) => `<a class="card pdfc hov up" style="--d:${k * .06}s;grid-template-columns:1fr;grid-template-rows:230px auto" href="entregables/${f}" target="_blank"><div class="cv"><img src="${IMG}${im}.jpg" alt=""><b>${esc(n)}</b></div><div class="tx"><span class="cap">PDF</span><p class="mut sm">${t}</p><span class="lk sm">Abrir ${ic("arrow-up-right")}</span></div></a>`).join("")}</div>
+  <div class="grid g3">${E.map(([n, t, f, im], k) => `<a class="card pdfc hov up" style="--d:${k * .06}s;grid-template-columns:1fr;grid-template-rows:230px auto" href="entregables/${f}" target="_blank"><div class="cv"><img src="${IMG}${im}.jpg" alt=""><b>${esc(n)}</b></div><div class="tx"><span class="cap">PDF</span><p class="mut sm">${t}</p><span class="lk sm">Abrir ${ic("arrow-up-right")}</span></div></a>`).join("")}<div class="card dk up" style="--d:.12s;display:flex;flex-direction:column;gap:12px"><span class="tile" style="background:var(--pj)">${ic("lock")}</span><h3>Proveedores a crédito. <i>Reservado.</i></h3><p class="mut">Como pediste, ya no se regala ni se descarga aquí. Se entrega solo dentro de Círculo Sin Filtro y de la mentoría 1 a 1.</p></div></div>
   <h2 class="up" style="margin:56px 0 6px">Repositorio SOCIA. <i>Cinco habilidades.</i></h2><p class="sub">Lo que la clienta instala en su computadora.</p>
   <div class="grid g2" style="align-items:start"><div class="mac up"><div class="bar"><b></b><b></b><b></b><span>socia-repo</span></div><div class="tree">socia-repo/
 ├─ README.md            <span>cómo se instala</span>
@@ -475,17 +504,17 @@ V.entregables = () => { const E = [["Guía: Proveedores a crédito", "5 páginas
 ├─ skills/
 │  ├─ reporte-de-ventas/
 │  ├─ nomina-y-equilibrio/
-│  ├─ proveedores-a-credito/
+│  ├─ pagos-a-proveedores/
 │  ├─ metas-del-equipo/
 │  └─ contenido-de-la-tienda/
 └─ plantillas/          <span>ventas, nómina, gastos…</span></div></div>
-    <div class="card up" style="--d:.08s">${[["reporte-de-ventas", "El resumen del día, la semana o el mes"], ["nomina-y-equilibrio", "Cuánto hay que vender para pagar todo"], ["proveedores-a-credito", "Guiones y control de pagos"], ["metas-del-equipo", "Metas por vendedora y seguimiento"], ["contenido-de-la-tienda", "Ideas de videos con lo que se vendió"]].map(([a, b]) => `<div class="row"><span><b>${a}</b><br><span class="mut sm">${b}</span></span></div>`).join("")}<a class="btn" style="margin-top:16px" href="entregables/socia-repo.zip">Descargar ${ic("download")}</a></div></div>`; };
+    <div class="card up" style="--d:.08s">${[["reporte-de-ventas", "El resumen del día, la semana o el mes"], ["nomina-y-equilibrio", "Cuánto hay que vender para pagar todo"], ["pagos-a-proveedores", "Qué pagos vencen y cuándo"], ["metas-del-equipo", "Metas por vendedora y seguimiento"], ["contenido-de-la-tienda", "Ideas de videos con lo que se vendió"]].map(([a, b]) => `<div class="row"><span><b>${a}</b><br><span class="mut sm">${b}</span></span></div>`).join("")}<a class="btn" style="margin-top:16px" href="entregables/socia-repo.zip">Descargar ${ic("download")}</a></div></div>`; };
 
 function post() { lucide.createIcons(); ajusta(); const ag = $("#agst"); if (ag && !ag.dataset.ok) { ag.dataset.ok = 1; agInit(); } if ($("#ch")) demoResp(); }
 function ruta() { const h = location.hash || "#/", p = h.slice(2).split("/");
   $("#nav").innerHTML = NAV.map(([href, l, i]) => `<a class="nl ${(href === "#/" ? h === "#/" : h.startsWith(href) || (href === "#/ofertas" && p[0] === "oferta") || (href === "#/funnels" && p[0] === "funnel")) ? "on" : ""}" href="${href}"><span class="tile">${ic(i)}</span>${l}</a>`).join("");
   const act = NAV.find(([href]) => href === "#/" ? h === "#/" : h.startsWith(href) || (href === "#/ofertas" && p[0] === "oferta") || (href === "#/funnels" && p[0] === "funnel")); $("#donde").textContent = "Sala de estrategia" + (act ? " · " + act[1] : ""); menu(false);
-  app.innerHTML = p[0] === "ofertas" ? V.ofertas() : p[0] === "oferta" ? V.oferta(p[1]) : p[0] === "funnels" ? V.funnels() : p[0] === "funnel" ? V.funnel(p[1]) : p[0] === "trafico" ? V.trafico() : p[0] === "calendario" ? V.calendario() : p[0] === "servicios" ? V.servicios() : p[0] === "entregables" ? V.entregables() : V.inicio();
+  app.innerHTML = p[0] === "ofertas" ? V.ofertas() : p[0] === "oferta" ? V.oferta(p[1]) : p[0] === "funnels" ? V.funnels() : p[0] === "funnel" ? V.funnel(p[1]) : p[0] === "trafico" ? V.trafico() : p[0] === "contenido" ? V.contenido() : p[0] === "calendario" ? V.calendario() : p[0] === "servicios" ? V.servicios() : p[0] === "entregables" ? V.entregables() : V.inicio();
   post(); scrollTo(0, 0); }
 function menu(v) { const a = $("aside"); a.classList.toggle("ab", v); $("#hb").setAttribute("aria-expanded", v); }
 $("#hb").onclick = () => menu(!$("aside").classList.contains("ab")); $("#vel").onclick = () => menu(false); $(".menu").addEventListener("click", (e) => { if (e.target.closest("a")) menu(false); });
