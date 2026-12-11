@@ -4,35 +4,78 @@ const IMG = "../img/talisa_";
 const PAISES = "México · Colombia · Perú · Guatemala · Costa Rica · El Salvador";
 
 const OFERTAS = [
-  { id: "socia", ganador: true, nombre: "SOCIA", tipo: "Infoproducto estrella", precio: "$40", precioNota: "pago único de lanzamiento · luego $70 y $100",
-    frase: "La socia con IA que lleva tu tienda mientras tú vives.", foto: "bali",
-    que: "El sistema con Claude que Talisa armó para su marca de ropa, empaquetado para instalarlo en cualquier tienda: reportes de ventas, nómina, pagos a proveedores, metas del equipo y contenido, todo hablándole a la computadora. Tus paneles internos y tu método de proveedores no van aquí: eso se queda para Círculo Sin Filtro.",
-    lenguaje: "Si yo lo armé para mi marca desde Mérida y hoy la dirijo desde Bali, ¿por qué tú no?",
-    incluye: ["Clases grabadas: instala SOCIA en tu negocio paso a paso", "Repositorio SOCIA con 5 habilidades listas (ventas, nómina, pagos a proveedores, metas, contenido)", "Plantillas de números de la tienda", "Comunidad de mujeres que ya la usan"],
-    regalos: ["Checklist PDF: ¿Tu tienda funciona sin ti?", "Cuaderno PDF de la masterclass"],
-    porque: ["Regalo que se puede tocar: repositorio y habilidades, no solo videos", "Precio de impulso que sube por fechas: crea urgencia real", "Ella es su propio caso: lo usa en su marca", "Abre la puerta a Círculo Sin Filtro y a los servicios de alto valor"],
-    sube: "Círculo Sin Filtro" },
-  { id: "master", nombre: "Masterclass $50K", tipo: "Entrada", precio: "$10", precioNota: "en vivo · dos horas",
+  { id: "master", nombre: "Masterclass $50K", tipo: "Entrada", precio: "$10", precioNota: "pago único · en vivo · dos horas",
     frase: "Cómo vendí 50 mil dólares en un mes con 600 de anuncios.", foto: "clase",
     que: "Clase en vivo donde Talisa cuenta, etapa por etapa, el mes que vendió 50 mil dólares atendiendo la tienda con su hermana.",
     lenguaje: "No vengo a convencerte. Vengo a mostrarte el proceso.",
     incluye: ["Dos horas en vivo con preguntas", "Las etapas del mes de 50 mil", "Cómo armó los anuncios con 600 dólares"],
     regalos: ["Cuaderno PDF para seguir la clase", "Grabación por 7 días"],
-    porque: ["Llena la sala barato: mucha gente, poco riesgo", "Al final se presenta SOCIA con precio de lanzamiento"], sube: "SOCIA" },
-  { id: "kit", nombre: "Kit ORDEN", tipo: "Infoproducto corto", precio: "$27", precioNota: "descarga inmediata · precio por confirmar",
-    frase: "Deja de tener tu negocio en la cabeza.", foto: "numeros",
-    que: "Lo básico y accesible que Talisa dijo que estaba preparando: ordenar el dinero, el inventario y el equipo de un negocio pequeño. Reemplaza al Kit de Proveedores, que ella pidió reservar para las clientas de más nivel.",
-    lenguaje: "Si vendes pero no sabes cuánto ganas, no tienes un negocio: tienes un hobby.",
-    incluye: ["Plantilla de números: gastos, reposición, utilidad y tu sueldo", "Plantilla de inventario: qué rota rápido, qué rota lento y qué ya no se mueve", "Hoja de funciones: qué hace cada persona del equipo", "Las aplicaciones que alcanzan para empezar: Canva, CapCut, Notas, Excel y Drive"],
+    porque: ["Llena la sala barato: mucha gente, poco riesgo", "Al final se presenta Espejo por $19: el siguiente paso más fácil de dar"], sube: "Espejo" },
+  { id: "espejo", nombre: "Espejo", tipo: "Paso 1 · Diagnóstico", precio: "$19", precioNota: "pago único · no necesita Claude",
+    frase: "Mírate antes de comprar nada.", foto: "numeros",
+    que: "Tu idea, tal como la contaste en la llamada: antes de que alguien entre a tu comunidad, tienes que saber quién es. Paga $19, responde preguntas muy específicas de su negocio y recibe su reflejo: en qué punto está, a dónde se va su dinero y qué le toca trabajar primero. A ti te deja los datos de cada persona para afinar tus avatares y ofrecerle solo lo que le sirve.",
+    lenguaje: "¿De verdad ganas eso con tu negocio, o vives con tus papás y no estás contando la renta?",
+    incluye: ["Formulario de preguntas muy específicas: tú, tu negocio, tu dinero, tus gastos y lo que buscas", "Tu reflejo: un informe que te dice en qué etapa estás y por qué", "Tus 3 áreas a trabajar primero, en orden", "El nivel que te toca: Básico, Medio o Premium", "Una vista de lo que lograrías con SOCIA en tu negocio"],
     regalos: ["Checklist PDF: ¿Tu tienda funciona sin ti?"],
-    porque: ["Sale de lo que Talisa ya enseña en sus videos: finanzas, inventario, equipo y aplicaciones", "Ella ya tenía pensada la palabra clave ORDEN", "Sirve de oferta extra al pagar SOCIA", "No toca proveedores ni sus paneles internos"], sube: "SOCIA" },
-  { id: "mastermind", nombre: "Círculo Sin Filtro", tipo: "Mentoría en grupo", precio: "$497", precioNota: "8 semanas · cupo de 20 · precio por confirmar",
+    porque: ["Nadie se va con mal sabor: quien ya sabe de números no paga por lo que ya tiene", "Tú sabes quién es cada persona antes de venderle algo más grande", "Cuesta poco y no pide tecnología: solo responder", "Los datos de todas juntas te dicen quién te sigue y a cuántos avatares les hablas"],
+    sube: "Su nivel de Espejo y después SOCIA" },
+  { id: "socia", ganador: true, nombre: "SOCIA", tipo: "Infoproducto estrella", precio: "$99", precioNota: "pago único de fundadoras · después $150",
+    frase: "La socia con IA que lleva tu tienda mientras tú vives.", foto: "bali",
+    que: "El sistema de cinco agentes con Claude que Talisa armó para su marca de ropa, empaquetado para instalarlo en cualquier negocio: reportes de ventas, nómina, pagos a proveedores, metas del equipo y contenido, todo hablándole a la computadora. Ya no cuesta $40 ni se le ofrece a cualquiera: llega después del Espejo, con el caso de cada persona estudiado. Tus paneles internos y tu método de proveedores no van aquí: eso se queda para Círculo Sin Filtro.",
+    lenguaje: "Si yo lo armé para mi marca desde Mérida y hoy la dirijo desde Bali, ¿por qué tú no?",
+    incluye: ["Un archivo que arrastras a tu Claude y queda instalado", "Cinco agentes listos: ventas, nómina, pagos a proveedores, metas del equipo y contenido", "Clases grabadas: instala SOCIA en tu negocio paso a paso", "Plantillas de números de la tienda", "Comunidad de quienes ya la usan"],
+    regalos: ["Checklist PDF: ¿Tu tienda funciona sin ti?", "Cuaderno PDF de la masterclass"],
+    porque: ["La gente todavía no sabe que esto existe: el precio respeta lo que entrega", "Solo se ofrece a quien ya hizo su Espejo: llega con su caso estudiado", "Pago único: recibe el archivo y es suyo", "Tú eres tu propio caso: lo usas en tu marca", "Abre la puerta a Círculo Sin Filtro y a los servicios de alto valor"],
+    sube: "Círculo Sin Filtro" },
+  { id: "mastermind", nombre: "Círculo Sin Filtro", tipo: "Mentoría en grupo", precio: "$497", precioNota: "un solo pago por las 8 semanas · cupo de 20 · por confirmar",
     frase: "Ocho semanas para que tu tienda camine sin ti.", foto: "tienda",
     que: "La comunidad de mentoría de Talisa. Grupo pequeño con ella: números, equipo, control de calidad, anuncios y SOCIA instalada en cada negocio. Aquí, y solo aquí, entrega su método de proveedores a crédito.",
     lenguaje: "No soy tu destino, soy tu escalón.",
     incluye: ["8 sesiones en vivo en grupo", "Revisión de los números de cada tienda", "Proveedores a crédito: el método completo de Talisa (exclusivo de este nivel)", "Control de calidad: cómo revisar lo que entra antes de venderlo", "SOCIA instalada y funcionando", "Grupo privado de WhatsApp"],
-    regalos: ["Todo SOCIA incluido", "Kit ORDEN"],
+    regalos: ["Todo SOCIA incluido", "Tu Espejo y tu nivel incluidos"],
     porque: ["Primero mentoría para conocer a la gente; después cursos y herramientas: así lo pidió Talisa", "Lo más valioso (proveedores a crédito) se paga, no se regala", "Entra quien escribe CÍRCULO y quien ya compró SOCIA", "Genera los casos de éxito de la marca"], sube: "Servicios de alto valor" },
+];
+
+/* ---------- Espejo: el diagnóstico (llamada del 11-dic-2026) ---------- */
+const ESPEJO = {
+  bloques: [
+    ["Sobre ti", "user", ["¿En qué país estás y dónde está tu negocio?", "¿Qué vendes?", "¿Cuántas horas a la semana le dedicas?", "¿Tu negocio es tu único ingreso?", "¿Qué parte disfrutas más y cuál te pesa más?"]],
+    ["Tu negocio", "store", ["¿Cuánto tiempo tiene tu negocio?", "¿Dónde vendes: tienda física, en línea, expos, mayoreo?", "¿Cuántas personas trabajan contigo?", "¿Trabajas con tu familia?"]],
+    ["Tu dinero", "wallet", ["¿Cuánto vendes al mes, más o menos?", "¿Tus ventas son parejas o tienes meses altos y bajos?", "¿Sabes cuánto te queda de ganancia al mes?", "¿Te pagas un sueldo fijo?", "¿Tienes una cuenta para ti y otra para el negocio?", "¿Inviertes en publicidad?"]],
+    ["Tus gastos", "receipt", ["¿Pagas renta del local?", "¿Pagas sueldos?", "¿Vives con tus papás o pagas tu casa?", "¿Quién paga la luz, el agua y el internet?", "Tus aplicaciones (ChatGPT, Canva): ¿las cuentas como gasto tuyo o del negocio?"]],
+    ["Lo que buscas", "target", ["¿Qué estás buscando de verdad?", "¿Qué te gustaría que funcionara sin ti?"]],
+  ],
+  informe: [["Quién eres", "Tu negocio contado con tus propias respuestas."], ["Dónde estás", "La etapa en la que estás hoy, sin adornos."], ["A dónde se va tu dinero", "Lo que estás pagando sin contarlo como gasto del negocio."], ["Tus 3 áreas", "Qué trabajar primero, en orden."], ["Lo que sigue", "El nivel que te toca y lo que lograrías con SOCIA."]],
+  niveles: [
+    { n: "Espejo Básico", p: "$39", para: "Quien está empezando y no conoce sus números.", t: ["Poner los pies en la tierra: cuánto entra y cuánto sale", "Finanzas desde cero, con tus cifras", "Separar tu dinero del dinero del negocio", "Plantilla de números: gastos, reposición, utilidad y tu sueldo"] },
+    { n: "Espejo Medio", p: "$50", para: "Quien ya vende, desde casa o con local, pero tiene desorden en los números.", t: ["Gastos hormiga: lo que pagas “como personal” y es del negocio", "Cuánto ganas de verdad después de todo", "Tu sueldo fijo", "Plantilla de inventario: qué rota rápido, qué rota lento y qué ya no se mueve"] },
+    { n: "Espejo Premium", p: "Por definir", para: "Quien ya tiene equipo o local y quiere soltar la operación.", t: ["Nómina y punto de equilibrio", "Funciones de cada persona del equipo", "Reportes para dirigir a distancia", "Queda lista para instalar SOCIA"] },
+  ],
+  nota: "Lo que trae cada nivel es tentativo: lo defines tú. Aquí entraron las plantillas del antiguo Kit ORDEN, para no tener dos productos parecidos.",
+  recomienda: [
+    ["Que los $19 cuenten", "Quien sube de nivel en las primeras 72 horas paga solo la diferencia. Sube mucho el paso al siguiente escalón."],
+    ["Separar más los precios", "Básico $39, Medio $59 y Premium $79. Entre $39 y $50 la diferencia es tan pequeña que casi todas elegirían el Medio."],
+    ["SOCIA con cupo de fundadoras", "$99 para las primeras 30 personas y después $150. Es una urgencia real y tú decides cuándo se acaba."],
+    ["La mensualidad, después", "Vender SOCIA primero como pago único. Con las primeras compradoras se ve si quieren acompañamiento de $20 a $40 al mes."],
+  ],
+};
+
+/* Qué necesita la clienta para usar SOCIA (lo paga ella a Claude, no a Talisa) */
+const CLAUDE_PLANES = [
+  ["Claude Pro", "$20 al mes", "Sirve para probar. Con cinco agentes trabajando el cupo se acaba rápido."],
+  ["Claude Max", "$100 al mes", "El recomendado: los agentes trabajan sin cortarse.", true],
+];
+
+/* Qué se paga una vez y qué se paga cada mes */
+const PAGOS = [
+  ["Masterclass $50K", "$10", "Una vez"],
+  ["Espejo", "$19", "Una vez"],
+  ["Tu nivel de Espejo", "$39 · $50 · Premium por definir", "Una vez"],
+  ["SOCIA", "$99 fundadoras · $150 después", "Una vez"],
+  ["Cuenta de Claude (la paga la clienta a Claude, no a ti)", "$20 o $100", "Cada mes"],
+  ["Acompañamiento SOCIA (opcional, por decidir)", "$20 a $40", "Cada mes"],
+  ["Círculo Sin Filtro", "$497", "Una vez por las 8 semanas"],
+  ["Servicios uno a uno", "$800 a $5,000", "Una vez por servicio"],
 ];
 
 const SERVICIOS = [
@@ -44,8 +87,8 @@ const SERVICIOS = [
 /* Cada funnel: página (lo que se ve), videos (con nicho, avatar y público), regalos con palabra clave y el chat que vende */
 const FUNNELS = [
   { id: "master", nombre: "Funnel Masterclass", oferta: "Masterclass $50K · $10", color: "#C98A2B", foto: "clase",
-    meta: "Llenar la sala con emprendedoras de Latinoamérica y presentar SOCIA al final.",
-    ruta: ["Video o anuncio", "Comenta CLASE", "Chat automático", "Página de registro", "Pago $10", "Grupo de WhatsApp", "Clase en vivo", "Oferta SOCIA"],
+    meta: "Llenar la sala con emprendedoras de Latinoamérica y presentar Espejo al final.",
+    ruta: ["Video o anuncio", "Comenta CLASE", "Chat automático", "Página de registro", "Pago $10", "Grupo de WhatsApp", "Clase en vivo", "Oferta Espejo $19"],
     pagina: { tit: "Cómo vendí $50,000 en un mes con $600 de anuncios", sub: "Clase en vivo de dos horas. Te cuento cada etapa, con mis números.", cta: "Apartar mi lugar por $10",
       puntos: ["Las 4 etapas del mes de 50 mil", "Qué anuncios puse y cuánto gasté", "Lo que haría distinto hoy"],
       widgets: ["Contador regresivo a la fecha de la clase", "Lugares disponibles en vivo", "Botón de pago con Mercado Pago o Stripe", "Aviso: “Ana de Lima acaba de apartar su lugar”"] },
@@ -59,21 +102,37 @@ const FUNNELS = [
     regalos: [{ n: "Cuaderno de la masterclass", f: "Cuaderno_Masterclass_50K.pdf", k: "CLASE", d: "Hojas para anotar sus números durante la clase." }, { n: "Checklist: ¿Tu tienda funciona sin ti?", f: "Checklist_Tu_Tienda_Sin_Ti.pdf", k: "LISTA", d: "20 puntos para medirse en cinco minutos." }],
     chat: [["ella", "CLASE"], ["bot", "¡Hola! Soy Talisa. Te mando el cuaderno de la clase. ¿Tienes tienda física, en línea o las dos?"], ["ella", "Física"], ["bot", "Perfecto, la clase te va a servir mucho. Es el jueves, en vivo, y cuesta $10. Aquí apartas tu lugar [enlace]"], ["bot", "Mañana te recuerdo. Y te dejo el cuaderno en PDF para que llegues lista."]] },
 
-  { id: "socia", nombre: "Funnel SOCIA", oferta: "SOCIA · $40 → $70 → $100", color: "#B4552D", foto: "bali",
-    meta: "Vender el infoproducto estrella todos los días, sin depender de una fecha.",
-    ruta: ["Video o anuncio", "Comenta SOCIA", "Chat automático", "Página de venta", "Pago único", "Oferta extra: Kit ORDEN $27", "Descarga e instalación", "Invitación a Círculo Sin Filtro"],
-    pagina: { tit: "SOCIA: la socia con IA que lleva tu tienda mientras tú vives", sub: "El sistema que armé para mi marca de ropa. Hoy la dirijo desde Bali. Instálalo en tu negocio siguiendo mis pasos.", cta: "Quiero mi SOCIA por $40",
-      puntos: ["Pídele el reporte de ventas y te lo da en segundos", "Tu nómina y tu punto de equilibrio siempre al día", "Tus pagos a proveedores ordenados por fecha", "Ideas de contenido con lo que vendiste esta semana"],
-      widgets: ["Precio que sube por fechas, con contador", "Video de demostración: Talisa hablándole a SOCIA", "Lista de regalos con su valor", "Chat de dudas que responde solo", "Botón de pago y descarga inmediata"] },
+  { id: "espejo", nombre: "Funnel Espejo", oferta: "Espejo · $19", color: "#7A5C8E", foto: "numeros",
+    meta: "Que cada persona se vea con honestidad, y que tú sepas quién es antes de ofrecerle algo más grande.",
+    ruta: ["Video o anuncio", "Comenta ESPEJO", "Chat automático", "Página", "Pago $19", "Responde el formulario", "Recibe su reflejo", "Su nivel: Básico, Medio o Premium", "SOCIA"],
+    pagina: { tit: "Espejo: mírate antes de comprar nada", sub: "Respondes preguntas muy específicas de tu negocio y te devuelvo tu reflejo: dónde estás, a dónde se va tu dinero y qué te toca primero. Aquí no se romantiza emprender.", cta: "Quiero mi Espejo por $19",
+      puntos: ["En qué etapa está tu negocio hoy, sin adornos", "A dónde se va tu dinero sin que lo notes", "Tus 3 áreas a trabajar primero, en orden", "Qué sigue para ti, según tu caso"],
+      widgets: ["Tres pasos a la vista: pagas, respondes, recibes tu reflejo", "Formulario por bloques, una pregunta a la vez", "Informe automático apenas termina", "Aviso: no necesitas saber de tecnología", "Botón de pago"] },
     videos: [
-      { t: "Demostración", h: "Le pregunto a mi computadora cuánto vendí hoy. Mira lo que responde.", i: "Mostrar el producto funcionando.", n: "Dueñas de tienda que usan Excel", a: "La que hace reportes a mano de noche", p: "Mujeres 25-45, intereses: negocio propio, Shopify, boutique" },
+      { t: "Números", h: "Dices que tu negocio te deja 20 mil. ¿Ya restaste la renta que no pagas?", i: "Poner el espejo: la cuenta que casi nadie hace.", n: "Negocios pequeños y desde casa", a: "La que vive con sus papás y cree que todo es ganancia", p: "Mujeres y hombres 19-35, intereses: emprendimiento" },
+      { t: "Tutorial", h: "El ChatGPT que usas para tu negocio es gasto de tu negocio.", i: "Un consejo que se usa hoy: los gastos hormiga.", n: "Emprendedoras que ya venden", a: "La que paga todo “como personal”", p: "Seguidoras y parecidas a seguidoras" },
+      { t: "Historia", h: "Pagué 387 mil pesos de intereses por no mirar mis números a tiempo.", i: "Tu derrota real: por qué mirarse primero.", n: "Negocios con deudas o tarjetas", a: "La que vende pero no sabe cuánto gana", p: "Público frío de Latinoamérica" },
+      { t: "Objeción", h: "“Yo ya sé cómo va mi negocio.” Respóndeme estas tres preguntas.", i: "Tumbar el “yo ya sé”.", n: "Negocios con más de un año", a: "La que cree que no lo necesita", p: "Quienes vieron 50% de otros videos" },
+      { t: "Invitación", h: "Por 19 dólares te digo en qué punto está tu negocio. Comenta ESPEJO.", i: "Llamar a la acción directa.", n: "Todas las anteriores", a: "La que ya te sigue y no ha comprado", p: "Quienes escribieron ESPEJO y no pagaron" },
+    ],
+    regalos: [{ n: "Checklist: ¿Tu tienda funciona sin ti?", f: "Checklist_Tu_Tienda_Sin_Ti.pdf", k: "ESPEJO", d: "Se entrega al escribir la palabra. Abre la conversación." }],
+    chat: [["ella", "ESPEJO"], ["bot", "¡Hola! Soy Talisa. Antes de ofrecerte nada quiero saber quién eres. ¿Tienes tu negocio andando o estás por empezar?"], ["ella", "Ya vendo, pero no sé cuánto gano"], ["bot", "Para eso es Espejo: respondes unas preguntas de tu negocio y te digo en qué punto estás y qué te toca primero. Cuesta $19 [enlace]"], ["bot", "No necesitas saber de tecnología. Solo ser sincera con tus números."]] },
+
+  { id: "socia", nombre: "Funnel SOCIA", oferta: "SOCIA · $99 → $150", color: "#B4552D", foto: "bali",
+    meta: "Ofrecer SOCIA a quien ya hizo su Espejo, con su caso estudiado. No se le vende en frío a cualquiera.",
+    ruta: ["Hizo su Espejo", "Recibe su reflejo", "Ve lo que lograría con SOCIA", "Página de venta", "Pago único $99", "Recibe el archivo", "Lo arrastra a su Claude", "Invitación a Círculo Sin Filtro"],
+    pagina: { tit: "SOCIA: la socia con IA que lleva tu tienda mientras tú vives", sub: "El sistema de cinco agentes que armé para mi marca de ropa. Hoy la dirijo desde Bali. Instálalo en tu negocio siguiendo mis pasos.", cta: "Quiero mi SOCIA por $99",
+      puntos: ["Pídele el reporte de ventas y te lo da en segundos", "Tu nómina y tu punto de equilibrio siempre al día", "Tus pagos a proveedores ordenados por fecha", "Ideas de contenido con lo que vendiste esta semana"],
+      widgets: ["Precio de fundadoras con cupos, luego $150", "Video de demostración: Talisa hablándole a SOCIA", "Aviso claro: necesitas tu cuenta de Claude", "Chat de dudas que responde solo", "Botón de pago y entrega inmediata"] },
+    videos: [
+      { t: "Demostración", h: "Le pregunto a mi computadora cuánto vendí hoy. Mira lo que responde.", i: "Mostrar el producto funcionando.", n: "Dueñas de tienda que usan Excel", a: "La que hace reportes a mano de noche", p: "Quienes ya hicieron su Espejo" },
       { t: "Estilo de vida", h: "Estoy en Bali. Mi tienda en Mérida abrió hace una hora.", i: "Deseo: mostrar la vida que da el sistema.", n: "Emprendedoras atadas al local", a: "La que no toma vacaciones hace años", p: "Público frío de Latinoamérica" },
       { t: "Historia", h: "Tenía todo en la cabeza. Hasta que un día no pude estar.", i: "Dolor: qué pasa cuando la dueña falta.", n: "Negocios que dependen de una persona", a: "Dueña que es la única que sabe todo", p: "Quienes vieron los videos de historia" },
-      { t: "Regalo", h: "Te regalo las 5 habilidades que uso en mi tienda.", i: "Hacer fácil la compra con el regalo.", n: "Curiosas de la inteligencia artificial", a: "La que ya usa ChatGPT o Claude", p: "Intereses: inteligencia artificial, productividad" },
+      { t: "Regalo", h: "Te regalo mi checklist: ¿tu tienda funciona sin ti?", i: "Abrir la conversación con un regalo que no entrega el sistema.", n: "Curiosas de la inteligencia artificial", a: "La que ya usa ChatGPT o Claude", p: "Intereses: inteligencia artificial, productividad" },
       { t: "Objeción", h: "“Yo no sé de tecnología.” Yo tampoco sabía.", i: "Quitar el miedo técnico.", n: "Todas", a: "La que cree que es para programadores", p: "Quienes visitaron la página y no compraron" },
     ],
-    regalos: [{ n: "Checklist: ¿Tu tienda funciona sin ti?", f: "Checklist_Tu_Tienda_Sin_Ti.pdf", k: "LISTA", d: "20 puntos para medirse en cinco minutos." }, { n: "Repositorio SOCIA (muestra)", f: "socia-repo.zip", k: "SOCIA", d: "Las 5 habilidades listas para instalar." }],
-    chat: [["ella", "SOCIA"], ["bot", "¡Hola! Te cuento rápido: SOCIA es el sistema que uso para llevar mi tienda desde donde esté. ¿Hoy cómo llevas tus ventas: cuaderno, Excel o un programa?"], ["ella", "Excel"], ["bot", "Igual que yo antes. Con SOCIA le pides el reporte hablando y listo. Está en $40 hasta el viernes. Mira cómo funciona [enlace]"], ["bot", "Si entras hoy te llevas de regalo mi checklist: ¿tu tienda funciona sin ti?"]] },
+    regalos: [{ n: "Checklist: ¿Tu tienda funciona sin ti?", f: "Checklist_Tu_Tienda_Sin_Ti.pdf", k: "SOCIA", d: "20 puntos para medirse en cinco minutos. Los agentes no se regalan: se entregan al pagar." }],
+    chat: [["ella", "SOCIA"], ["bot", "¡Hola! SOCIA es el sistema de cinco agentes con el que llevo mi tienda desde donde esté. Antes de dártelo necesito conocerte: ¿ya hiciste tu Espejo?"], ["ella", "Todavía no"], ["bot", "Empieza por ahí: cuesta $19 y te digo en qué punto está tu negocio [enlace]. Con eso sé si SOCIA es para ti."], ["bot", "Te dejo mi checklist mientras tanto: ¿tu tienda funciona sin ti?"]] },
 
   { id: "mastermind", nombre: "Funnel Círculo", oferta: "Círculo Sin Filtro · $497", color: "#5F7A52", foto: "tienda",
     meta: "Llevar a quien escribe CÍRCULO por mensaje directo, y a las compradoras de SOCIA, a la mentoría en grupo de ocho semanas.",
@@ -109,14 +168,14 @@ const FUNNELS = [
 const CAMPANAS = [
   { f: "master", n: "MC · Registros masterclass · Latam frío", obj: "Clientes potenciales", pres: 15, meta: "Registro < $1.50", pub: "Mujeres 25-45 · intereses boutique y emprendimiento", pais: "PE · CO · GT · CR · SV", cre: "Números + Historia" },
   { f: "master", n: "MC · Recordatorio · quienes escribieron CLASE", obj: "Mensajes", pres: 5, meta: "Asistencia > 40%", pub: "Personas que abrieron el chat y no pagaron", pais: "Todos", cre: "Invitación" },
-  { f: "socia", n: "SOCIA · Ventas · Latam frío", obj: "Ventas", pres: 20, meta: "Venta < $15", pub: "Dueñas de tienda · intereses IA y negocio", pais: "PE · CO · GT · CR · SV · MX", cre: "Demostración + Estilo de vida" },
-  { f: "socia", n: "SOCIA · Mensajes · palabra SOCIA", obj: "Mensajes", pres: 10, meta: "Chat < $0.60", pub: "Parecidas a quienes compraron", pais: "PE · CO · MX", cre: "Regalo" },
-  { f: "socia", n: "SOCIA · Recuperar · vieron la página", obj: "Ventas", pres: 6, meta: "Venta < $10", pub: "Visitantes de 14 días sin compra", pais: "Todos", cre: "Objeción" },
+  { f: "espejo", n: "ESPEJO · Ventas · Latam frío", obj: "Ventas", pres: 20, meta: "Venta < $8", pub: "Quien tiene un negocio pequeño o quiere empezar", pais: "PE · CO · GT · CR · SV · MX", cre: "Números + Tutorial" },
+  { f: "espejo", n: "ESPEJO · Mensajes · palabra ESPEJO", obj: "Mensajes", pres: 10, meta: "Chat < $0.60", pub: "Parecidas a quienes ya hicieron su Espejo", pais: "PE · CO · MX", cre: "Invitación" },
+  { f: "socia", n: "SOCIA · Ventas · ya hicieron su Espejo", obj: "Ventas", pres: 6, meta: "Venta < $30", pub: "Quienes hicieron su Espejo y no han comprado SOCIA", pais: "Todos", cre: "Demostración + Objeción" },
   { f: "mastermind", n: "CSF · Aplicaciones · compradoras", obj: "Clientes potenciales", pres: 5, meta: "Aplicación < $8", pub: "Lista de compradoras de SOCIA y asistentes", pais: "Todos", cre: "Invitación privada" },
   { f: "alto", n: "ALTO · Diagnósticos · dueñas que facturan", obj: "Clientes potenciales", pres: 8, meta: "Llamada < $25", pub: "Mujeres 30-50 · administradoras de página de negocio", pais: "MX · CO · PE", cre: "Autoridad + Filtro" },
 ];
 const ESTRATEGIA = [
-  ["Por qué estos países", "Pautar en Perú, Colombia y Centroamérica cuesta menos que en México o Estados Unidos, y el idioma y el problema son los mismos. México se deja para SOCIA y alto valor, donde el precio lo aguanta."],
+  ["Por qué estos países", "Pautar en Perú, Colombia y Centroamérica cuesta menos que en México o Estados Unidos, y el idioma y el problema son los mismos. En frío se anuncia Espejo, que es barato; SOCIA solo se anuncia a quien ya hizo su Espejo."],
   ["Fase 1 · Probar (2 semanas)", "Poco presupuesto, 2 a 3 videos por campaña. Se mira qué video trae el registro más barato. No se toca nada durante esos días."],
   ["Fase 2 · Quedarse con lo que sirve", "Se apagan los videos caros y se sube 20% el presupuesto de los que cumplen la meta."],
   ["Fase 3 · Escalar", "Se abren públicos parecidos a las compradoras y se suma un país nuevo por vez."],
@@ -126,21 +185,21 @@ const ESTRATEGIA = [
 /* Calendario de 4 semanas */
 const SEMANAS = [
   { tema: "Semana 1 · Mi historia", dias: [["Reel", "El día que descubrí que mi gerente me robaba", "master"], ["Carrusel", "5 señales de que alguien te roba en tu tienda", "master"], ["Historias", "Un día mío trabajando desde Bali", "socia"], ["Reel", "Cerré mi primera tienda y no fue por dinero", "alto"], ["Reel", "Ser emprendedora soltera es caro. Te cuento", "master"], ["Foto", "Mi oficina de hoy (Bali) y mi tienda (Mérida)", "socia"], ["En vivo", "Pregúntame lo que quieras de tener tienda", "master"]] },
-  { tema: "Semana 2 · Números e inventario", dias: [["Reel", "No te enamores de tu mercancía", "socia"], ["Carrusel", "Cuánto tiene que vender tu tienda: la regla del doble", "master"], ["Historias", "Así reviso mis números un martes", "socia"], ["Reel", "Mi nómina es de 3 mil dólares. Así la pago tranquila", "alto"], ["Reel", "Pagué 387 mil pesos de intereses por no saber de números. Escríbeme CÍRCULO", "mastermind"], ["Foto", "Una prenda mala te cuesta una clienta, no una venta", "alto"], ["En vivo", "Reviso los números de una seguidora", "mastermind"]] },
+  { tema: "Semana 2 · Números e inventario", dias: [["Reel", "No te enamores de tu mercancía", "socia"], ["Carrusel", "Gastos hormiga: lo que pagas “como personal” y es de tu negocio", "espejo"], ["Historias", "Así reviso mis números un martes", "socia"], ["Reel", "Mi nómina es de 3 mil dólares. Así la pago tranquila", "alto"], ["Reel", "Pagué 387 mil pesos de intereses por no saber de números. Escríbeme CÍRCULO", "mastermind"], ["Foto", "Una prenda mala te cuesta una clienta, no una venta", "alto"], ["En vivo", "Le hago su Espejo a una seguidora, en vivo", "espejo"]] },
   { tema: "Semana 3 · SOCIA", dias: [["Reel", "Le pregunto a mi computadora cuánto vendí hoy", "socia"], ["Carrusel", "5 cosas que SOCIA hace por mi tienda", "socia"], ["Historias", "Instalando SOCIA en vivo", "socia"], ["Reel", "“Yo no sé de tecnología.” Yo tampoco sabía", "socia"], ["Reel", "Comenta SOCIA y te cuento cómo funciona", "socia"], ["Foto", "Estoy en Bali. Mi tienda abrió hace una hora", "socia"], ["En vivo", "Demostración de SOCIA con preguntas", "socia"]] },
-  { tema: "Semana 4 · Masterclass", dias: [["Reel", "600 dólares de anuncios, 50 mil en ventas", "master"], ["Carrusel", "Las 4 etapas de mi mejor mes", "master"], ["Historias", "Cuenta regresiva: faltan 3 días", "master"], ["Reel", "“Eso funciona en México, aquí no.” Mira", "master"], ["Reel", "Comenta CLASE: mañana es la masterclass", "master"], ["Clase", "MASTERCLASS EN VIVO", "master"], ["Historias", "Lo que pasó ayer + precio de SOCIA por 48 horas", "socia"]] },
+  { tema: "Semana 4 · Masterclass", dias: [["Reel", "600 dólares de anuncios, 50 mil en ventas", "master"], ["Carrusel", "Las 4 etapas de mi mejor mes", "master"], ["Historias", "Cuenta regresiva: faltan 3 días", "master"], ["Reel", "“Eso funciona en México, aquí no.” Mira", "master"], ["Reel", "Comenta CLASE: mañana es la masterclass", "master"], ["Clase", "MASTERCLASS EN VIVO", "master"], ["Historias", "Lo que pasó ayer + tu Espejo por $19", "espejo"]] },
 ];
 const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 
-const CONFIRMAR = ["Precios de cada oferta y de los servicios", "El nombre SOCIA y el Kit ORDEN", "Si quieres mostrar cifras de ventas (la clase habla de 50 mil dólares)", "Qué tienes hoy armado en Claude (para la demostración)", "Fechas y cifras de tu historia", "Tu WhatsApp, Instagram y pasarela de pago", "Porcentaje de comisión de la agencia", "Las 13 preguntas de tu historia (están en Contenido)"];
+const CONFIRMAR = ["Precio de Espejo Premium y qué trae cada nivel de Espejo", "SOCIA: $99 de fundadoras y $150 después, o $150 desde el inicio", "Si SOCIA lleva acompañamiento mensual de $20 a $40, o solo el pago único", "Precio de Círculo Sin Filtro y de los servicios", "Si quieres mostrar cifras de ventas (la clase habla de 50 mil dólares)", "Qué tienes hoy armado en Claude (para la demostración)", "Fechas y cifras de tu historia", "Tu WhatsApp, Instagram y pasarela de pago", "Porcentaje de comisión de la agencia", "Las 13 preguntas de tu historia (están en Contenido)"];
 
 /* Conjuntos de anuncios por campaña (mismo orden que CAMPANAS) */
 const CONJUNTOS = [
   [{ n: "Intereses · boutique y moda", pub: "Mujeres 25-45 · boutique, tienda de ropa, emprendimiento", ubi: "Reels y Feed de Instagram", p: 8 }, { n: "Amplio · solo edad y país", pub: "Mujeres 25-45 sin intereses (deja que el sistema busque)", ubi: "Reels de Instagram y Facebook", p: 7 }],
   [{ n: "Abrieron el chat, no pagaron", pub: "Personas que escribieron CLASE en los últimos 7 días", ubi: "Historias y Reels", p: 5 }],
-  [{ n: "Intereses · dueñas de negocio", pub: "Mujeres 25-45 · administradoras de página, Shopify, pequeña empresa", ubi: "Reels y Feed", p: 8 }, { n: "Intereses · inteligencia artificial", pub: "Mujeres 25-45 · ChatGPT, productividad, herramientas digitales", ubi: "Reels y Feed", p: 6 }, { n: "Amplio · México", pub: "Mujeres 25-45 en México, sin intereses", ubi: "Reels", p: 6 }],
-  [{ n: "Parecidas a compradoras 1%", pub: "Público parecido a quienes ya pagaron SOCIA", ubi: "Reels e Historias", p: 10 }],
-  [{ n: "Visitaron la página 14 días", pub: "Entraron a la página de SOCIA y no compraron", ubi: "Feed, Reels e Historias", p: 6 }],
+  [{ n: "Intereses · dueñas de negocio", pub: "Mujeres 25-45 · administradoras de página, Shopify, pequeña empresa", ubi: "Reels y Feed", p: 8 }, { n: "Intereses · emprendimiento y finanzas", pub: "Mujeres y hombres 19-35 · emprendimiento, finanzas personales, negocio propio", ubi: "Reels y Feed", p: 6 }, { n: "Amplio · México", pub: "Mujeres 25-45 en México, sin intereses", ubi: "Reels", p: 6 }],
+  [{ n: "Parecidas a compradoras 1%", pub: "Público parecido a quienes ya pagaron su Espejo", ubi: "Reels e Historias", p: 10 }],
+  [{ n: "Hicieron su Espejo", pub: "Lista de quienes hicieron su Espejo en los últimos 30 días y no han comprado SOCIA", ubi: "Feed, Reels e Historias", p: 6 }],
   [{ n: "Compradoras y asistentes", pub: "Lista de compradoras de SOCIA y asistentes a la masterclass", ubi: "Historias y Feed", p: 5 }],
   [{ n: "Dueñas que facturan", pub: "Mujeres 30-50 · administradoras de página de negocio, viajeras frecuentes", ubi: "Feed y Reels", p: 5 }, { n: "Interactuaron 90 días", pub: "Guardaron o compartieron publicaciones en los últimos 90 días", ubi: "Feed e Historias", p: 3 }],
 ];
@@ -197,16 +256,33 @@ const MARCA = {
   limites: ["Cifras de ventas", "Nombres de personas en historias de robos o copias", "Tu ubicación exacta", "Tus paneles internos"],
 };
 
-/* Lo que pidió y cómo quedó en la sala */
+/* Lo que pidió en la llamada del 11-dic y cómo quedó en la sala */
 const PEDIDOS = [
-  ["La guía de proveedores a crédito no se regala ni se vende barata", "Salió de los regalos y del kit de $27. Ahora solo se entrega dentro de Círculo Sin Filtro y de la mentoría 1 a 1."],
-  ["Una explicación corta en el cuaderno de la masterclass", "Agregada en “Primero, tus números”: si no sabes la cifra exacta, calcula lo más cercano y sé sincera."],
-  ["Control de calidad como tema", "Entró a Contenido, al calendario y al temario de Círculo Sin Filtro."],
-  ["Tu posicionamiento, tu avatar y tu frase de marca", "En esta página y en la página oficial: “Aquí no se romantiza emprender.”"],
-  ["Que el contenido lleve a escribir CÍRCULO", "El funnel de mentoría ahora entra por la palabra CÍRCULO."],
-  ["Tus temas, ganchos e ideas de video", "Nueva sección Contenido: 5 pilares, 3 miniseries, 15 temas, 25 ideas y 30 ganchos."],
-  ["Que no te copien", "Tus guiones completos y tus documentos no se publican aquí. Están guardados en privado."],
+  ["Espejo: un diagnóstico de $19 antes de todo", "Es el nuevo paso 1. Tiene su página, sus preguntas, su informe y un diagnóstico que ya puedes probar.", "#/oferta/espejo"],
+  ["Tres niveles después del Espejo", "Básico $39, Medio $50 y Premium por definir. Lo que trae cada uno es tentativo: lo defines tú.", "#/oferta/espejo"],
+  ["SOCIA estaba muy barata en $40", "Sube a $99 de fundadoras y $150 después, en un solo pago. Solo se ofrece a quien ya hizo su Espejo.", "#/oferta/socia"],
+  ["Los cinco agentes no se regalan", "Quitamos la descarga libre del repositorio y el video de “te regalo las 5 habilidades”. Se entregan al pagar.", "#/entregables"],
+  ["Qué se paga una vez y qué cada mes", "Tabla nueva en Infoproductos. Lo único mensual es la cuenta de Claude de la clienta y, si lo decides, un acompañamiento.", "#/ofertas"],
+  ["Para usar SOCIA hay que tener Claude de pago", "Está explicado en SOCIA con los dos planes. El Espejo no lo necesita.", "#/oferta/socia"],
+  ["Te gustaban más las opciones de tipo de contenido de antes", "Volvieron al frente de Contenido: los tipos de video con su intención. Tus temas nuevos entran como ejemplos de cada tipo.", "#/contenido"],
+  ["Ir uno por uno", "Primero Espejo. El Kit ORDEN salió de la escalera: sus plantillas quedaron dentro de los niveles de Espejo.", "#/ofertas"],
 ];
+/* Lo aplicado el 10-dic (sigue vigente) */
+const ANTES = ["La guía de proveedores a crédito solo se entrega en Círculo Sin Filtro y en la mentoría 1 a 1", "El cuaderno de la masterclass lleva tu explicación corta", "Control de calidad está en Contenido, calendario y Círculo", "Tu frase: “Aquí no se romantiza emprender.”", "El contenido lleva a escribir CÍRCULO", "Tus guiones completos y documentos siguen en privado"];
+
+/* Tipos de video: la propuesta original de la agencia, con tus temas como ejemplo */
+const TIPOS = [
+  ["Historia", "Una derrota o un momento real tuyo. Es el que más confianza genera.", "La persona en la que más confiaba me robó.", "book-open"],
+  ["Números", "Una cuenta hecha frente a cámara. Prueba que sabes de lo que hablas.", "Pagué 387 mil pesos de intereses por no saber de números.", "calculator"],
+  ["Tutorial", "Un consejo que se puede usar hoy mismo.", "Nada se queda en mi tienda más de 3 o 4 meses. Así lo logro.", "list-checks"],
+  ["Demostración", "Mostrar algo funcionando: tu tienda, tu reporte, SOCIA.", "Mi tienda abre todos los días sin mí. Mira cómo me entero.", "monitor-play"],
+  ["Estilo de vida", "La vida que te da tener estructura. Deseo, sin presumir.", "Trabajo desde Bali mientras mi tienda vende.", "plane"],
+  ["Objeción", "Tumbar la excusa antes de que la digan.", "“Yo ya sé cómo va mi negocio.” Respóndeme tres preguntas.", "shield-question"],
+  ["Autoridad", "Lo que has vivido en 11 años: tiendas abiertas y cerradas.", "Cerrar algo no es fracasar.", "award"],
+  ["Detrás de cámaras", "Cómo trabajas por dentro: tu equipo, tu control de calidad.", "Una prenda mala te cuesta una clienta, no una venta.", "camera"],
+  ["Invitación", "Un solo llamado, directo, con palabra clave.", "Comenta ESPEJO y te digo en qué punto está tu negocio.", "megaphone"],
+];
+const FORMATOS = [["Reel", "3 por semana", "20 a 40 segundos a cámara. Gancho en los primeros 2 segundos."], ["Carrusel", "1 por semana", "6 a 8 imágenes, una idea por imagen."], ["Historias", "1 día por semana", "4 a 6 seguidas, sin editar, con encuesta o preguntas."], ["Foto", "1 por semana", "Una foto real con un texto corto."], ["En vivo", "1 por semana", "20 a 30 minutos, avisando el día anterior."]];
 
 const PILARES = [
   ["Organización", "Inventario, cuentas, control de ventas, aplicaciones y procesos.", "layout-list"],

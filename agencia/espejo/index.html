@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espejo · Talisa Sanguinetti</title>
+<meta name="robots" content="noindex">
+<script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1d1d1f;--mute:#6e6e73;--soft:#86868b;--bg:#f5f5f7;--pj:#B4552D;--r:22px}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;min-height:100vh}
+.w{max-width:680px;margin:0 auto;padding:28px 20px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px;font-size:14px}
+.top b{font-weight:700}.top span{color:var(--soft)}
+h1{font-size:clamp(34px,7vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.04}
+h1 i,h2 i{font-style:normal;color:var(--soft)}
+h2{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.12}
+h3{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.lead{color:var(--mute);font-size:18px;margin-top:14px}
+.card{background:#fff;border-radius:var(--r);padding:26px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -18px rgba(0,0,0,.18);margin-top:16px}
+.card.dk{background:#1d1d1f;color:#f5f5f7}.card.dk .mut{color:#a1a1a6}
+.mut{color:var(--mute)}.sm{font-size:14px}.cap{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:980px;background:var(--pj);color:#fff;font:inherit;font-weight:600;padding:13px 24px;cursor:pointer;text-decoration:none;transition:transform .2s,filter .2s}
+.btn:hover{transform:scale(1.03);filter:brightness(1.07)}.btn.g{background:rgba(0,0,0,.06);color:var(--ink)}.btn:disabled{opacity:.35;cursor:default;transform:none}
+.btn svg{width:18px;height:18px;flex-shrink:0}
+.bar{height:6px;border-radius:6px;background:rgba(0,0,0,.08);overflow:hidden;margin:6px 0 26px}.bar i{display:block;height:100%;background:var(--pj);border-radius:6px;transition:width .4s}
+.ops{display:grid;gap:10px;margin-top:20px}
+.op{text-align:left;border:1.5px solid rgba(0,0,0,.1);background:#fff;border-radius:16px;padding:15px 18px;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.op:hover{border-color:var(--pj)}.op.on{border-color:var(--pj);background:rgba(180,85,45,.08);font-weight:600}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.fila{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid rgba(0,0,0,.08)}.fila:first-child{border-top:0}
+.card.dk .fila{border-color:rgba(255,255,255,.12)}
+.fila svg{width:20px;height:20px;flex-shrink:0;color:var(--pj);margin-top:2px}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pj);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.chip{display:inline-flex;padding:4px 10px;border-radius:980px;font-size:12px;font-weight:600;background:var(--pj);color:#fff}
+.pr{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.up{animation:up .5s both}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.nota{color:var(--soft);font-size:13px;margin-top:22px;text-align:center}
+</style>
+</head>
+<body>
+<div class="w"><div class="top"><b>Talisa Sanguinetti <span>· Espejo</span></b><span>Primera versión · no guarda tus respuestas</span></div><div id="app"></div></div>
+<script>
+const ic = (n) => `<i data-lucide="${n}"></i>`, app = document.getElementById("app");
+/* Cada pregunta: id, bloque, texto y opciones [texto, valor] */
+const Q = [
+  ["etapa", "Tu negocio", "¿En qué punto está tu negocio?", [["Todavía es una idea", 0], ["Menos de un año", 1], ["De 1 a 3 años", 2], ["Más de 3 años", 3]]],
+  ["canal", "Tu negocio", "¿Dónde vendes sobre todo?", [["Todavía no vendo", 0], ["Desde casa o por redes", 1], ["Tienda física", 2], ["Varios canales: tienda, en línea, expos o mayoreo", 3]]],
+  ["equipo", "Tu negocio", "¿Cuántas personas trabajan contigo?", [["Solo yo", 0], ["Mi familia me ayuda", 1], ["1 o 2 empleadas", 2], ["3 o más", 3]]],
+  ["unico", "Sobre ti", "¿Tu negocio es tu único ingreso?", [["Sí, vivo de esto", 1], ["No, tengo otro ingreso", 0]]],
+  ["ventas", "Tu dinero", "¿Cuánto vendes al mes, más o menos? (en dólares)", [["No lo sé", 0], ["Menos de $1,000", 1], ["De $1,000 a $5,000", 2], ["Más de $5,000", 3]]],
+  ["ganancia", "Tu dinero", "¿Sabes cuánto te queda de ganancia al mes?", [["No tengo idea", 0], ["Más o menos", 1], ["Sí, con número exacto", 2]]],
+  ["sueldo", "Tu dinero", "¿Te pagas un sueldo fijo?", [["No, tomo lo que va quedando", 0], ["A veces", 1], ["Sí, cada mes", 2]]],
+  ["cuentas", "Tu dinero", "¿Tu dinero y el del negocio están separados?", [["Todo está junto", 0], ["Lo intento, pero se mezcla", 1], ["Sí, cuentas separadas", 2]]],
+  ["casa", "Tus gastos", "¿Dónde vives y quién paga esos gastos?", [["Con mis papás, no pago renta ni servicios", 0], ["Comparto gastos", 1], ["Pago todo yo", 2]]],
+  ["apps", "Tus gastos", "Las aplicaciones que usas para vender (ChatGPT, Canva…), ¿cómo las cuentas?", [["Como gasto personal", 0], ["No las cuento", 0], ["Como gasto del negocio", 2]]],
+  ["pauta", "Tus gastos", "¿Inviertes en publicidad?", [["No", 0], ["A veces, sin medir", 1], ["Sí, y mido lo que regresa", 2]]],
+  ["busca", "Lo que buscas", "¿Qué estás buscando de verdad?", [["Empezar bien", "empezar"], ["Entender mis números", "numeros"], ["Ordenar y vender más", "orden"], ["Que el negocio camine sin mí", "soltar"]]],
+];
+const R = {}; let paso = -1;
+
+function inicio() { app.innerHTML = `<div class="up"><span class="chip">Diagnóstico</span><h1 style="margin-top:16px">Mírate. <i>Antes de comprar nada.</i></h1><p class="lead">${Q.length} preguntas sobre tu negocio. Al final ves tu reflejo: en qué punto estás, a dónde se va tu dinero y qué te toca primero. Aquí no se romantiza emprender.</p>
+  <div class="card"><div class="fila">${ic("clock")}<span>Te toma unos 3 minutos.</span></div><div class="fila">${ic("heart-handshake")}<span>Sé lo más sincera que puedas. Si no sabes un número exacto, elige lo más cercano.</span></div><div class="fila">${ic("laptop")}<span>No necesitas saber de tecnología.</span></div></div>
+  <div style="margin-top:24px"><button class="btn" id="go">Empezar ${ic("arrow-right")}</button></div></div>`; lucide.createIcons(); document.getElementById("go").onclick = () => { paso = 0; pregunta(); }; }
+
+function pregunta() { const [id, bloque, texto, ops] = Q[paso];
+  app.innerHTML = `<div class="up"><span class="cap">${bloque} · ${paso + 1} de ${Q.length}</span><div class="bar"><i style="width:${paso / Q.length * 100}%"></i></div><h2>${texto}</h2>
+  <div class="ops">${ops.map(([t], i) => `<button class="op ${R[id] === i ? "on" : ""}" data-i="${i}">${t}</button>`).join("")}</div>
+  <div class="nav"><button class="btn g" id="atras">${ic("arrow-left")} Atrás</button><button class="btn" id="sig" ${R[id] == null ? "disabled" : ""}>${paso === Q.length - 1 ? "Ver mi reflejo" : "Siguiente"} ${ic("arrow-right")}</button></div></div>`;
+  lucide.createIcons();
+  app.querySelectorAll(".op").forEach((b) => b.onclick = () => { R[id] = +b.dataset.i; app.querySelectorAll(".op").forEach((x) => x.classList.toggle("on", x === b)); document.getElementById("sig").disabled = false; });
+  document.getElementById("atras").onclick = () => { paso--; paso < 0 ? inicio() : pregunta(); };
+  document.getElementById("sig").onclick = () => { paso++; paso >= Q.length ? reflejo() : pregunta(); }; scrollTo(0, 0); }
+
+const v = (id) => Q.find((q) => q[0] === id)[3][R[id]][1], t = (id) => Q.find((q) => q[0] === id)[3][R[id]][0];
+
+function reflejo() {
+  // Nivel: Premium si ya tiene equipo y vende; Básico si empieza o no conoce nada de sus números; el resto, Medio.
+  const numeros = v("ganancia") + v("sueldo") + v("cuentas"); // 0 a 6
+  let nivel = 1;
+  if (v("etapa") <= 1 && (v("ventas") <= 1 || numeros <= 1)) nivel = 0;
+  else if (v("equipo") >= 2 && v("ventas") >= 2 && numeros >= 3) nivel = 2;
+  const N = [
+    { n: "Espejo Básico", p: "$39", e: "Estás empezando", d: "Tu negocio todavía se está formando. Antes de vender más, te toca poner los pies en la tierra: saber cuánto entra, cuánto sale y cuánto es tuyo." },
+    { n: "Espejo Medio", p: "$50", e: "Vendes, pero con desorden", d: "Ya hay ventas, y eso es lo difícil. Lo que falta es orden: hoy no puedes decir con seguridad cuánto ganas, y eso te tiene trabajando a ciegas." },
+    { n: "Espejo Premium", p: "Por definir", e: "Negocio con equipo", d: "Tienes ventas, equipo y una base de números. Lo que sigue es estructura para que el negocio no dependa de que tú estés." },
+  ][nivel];
+  // A dónde se va el dinero
+  const fugas = [];
+  if (v("casa") === 0) fugas.push("Vives con tus papás y no pagas renta ni servicios. Lo que hoy llamas ganancia todavía no carga con esos gastos: el día que te independices, tu número cambia.");
+  if (v("casa") === 1) fugas.push("Compartes los gastos de tu casa. Calcula cuánto pagarías sola: ese es el número que tu negocio tiene que sostener.");
+  if (v("apps") === 0) fugas.push("Tus aplicaciones las cuentas como gasto personal o no las cuentas. Si las usas para vender, son gasto del negocio. Son gastos hormiga: pequeños, pero cambian tu utilidad real.");
+  if (v("cuentas") <= 1) fugas.push("Tu dinero y el del negocio se mezclan. Mientras estén juntos no puedes saber si el negocio se sostiene solo.");
+  if (v("sueldo") === 0) fugas.push("No te pagas un sueldo. Si tú no cobras, el negocio parece más rentable de lo que es.");
+  if (v("pauta") === 1) fugas.push("Pagas publicidad sin medir lo que regresa. No sabes si ese dinero vuelve.");
+  if (!fugas.length) fugas.push("Tienes tus gastos bien ubicados. Lo que sigue es revisarlos cada mes para que no vuelvan a mezclarse.");
+  // Tres áreas, en orden
+  const areas = [];
+  if (v("ganancia") < 2 || v("ventas") === 0) areas.push(["Tus números", "Saber cuánto vendes, cuánto gastas y cuánto te queda. Con cifra, no con sensación."]);
+  if (v("cuentas") < 2) areas.push(["Separar tu dinero", "Una cuenta para ti y otra para el negocio. Es el primer orden y el que más claridad da."]);
+  if (v("sueldo") < 2) areas.push(["Tu sueldo", "Definir cuánto te pagas cada mes, aunque al principio sea poco."]);
+  if (v("apps") === 0 || v("casa") === 0) areas.push(["Tus gastos reales", "Contar todo lo que el negocio usa, también lo que hoy pagas de tu bolsa."]);
+  if (v("equipo") >= 2) areas.push(["Tu equipo", "Funciones y metas claras por persona, para poder soltar sin perder el control."]);
+  if (v("canal") <= 2 && v("etapa") >= 2) areas.push(["Más canales de venta", "Un solo canal es un solo riesgo. Suma uno más: en línea, mayoreo o expos."]);
+  if (v("pauta") < 2 && v("etapa") >= 1) areas.push(["Publicidad que se mide", "Invertir poco, pero sabiendo cuánto regresa por cada peso."]);
+  if (v("etapa") === 0) areas.unshift(["Empezar a vender", "Antes de ordenar hay que tener ventas: define tu primer producto y véndelo."]);
+  const tres = areas.slice(0, 3); while (tres.length < 3) tres.push([["Procesos por escrito", "Dejar anotado cómo se hace cada cosa, para que no viva en tu cabeza."], ["Reportes semanales", "Mirar tus números cada lunes, estés donde estés."], ["Tu producto estrella", "Encontrar lo que más se vende y cuidarlo."]][tres.length]);
+  const meta = { empezar: "empezar bien", numeros: "entender tus números", orden: "ordenar y vender más", soltar: "que tu negocio camine sin ti" }[v("busca")];
+  const socia = nivel === 0 ? "Todavía no es momento de SOCIA. Primero tus números; cuando tengas ventas constantes te va a servir mucho más." : nivel === 1 ? "Cuando tus números estén en orden, SOCIA te los daría hablándole a tu computadora: cuánto vendiste, cuánto te falta para cubrir el mes y qué pagos vienen." : "Con tu equipo y tus ventas, SOCIA haría tus reportes sola: ventas de la semana, nómina, pagos a proveedores, metas por vendedora e ideas de contenido. Tú solo decides.";
+  app.innerHTML = `<div class="up"><span class="chip">Tu reflejo</span><h1 style="margin-top:16px">${N.e}. <i>Esto es lo que vemos.</i></h1><p class="lead">${N.d}</p>
+  <div class="card"><span class="cap">Quién eres</span><div style="margin-top:8px"><div class="fila">${ic("store")}<span>${t("etapa")} · ${t("canal").toLowerCase()}</span></div><div class="fila">${ic("users")}<span>${t("equipo")}${v("unico") ? " · vives de tu negocio" : " · tienes otro ingreso"}</span></div><div class="fila">${ic("target")}<span>Buscas ${meta}.</span></div></div></div>
+  <div class="card"><span class="cap">A dónde se va tu dinero</span><div style="margin-top:8px">${fugas.map((f) => `<div class="fila">${ic("circle-alert")}<span>${f}</span></div>`).join("")}</div></div>
+  <div class="card"><span class="cap">Tus 3 áreas, en orden</span><div style="margin-top:8px">${tres.map(([a, b], i) => `<div class="fila"><span class="num">${i + 1}</span><span><b>${a}</b><br><span class="mut sm">${b}</span></span></div>`).join("")}</div></div>
+  <div class="card dk"><span class="cap" style="color:#a1a1a6">Lo que sigue para ti</span><h2 style="margin:10px 0 6px">${N.n}</h2><span class="pr">${N.p}</span><p class="mut" style="margin-top:12px">Pago único. Trabajamos justo las áreas de arriba, con tus cifras.</p></div>
+  <div class="card"><span class="cap">Y con SOCIA</span><p style="margin-top:10px">${socia}</p></div>
+  <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn g" id="otra">${ic("rotate-ccw")} Responder otra vez</button></div>
+  <p class="nota">Primera versión para revisar con Talisa. Las reglas, los textos y los precios se ajustan. No se guardó ninguna respuesta.</p></div>`;
+  lucide.createIcons(); document.getElementById("otra").onclick = () => { for (const k in R) delete R[k]; paso = -1; inicio(); }; scrollTo(0, 0); }
+inicio();
+</script>
+</body>
+</html>

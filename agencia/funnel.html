@@ -70,7 +70,8 @@ const dos = (t) => { const i = t.indexOf(":") > 0 ? t.indexOf(":") + 1 : t.lastI
 const ICO = ["chart-no-axes-column", "wallet", "handshake", "clapperboard", "users", "sparkles"];
 const WID = {
   master: `<p class="eye" style="color:#f5f5f7">La clase empieza en</p><div class="cd" id="cd"></div><p style="color:#a1a1a6;margin-top:16px;font-size:14px">En vivo, en línea. La fecha se confirma por WhatsApp.</p>`,
-  socia: `<p class="eye" style="color:#f5f5f7">Precio de lanzamiento</p><div class="esc"><div class="on"><b>$40</b>Esta semana</div><div><b>$70</b>La siguiente</div><div><b>$100</b>Precio final</div></div><p style="color:#a1a1a6;margin-top:16px;font-size:14px">Pago único. Sube por fechas.</p>`,
+  socia: `<p class="eye" style="color:#f5f5f7">Precio de lanzamiento</p><div class="esc" style="grid-template-columns:repeat(2,1fr)"><div class="on"><b>$99</b>Fundadoras</div><div><b>$150</b>Precio normal</div></div><p style="color:#a1a1a6;margin-top:16px;font-size:14px">Pago único. Necesitas tu cuenta de Claude.</p>`,
+  espejo: `<p class="eye" style="color:#f5f5f7">Así de simple</p><div class="esc"><div class="on"><b>1</b>Pagas $19</div><div><b>2</b>Respondes</div><div><b>3</b>Recibes tu reflejo</div></div><p style="color:#a1a1a6;margin-top:16px;font-size:14px">Pago único. No necesitas saber de tecnología.</p>`,
   mastermind: `<p class="eye" style="color:#f5f5f7">Lugares del grupo</p><div class="bar"><i data-w="35"></i></div><p style="color:#a1a1a6;font-size:14px"><b style="color:#f5f5f7">13 de 20</b> lugares disponibles · ejemplo de cómo se verá</p>`,
   alto: `<p class="eye" style="color:#f5f5f7">Elige tu horario de diagnóstico</p><div class="sl">${["Lun 10:00", "Mar 16:00", "Mié 9:00", "Jue 18:00"].map((h) => `<button>${h}</button>`).join("")}</div><p style="color:#a1a1a6;margin-top:16px;font-size:14px">Llamada de 20 minutos. Horarios de ejemplo.</p>`,
 };
