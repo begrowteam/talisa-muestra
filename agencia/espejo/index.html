@@ -60,17 +60,19 @@ const Q = [
   ["busca", "Lo que buscas", "¿Qué estás buscando de verdad?", [["Empezar bien", "empezar"], ["Entender mis números", "numeros"], ["Ordenar y vender más", "orden"], ["Que el negocio camine sin mí", "soltar"]]],
 ];
 const R = {}; let paso = -1;
+/* Microfrase después de las preguntas incómodas: ahí se instala la creencia nueva */
+const MICRO = { ganancia: "Vender no es ganar.", sueldo: "Tu sueldo es un costo del negocio, no un premio que te das si sobra.", cuentas: "Lo que no se cuenta igual se paga. Solo que lo pagas tú.", casa: "Nadie te enseñó a contar esto. Por eso nadie lo cuenta." };
 
-function inicio() { app.innerHTML = `<div class="up"><span class="chip">Diagnóstico</span><h1 style="margin-top:16px">Mírate. <i>Antes de comprar nada.</i></h1><p class="lead">${Q.length} preguntas sobre tu negocio. Al final ves tu reflejo: en qué punto estás, a dónde se va tu dinero y qué te toca primero. Aquí no se romantiza emprender.</p>
-  <div class="card"><div class="fila">${ic("clock")}<span>Te toma unos 3 minutos.</span></div><div class="fila">${ic("heart-handshake")}<span>Sé lo más sincera que puedas. Si no sabes un número exacto, elige lo más cercano.</span></div><div class="fila">${ic("laptop")}<span>No necesitas saber de tecnología.</span></div></div>
+function inicio() { app.innerHTML = `<div class="up"><span class="chip">Diagnóstico</span><h1 style="margin-top:16px">¿Tu negocio te paga a ti? <i>¿O tú le pagas a él?</i></h1><p class="lead">${Q.length} preguntas sobre tu negocio. Al final ves tu reflejo: en qué punto estás, a dónde se va tu dinero y qué te toca primero. Nadie te enseñó a contar esto. Por eso nadie lo cuenta. El Espejo sí.</p>
+  <div class="card"><div class="fila">${ic("clock")}<span>Te toma unos 3 minutos.</span></div><div class="fila">${ic("heart-handshake")}<span>No hay respuestas malas. Hay números que todavía no habías visto. Si no sabes uno exacto, elige lo más cercano.</span></div><div class="fila">${ic("laptop")}<span>No necesitas saber de tecnología.</span></div></div>
   <div style="margin-top:24px"><button class="btn" id="go">Empezar ${ic("arrow-right")}</button></div></div>`; lucide.createIcons(); document.getElementById("go").onclick = () => { paso = 0; pregunta(); }; }
 
 function pregunta() { const [id, bloque, texto, ops] = Q[paso];
   app.innerHTML = `<div class="up"><span class="cap">${bloque} · ${paso + 1} de ${Q.length}</span><div class="bar"><i style="width:${paso / Q.length * 100}%"></i></div><h2>${texto}</h2>
-  <div class="ops">${ops.map(([t], i) => `<button class="op ${R[id] === i ? "on" : ""}" data-i="${i}">${t}</button>`).join("")}</div>
+  <div class="ops">${ops.map(([t], i) => `<button class="op ${R[id] === i ? "on" : ""}" data-i="${i}">${t}</button>`).join("")}</div>${MICRO[id] ? `<p id="micro" style="margin-top:16px;font-weight:600;opacity:${R[id] == null ? 0 : 1};transition:opacity .4s">${MICRO[id]}</p>` : ""}
   <div class="nav"><button class="btn g" id="atras">${ic("arrow-left")} Atrás</button><button class="btn" id="sig" ${R[id] == null ? "disabled" : ""}>${paso === Q.length - 1 ? "Ver mi reflejo" : "Siguiente"} ${ic("arrow-right")}</button></div></div>`;
   lucide.createIcons();
-  app.querySelectorAll(".op").forEach((b) => b.onclick = () => { R[id] = +b.dataset.i; app.querySelectorAll(".op").forEach((x) => x.classList.toggle("on", x === b)); document.getElementById("sig").disabled = false; });
+  app.querySelectorAll(".op").forEach((b) => b.onclick = () => { R[id] = +b.dataset.i; app.querySelectorAll(".op").forEach((x) => x.classList.toggle("on", x === b)); document.getElementById("sig").disabled = false; const m = document.getElementById("micro"); if (m) m.style.opacity = 1; });
   document.getElementById("atras").onclick = () => { paso--; paso < 0 ? inicio() : pregunta(); };
   document.getElementById("sig").onclick = () => { paso++; paso >= Q.length ? reflejo() : pregunta(); }; scrollTo(0, 0); }
 
@@ -84,8 +86,8 @@ function reflejo() {
   else if (v("equipo") >= 2 && v("ventas") >= 2 && numeros >= 3) nivel = 2;
   const N = [
     { n: "Espejo Básico", p: "$39", e: "Estás empezando", d: "Tu negocio todavía se está formando. Antes de vender más, te toca poner los pies en la tierra: saber cuánto entra, cuánto sale y cuánto es tuyo." },
-    { n: "Espejo Medio", p: "$50", e: "Vendes, pero con desorden", d: "Ya hay ventas, y eso es lo difícil. Lo que falta es orden: hoy no puedes decir con seguridad cuánto ganas, y eso te tiene trabajando a ciegas." },
-    { n: "Espejo Premium", p: "Por definir", e: "Negocio con equipo", d: "Tienes ventas, equipo y una base de números. Lo que sigue es estructura para que el negocio no dependa de que tú estés." },
+    { n: "Espejo Medio", p: "$59", e: "Vendes, pero con desorden", d: "Ya hay ventas, y eso es lo difícil. Lo que falta es orden: hoy no puedes decir con seguridad cuánto ganas, y eso te tiene trabajando a ciegas." },
+    { n: "Espejo Premium", p: "$79", e: "Negocio con equipo", d: "Tienes ventas, equipo y una base de números. Lo que sigue es estructura para que el negocio no dependa de que tú estés." },
   ][nivel];
   // A dónde se va el dinero
   const fugas = [];
