@@ -3,7 +3,8 @@
 if (window.__tlAgente) return; window.__tlAgente = 1;
 const C = window.MQ_AGENTE || { url: '', llave: '', sitio: 'talisa' }, K = 'tl-agente';
 let codigo = ''; try { codigo = localStorage.getItem(K) || '' } catch {}
-const h = location.hash.match(/^#editar(?:=(.*))?$/); if (h) { if (h[1]) codigo = decodeURIComponent(h[1]); try { codigo && localStorage.setItem(K, codigo) } catch {} history.replaceState(null, '', location.pathname + location.search) }
+const qe = new URLSearchParams(location.search).get('editar'); if (qe) { codigo = qe; try { localStorage.setItem(K, codigo) } catch {} const u = new URLSearchParams(location.search); u.delete('editar'); history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : '') + location.hash) }
+const h = location.hash.match(/^#editar(?:=(.*))?$/) || (qe ? [''] : null); if (h) { if (h[1]) codigo = decodeURIComponent(h[1]); try { codigo && localStorage.setItem(K, codigo) } catch {} history.replaceState(null, '', location.pathname + location.search) }
 const sistema = !!window.MQ_SISTEMA; if (!sistema && window.self !== window.top) return; if (!codigo && !h && !sistema && !window.MQ_VISIBLE) return;
 const caja = document.createElement('div'); caja.id = 'tl-agente-caja'; document.body.append(caja); const R = caja.attachShadow({ mode: 'open' });
 const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -11,7 +12,7 @@ const I = { foto: ico('<rect x="3" y="3" width="18" height="18" rx="3"/><circle 
 R.innerHTML = `<style>
 :host{all:initial}*{box-sizing:border-box;margin:0}[hidden]{display:none!important}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}svg{width:20px;height:20px;display:block}:focus-visible{outline:2px solid #17130F;outline-offset:2px}
 .t{font:400 15px/1.45 "Inter","Hanken Grotesk","Helvetica Neue",Arial,sans-serif;color:#14182B}
-#b{position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:2147483000;display:flex;align-items:center;gap:10px;height:52px;padding:0 20px 0 17px;border-radius:26px;background:#17130F;color:#fff;font-weight:500;box-shadow:0 8px 28px rgba(11,18,48,.34),0 0 0 1px rgba(255,255,255,.22)}#b:hover{background:#24356F}#b.ocupa::after{content:"";width:9px;height:9px;border-radius:50%;background:#F3F0E9;animation:p 1.2s infinite alternate}@keyframes p{to{opacity:.25}}
+#b{position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(84px + env(safe-area-inset-bottom));z-index:2147483000;display:flex;align-items:center;gap:10px;height:52px;padding:0 20px 0 17px;border-radius:26px;background:#17130F;color:#fff;font-weight:500;box-shadow:0 8px 28px rgba(11,18,48,.34),0 0 0 1px rgba(255,255,255,.22)}#b:hover{background:#24356F}#b.ocupa::after{content:"";width:9px;height:9px;border-radius:50%;background:#F3F0E9;animation:p 1.2s infinite alternate}@keyframes p{to{opacity:.25}}
 #p{position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:2147483001;width:min(392px,calc(100vw - 24px));height:min(620px,calc(100dvh - 36px));background:#fff;border-radius:20px;box-shadow:0 24px 80px rgba(11,18,48,.36),0 0 0 1px rgba(23,19,15,.1);display:flex;flex-direction:column;overflow:hidden}
 :host([data-s]) #b,:host([data-s]) #p{left:254px}
 .c{display:flex;align-items:center;gap:10px;padding:15px 12px 13px 18px;border-bottom:1px solid #E3E5EB}.c div{flex:1;min-width:0}.c b{font-weight:600;display:block}.c small{font-size:13px;color:#5C6379}.c button{width:40px;height:40px;display:grid;place-items:center;border-radius:10px}.c button:hover{background:#F6F7F9}
