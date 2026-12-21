@@ -10,7 +10,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#1d1d1f;--mute:#6e6e73;--soft:#86868b;--bg:#f5f5f7;--pj:#B4552D;--r:22px}
 html{-webkit-text-size-adjust:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;min-height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh}
 .w{max-width:680px;margin:0 auto;padding:28px 20px 80px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px;font-size:14px}
 .top b{font-weight:700}.top span{color:var(--soft)}
@@ -38,7 +38,7 @@ h3{font-size:18px;font-weight:700;letter-spacing:-.02em}
 .pr{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1}
 .up{animation:up .5s both}@keyframes up{from{opacity:0;transform:translateY(12px)}}
 .nota{color:var(--soft);font-size:13px;margin-top:22px;text-align:center}
-</style>
+@media(max-width:700px){input,textarea,select{font-size:16px!important}}/*mob-fix*/</style>
 </head>
 <body>
 <div class="w"><div class="top"><b>Talisa Sanguinetti <span>· Espejo</span></b><span>Primera versión · no guarda tus respuestas</span></div><div id="app"></div></div>

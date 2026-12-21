@@ -16,8 +16,8 @@ html{-webkit-text-size-adjust:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 img{display:block;max-width:100%}svg.lucide{width:1em;height:1em;stroke-width:2}
-.shell{display:flex;min-height:100vh}
-aside{width:248px;flex:none;background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;height:100vh;overflow:auto;z-index:5}
+.shell{display:flex;min-height:100vh;min-height:100dvh}
+aside{width:248px;flex:none;background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;height:100vh;height:100dvh;overflow:auto;z-index:5}
 .marca{display:flex;gap:11px;align-items:center;padding:2px 8px 20px}
 .av{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 16%;flex:none}
 .marca b{display:block;font-size:14px;font-weight:600}.marca small{color:var(--soft);font-size:12px}
@@ -272,7 +272,7 @@ aside.ab .menu{display:block;animation:baja .22s ease}
 .paso:before{top:-14px;left:16px;width:2px;height:14px}
 .adm .tabs{overflow-x:auto;scrollbar-width:none}.adm .tabs button{white-space:nowrap;flex:none;padding:11px 13px}}
 #app svg.lucide{flex-shrink:0}
-</style>
+@media(max-width:700px){input,textarea,select{font-size:16px!important}}/*mob-fix*/</style>
 </head>
 <body>
 <div class="shell">
