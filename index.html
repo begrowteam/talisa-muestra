@@ -251,7 +251,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .pegado .btn{width:100%;box-shadow:0 20px 40px -16px rgba(23,19,15,.6)}
 @media(max-width:760px){.pegado{display:block}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.clip>span{transform:none}}
-.sw-d{position:fixed;left:18px;bottom:18px;z-index:40;display:flex;background:#fff;border:1px solid #17130f;border-radius:980px;overflow:hidden;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}.sw-d a,.sw-d span{padding:8px 13px}.sw-d span{background:#17130f;color:#fff}@media(max-width:760px){.sw-d{display:none}}
+.sw-d{position:fixed;left:18px;bottom:18px;z-index:40;display:flex;background:#fff;border:1px solid #17130f;border-radius:980px;overflow:hidden;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}.sw-d a,.sw-d span{padding:8px 13px}.sw-d span{background:#17130f;color:#fff}@media(max-width:760px){.sw-d{left:50%;transform:translateX(-50%);white-space:nowrap;bottom:calc(14px + env(safe-area-inset-bottom));font-size:10px}.sw-d a,.sw-d span{padding:8px 12px}}
 @media(max-width:700px){input,textarea,select{font-size:16px!important}}/*mob-fix*/</style>
 </head>
 <body>
@@ -492,6 +492,6 @@ $("#enviar").addEventListener("click",async()=>{
   }catch(e){err.textContent="No se pudo guardar. Revisa tu conexión e intenta de nuevo.";b.disabled=false;b.style.opacity=1}
 });
 </script>
-<script id="tl-agente">try{for(const a of["agente-config.js","agente.js"]){const s=document.createElement("script");s.src=""+a+"?2";s.async=false;document.head.append(s)}}catch{}</script>
+<script id="tl-agente">try{for(const a of["agente-config.js","agente.js"]){const s=document.createElement("script");s.src=""+a+"?3";s.async=false;document.head.append(s)}}catch{}</script>
 </body>
 </html>

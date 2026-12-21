@@ -142,7 +142,7 @@ details p{padding:0 0 22px;max-width:62ch;color:#444}
 .fin{padding-bottom:0;overflow:hidden}
 .fin .gig{font-size:clamp(96px,21.5vw,380px);margin:clamp(40px,6vw,90px) 0 -.06em -.04em;white-space:nowrap}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px var(--m) 62px;border-top:1px solid var(--k)}
-.sw{position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:14px;z-index:30;background:#fff;border:1px solid var(--k);display:flex;font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:400}
+.sw{position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;background:#fff;border:1px solid var(--k);display:flex;font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:400}
 .sw a,.sw span{padding:8px 12px}.sw span{background:var(--k);color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.im img{clip-path:none;transform:none}.marca span{transform:none}}
 @media(max-width:700px){input,textarea,select{font-size:16px!important}}/*mob-fix*/</style>
@@ -381,6 +381,6 @@ $("#enviar").addEventListener("click",async()=>{
   }catch(e){err.textContent="No se pudo guardar. Revisa tu conexión e intenta de nuevo.";b.disabled=false;b.style.opacity=1}
 });
 </script>
-<script id="tl-agente">try{for(const a of["agente-config.js","agente.js"]){const s=document.createElement("script");s.src="../"+a+"?2";s.async=false;document.head.append(s)}}catch{}</script>
+<script id="tl-agente">try{for(const a of["agente-config.js","agente.js"]){const s=document.createElement("script");s.src="../"+a+"?3";s.async=false;document.head.append(s)}}catch{}</script>
 </body>
 </html>
