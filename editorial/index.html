@@ -106,12 +106,13 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 @media(max-width:760px){.calc{grid-template-columns:1fr}}
 
 /* ofertas */
-.esc{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.esc{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
 .niv{border-top:1px solid var(--k);border-right:1px solid var(--l);padding:16px 22px 26px 0;display:flex;flex-direction:column;min-height:400px}
 .niv+.niv{padding-left:22px}.niv:last-child{border-right:0}
 .niv h3{font-weight:300;font-size:clamp(19px,2vw,27px);text-transform:uppercase;line-height:1.15;margin:44px 0 12px;max-width:19ch}
 .niv p{color:#444;max-width:34ch}.niv .pr{font-size:clamp(44px,5vw,76px);margin:26px 0 20px}
 .niv ul{list-style:none;margin:0 0 28px}.niv li{border-top:1px solid var(--l);padding:9px 0}.niv .lk{margin-top:auto;align-self:flex-start}
+@media(max-width:1000px){.esc{grid-template-columns:repeat(2,1fr)}.niv:nth-child(2n){border-right:0}.niv:nth-child(2n+1){padding-left:0}.niv:nth-child(n+3){margin-top:18px}}
 @media(max-width:760px){.esc{grid-template-columns:1fr}.niv,.niv+.niv{border-right:0;padding:16px 0 44px;min-height:0}}
 
 /* registro */
@@ -247,6 +248,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 <section id="ofertas" style="padding-top:0">
   <div class="cab" style="border:0;padding:0"><span class="u">Cómo trabajar conmigo</span><span class="u gr">Todo arranca en la lista de espera</span></div>
   <div class="esc">
+    <div class="niv rv"><span class="u gr">Paso 1 · Diagnóstico</span><h3>Espejo</h3><p>En 15 minutos sabes si tu negocio te paga a ti o tú le pagas a él.</p><div class="pr bd">$19</div><ul><li>Preguntas muy específicas de tu negocio</li><li>Tu reflejo: en qué punto estás y a dónde se va tu dinero</li><li>Tus 3 áreas a trabajar primero</li></ul><a class="lk" href="#registro" data-int="Espejo">Quiero mi Espejo</a></div>
     <div class="niv rv"><span class="u gr">Para empezar</span><h3>Masterclass en vivo</h3><p>Cómo vendí 50 mil dólares en un mes: las etapas, los anuncios y lo que haría distinto. Y cosas básicas que debe tener tu negocio.</p><div class="pr bd">$10</div><ul><li>Dos horas en vivo, en línea</li><li>Paso a paso con números reales</li><li>Preguntas al final</li></ul><a class="lk" href="#registro" data-int="Masterclass">Apartar mi lugar</a></div>
     <div class="niv rv" style="--d:.1s"><span class="u gr">Próximamente</span><h3>Programa: tu negocio funciona sin ti</h3><p>Proveedores, nómina, equipo y anuncios, en orden, para que dejes de vivir detrás del mostrador.</p><div class="pr bd" style="font-size:clamp(30px,3.2vw,48px);letter-spacing:-.04em;line-height:1">Lista de espera</div><ul><li>Clases grabadas y sesiones en grupo</li><li>Plantillas de metas y números</li><li>Comunidad de emprendedoras</li></ul><a class="lk" href="#registro" data-int="Programa">Avísame cuando abra</a></div>
     <div class="niv rv" style="--d:.2s"><span class="u gr">Para ir a fondo</span><h3>Mentoría 1 a 1</h3><p>Reviso tu negocio contigo: tus números, tu equipo y tus proveedores. Cupos muy limitados.</p><div class="pr bd" style="font-size:clamp(30px,3.2vw,48px);letter-spacing:-.04em;line-height:1">Por aplicación</div><ul><li>Sesiones privadas conmigo</li><li>Plan hecho para tu negocio</li><li>Para tiendas ya en marcha</li></ul><a class="lk" href="#registro" data-int="Mentoría 1 a 1">Quiero aplicar</a></div>
@@ -267,7 +269,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <div class="paso" data-p="1"><span class="u gr">Paso 2 de 4</span><h3>¿Qué es lo que más te cuesta?</h3><div class="ops" data-k="challenge">
       <button class="op">Vender más</button><button class="op">Mi equipo y la rotación</button><button class="op">Proveedores y mercancía</button><button class="op">Entender mis números</button><button class="op">Contenido y anuncios</button></div></div>
     <div class="paso" data-p="2"><span class="u gr">Paso 3 de 4</span><h3>¿Qué te interesa más?</h3><div class="ops" data-k="interest">
-      <button class="op">Masterclass</button><button class="op">Programa</button><button class="op">Mentoría 1 a 1</button></div></div>
+      <button class="op">Espejo</button><button class="op">Masterclass</button><button class="op">Programa</button><button class="op">Mentoría 1 a 1</button></div></div>
     <div class="paso" data-p="3"><span class="u gr">Paso 4 de 4</span><h3>¿A dónde te escribo?</h3>
       <input class="inp" id="f_name" placeholder="Tu nombre" autocomplete="name" maxlength="80">
       <input class="inp" id="f_wa" placeholder="WhatsApp con código de país" inputmode="tel" autocomplete="tel" maxlength="24">

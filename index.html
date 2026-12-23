@@ -175,7 +175,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 @media(max-width:860px){.calc{grid-template-columns:1fr}}
 
 /* escalera */
-.esc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px;align-items:end}
+.niv .pr small{display:block;margin-top:4px}
+.esc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:54px;align-items:end}
 .niv{background:var(--hueso);border:1px solid var(--linea);border-radius:var(--r);padding:30px 28px 32px;position:relative;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
 .niv:hover{transform:translateY(-8px);box-shadow:0 34px 60px -36px rgba(23,19,15,.45)}
 .niv.d{background:var(--tinta);color:var(--hueso);border-color:var(--tinta);padding-top:44px;padding-bottom:44px}
@@ -194,7 +195,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .niv.d .btn{background:var(--hueso);color:var(--tinta)}
 .niv.d .btn:hover{background:#E59A72}
 .cinto{position:absolute;top:-13px;left:28px;background:var(--terra);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
-@media(max-width:900px){.esc{grid-template-columns:1fr}}
+@media(max-width:1180px){.esc{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.esc{grid-template-columns:1fr}}
 
 /* registro */
 .reg{background:var(--arena)}
@@ -356,8 +358,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="ofertas" style="background:var(--hueso);border-block:1px solid var(--linea)"><div class="wrap">
   <div class="eyebrow rv">Cómo trabajar conmigo</div>
   <h2 class="rv">Empieza por donde <em>te alcance hoy.</em></h2>
-  <p class="lead rv">Tres formas de aprender conmigo. Todas arrancan en la lista de espera: ahí aviso primero las fechas y los lugares.</p>
+  <p class="lead rv">Cuatro formas de aprender conmigo. Todas arrancan en la lista de espera: ahí aviso primero las fechas y los lugares.</p>
   <div class="esc">
+    <div class="niv rv"><span class="et">Paso 1 · Diagnóstico</span><h3>Espejo</h3><p>En 15 minutos sabes si tu negocio te paga a ti o tú le pagas a él.</p><div class="pr">$19<small>USD · pago único</small></div><ul><li><i data-lucide="check"></i>Preguntas muy específicas de tu negocio</li><li><i data-lucide="check"></i>Tu reflejo: en qué punto estás y a dónde se va tu dinero</li><li><i data-lucide="check"></i>Tus 3 áreas a trabajar primero</li></ul><a class="btn btn-t" href="#registro" data-int="Espejo">Quiero mi Espejo</a></div>
     <div class="niv rv"><span class="et">Para empezar</span><h3>Masterclass en vivo</h3><p>Cómo vendí 50 mil dólares en un mes: las etapas, los anuncios y lo que haría distinto. Y cosas básicas que debe tener tu negocio.</p><div class="pr">$10<small>USD · precio de lanzamiento</small></div><ul><li><i data-lucide="check"></i>Dos horas en vivo, en línea</li><li><i data-lucide="check"></i>Paso a paso con números reales</li><li><i data-lucide="check"></i>Preguntas al final</li></ul><a class="btn btn-t" href="#registro" data-int="Masterclass">Apartar mi lugar</a></div>
     <div class="niv d rv" style="--d:.1s"><span class="cinto">Próximamente</span><span class="et">Para ordenar tu negocio</span><h3>Programa: tu negocio funciona sin ti</h3><p>Proveedores, nómina, equipo y anuncios, en orden, para que dejes de vivir detrás del mostrador.</p><div class="pr" style="font-size:34px">Lista de espera</div><ul><li><i data-lucide="check"></i>Clases grabadas y sesiones en grupo</li><li><i data-lucide="check"></i>Plantillas de metas y números</li><li><i data-lucide="check"></i>Comunidad de emprendedoras</li></ul><a class="btn" href="#registro" data-int="Programa">Avísame cuando abra</a></div>
     <div class="niv rv" style="--d:.2s"><span class="et">Para ir a fondo</span><h3>Mentoría 1 a 1</h3><p>Reviso tu negocio contigo: tus números, tu equipo y tus proveedores. Cupos muy limitados.</p><div class="pr" style="font-size:34px">Por aplicación</div><ul><li><i data-lucide="check"></i>Sesiones privadas conmigo</li><li><i data-lucide="check"></i>Plan hecho para tu negocio</li><li><i data-lucide="check"></i>Para tiendas ya en marcha</li></ul><a class="btn btn-l" href="#registro" data-int="Mentoría 1 a 1">Quiero aplicar</a></div>
@@ -385,6 +388,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <button class="op"><i data-lucide="calculator"></i>Entender mis números</button>
       <button class="op"><i data-lucide="clapperboard"></i>Contenido y anuncios</button></div></div>
     <div class="paso" data-p="2"><small>Paso 3 de 4</small><h3>¿Qué te interesa más?</h3><div class="ops" data-k="interest">
+      <button class="op"><i data-lucide="scan-search"></i>Espejo</button>
       <button class="op"><i data-lucide="video"></i>Masterclass</button>
       <button class="op"><i data-lucide="graduation-cap"></i>Programa</button>
       <button class="op"><i data-lucide="gem"></i>Mentoría 1 a 1</button></div></div>
